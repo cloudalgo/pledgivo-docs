@@ -2298,11 +2298,13 @@ decision. None is left behind for style. The decisions:</p>
   bundled or pinned, for PCI reasons. This is the one external script in the package and the one
   exception to the rule that nothing external loads. It runs in a Visualforce iframe that holds
   no Salesforce session.</li>
-<li><strong>The framework's two copy-paste findings.</strong> The <code>with sharing</code> and <code>without sharing</code> runners
-  in the framework's <code>Dml</code> and <code>Query</code> classes differ only by the sharing keyword, and the
-  keyword is the behaviour: a runner that does not declare its own keyword would silently
-  inherit its caller's. The analyzer counts the duplication; it cannot be removed without
-  removing the guarantee, so it stays counted rather than suppressed.</li>
+<li><strong>The framework's runners are no longer duplicated.</strong> Until 2026-11-28 the framework's <code>Dml</code>
+  and <code>Query</code> each kept a <code>with sharing</code> and a <code>without sharing</code> runner that differed only by the
+  keyword, which the analyzer counted as two copy-paste findings. Every statement now runs in one
+  of two framework runners, <code>WithSharingRunner</code> (user mode and system mode with sharing) and
+  <code>WithoutSharingRunner</code>, the package's one non-test <code>without sharing</code> class, and a call site that knows
+  its mode names it in the call (<code>Dml.systemWithoutSharing()</code>, a query's <code>.systemWithSharing()</code>),
+  so it reaches exactly one statement. Every other class is <code>with sharing</code>.</li>
 <li><strong><code>pfSitePath</code>'s <code>@salesforce/community</code> import.</strong> The platform requires that import to
   resolve a site's base path, and the Apex alternative reintroduces a bug the import fixed. It
   stays as a counted finding.</li>

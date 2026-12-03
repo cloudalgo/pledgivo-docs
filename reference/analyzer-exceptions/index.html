@@ -1888,17 +1888,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#findings-that-changes-in-progress-remove" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Findings that changes in progress remove
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#provenance" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1965,7 +1954,7 @@ is the <a href="../../assets/security-review/code-analyzer-false-positives.pdf">
 </tr>
 <tr>
 <td><code>Recommended</code> + <code>AppExchange</code> without <code>code-analyzer.yml</code></td>
-<td style="text-align: right;">13,805</td>
+<td style="text-align: right;">12,713</td>
 </tr>
 </tbody>
 </table>
@@ -2116,12 +2105,12 @@ findings ratchet, where a new one fails the build.</p>
 <tbody>
 <tr>
 <td><code>base/main/default/classes/campaign/service/CampaignFaqService_Test.cls</code></td>
-<td>112, 126</td>
+<td>122, 138</td>
 <td>Two blocks between <code>CampaignFaqService_Test</code> and <code>CustomQuestionService_Test</code> (the same save-permission scenarios for two savers), and two pairs inside <code>OpportunitiesRollup_Test</code> (the same rollup assertions for a Contact donor and an Account donor).</td>
 </tr>
 <tr>
 <td><code>base/main/default/classes/donation/domain/OpportunitiesRollup_Test.cls</code></td>
-<td>131, 255</td>
+<td>135, 267</td>
 <td>Two blocks between <code>CampaignFaqService_Test</code> and <code>CustomQuestionService_Test</code> (the same save-permission scenarios for two savers), and two pairs inside <code>OpportunitiesRollup_Test</code> (the same rollup assertions for a Contact donor and an Account donor).</td>
 </tr>
 </tbody>
@@ -2237,27 +2226,6 @@ Every line of every finding is in the false-positive document's appendix and its
 <td><code>base/main/default/classes/donation/async/StripePaymentSweep.cls</code>, <code>base/main/default/classes/recurring/async/RecurringAutoCancelBatch.cls</code> (2 files)</td>
 <td style="text-align: right;">2</td>
 <td><code>Database.Batchable</code> requires every batch class to implement <code>finish()</code>. These two batches have no end-of-run work: the payment sweep advances each account's cursor inside its own <code>execute()</code>, and the auto-cancel batch's cancel service records its own outcome. An empty <code>finish()</code> is the correct implementation; nothing is skipped or swallowed.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="findings-that-changes-in-progress-remove">Findings that changes in progress remove<a class="headerlink" href="#findings-that-changes-in-progress-remove" title="Permanent link">#</a></h2>
-<p>Not claimed as false positives. Each entry fails the build as soon as its findings are gone,
-so it is deleted the day the change lands.</p>
-<table>
-<thead>
-<tr>
-<th>Rule</th>
-<th>Files</th>
-<th style="text-align: right;">Findings</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>pmd:ApexUnitTestClassShouldHaveRunAs</code></td>
-<td>every file</td>
-<td style="text-align: right;">1,092</td>
-<td>Fixed in a change not yet merged, where every test runs as a persona user. Not answered as a false positive.</td>
 </tr>
 </tbody>
 </table>

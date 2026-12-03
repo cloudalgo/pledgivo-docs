@@ -7400,7 +7400,7 @@
 
 <h1 id="apex-reference">Apex Reference<a class="headerlink" href="#apex-reference" title="Permanent link">#</a></h1>
 <p class="fn-dek">Every packaged Apex class, grouped by domain and layer. Return types, extends/implements, and qualified method calls link to their definitions on this page when they resolve to another packaged class.</p>
-<p class="fn-platemeta"><span><b>Source</b><code>base/main/default/classes</code></span><span><b>Generator</b><code>generate_apex_docs.py</code></span><span><b>Classes</b><code>431</code></span><span><b>Test classes</b><code>323</code></span></p>
+<p class="fn-platemeta"><span><b>Source</b><code>base/main/default/classes</code></span><span><b>Generator</b><code>generate_apex_docs.py</code></span><span><b>Classes</b><code>431</code></span><span><b>Test classes</b><code>324</code></span></p>
 
 <div class="admonition note">
 <p class="admonition-title">Generated file</p>
@@ -16513,11 +16513,12 @@
 <p class="fn-entry__src"><code>event/<wbr>selector/<wbr>OpportunityLineItemsSelector.cls</code></p>
 </div>
 <div class="fn-entry__body">
-<p>Selector for OpportunityLineItem — the priced order lines of an event ticket purchase, read in system mode for the repair path.</p>
+<p>Selector for OpportunityLineItem — the priced order lines of an event ticket purchase, read in system mode for the repair path and for the seat record page's tier price.</p>
 <p>Layer role: Selector.</p>
 <div class="fn-docnote">
 <p class="fn-docnote__label">Docs note</p>
 <p>Same system-mode rationale as <a href="#apex-eventattendeesselector-selectbyopportunityidsassystem"><code>EventAttendeesSelector.selectByOpportunityIdsAsSystem</code></a> — this is the order-line half of the same batch/scheduler repair read, called alongside it so the reconciliation path sees both the attendee rows and their priced order lines regardless of the running user's FLS. The mode is the entry point's: the jobs pass SYSTEM_WITHOUT_SHARING (<code>job</code>) and the refund action SYSTEM_WITH_SHARING (<code>custom-permission</code>).</p>
+<p>selectTierPriceById serves the seat record page (<a href="#apex-eventattendeereader"><code>EventAttendeeReader</code></a>), which shows the live price of the tier a seat was sold against. The tier, Event_Ticket_Type__c, is a detail of standard Campaign, so no permission set this package can ship grants it, and a USER_MODE path to it throws for every non-admin (<a href="#apex-eventtickettypesselector"><code>EventTicketTypesSelector</code></a>'s header has the detail). The read is therefore system mode WITH sharing, and the caller gates it: it reads the seat in USER_MODE first, confirms the seat's event Campaign is visible to the running user, and uses the price only when the tier belongs to that same Campaign.</p>
 </div>
 <table>
 <thead>
@@ -16540,6 +16541,11 @@
 </tr>
 <tr>
 <td><a id="apex-opportunitylineitemsselector-selectbyopportunityidsassystem"></a><code>selectByOpportunityIdsAsSystem(2 args)</code></td>
+<td><code>List&lt;OpportunityLineItem&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a id="apex-opportunitylineitemsselector-selecttierpricebyid"></a><code>selectTierPriceById(1 arg)</code></td>
 <td><code>List&lt;OpportunityLineItem&gt;</code></td>
 <td></td>
 </tr>

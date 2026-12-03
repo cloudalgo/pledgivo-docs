@@ -2325,7 +2325,7 @@ decision. None is left behind for style. The decisions:</p>
   reported by two rules, which is why three hooks appear as six findings.</li>
 </ul>
 <h3 id="rules-that-are-switched-off-and-why">Rules that are switched off, and why<a class="headerlink" href="#rules-that-are-switched-off-and-why" title="Permanent link">#</a></h3>
-<p>Three rules are disabled in <code>code-analyzer.yml</code>, each with its reason written next to it. None is
+<p>Two rules are disabled in <code>code-analyzer.yml</code>, each with its reason written next to it. None is
 a security rule, and none runs under the <code>AppExchange</code> + <code>Recommended:Security</code> selectors the
 AppExchange reviewer uses. The counts below are what each rule reports when it is switched back
 on, measured on <code>base/</code> in the same scan:</p>
@@ -2342,11 +2342,6 @@ on, measured on <code>base/</code> in the same scan:</p>
 <td><code>slds/no-hardcoded-values-slds2</code></td>
 <td>12,673</td>
 <td>Asks for every literal CSS value to become an SLDS styling hook. This package styles with its own <code>--pf-*</code> tokens, where the literal is the <em>fallback half</em> of the <code>var(--token, value)</code> pattern: a campaign's own branding wins when it sets a token, and the intended design renders when it doesn't. The rule cannot be satisfied without giving up theming, and <strong>its auto-fix would break every campaign that overrides a token.</strong></td>
-</tr>
-<tr>
-<td><code>ApexUnitTestClassShouldHaveRunAs</code></td>
-<td>2,517</td>
-<td>Reports every test method that doesn't wrap itself in <code>System.runAs</code>: one finding per method, none in shipped code. Tests whose result depends on who is running them (CRUD/FLS, sharing, guest access) already run as a constructed user.</td>
 </tr>
 <tr>
 <td><code>EmptyStatementBlock</code></td>
@@ -2368,6 +2363,19 @@ on, measured on <code>base/</code> in the same scan:</p>
   only through the factory call that names its access mode), and two batch <code>finish()</code> methods
   with no end-of-run work.</li>
 </ul>
+<p><code>ApexUnitTestClassShouldHaveRunAs</code> runs as PMD ships it too (owner decision 2026-11-28, "Fix with
+persona users"). It reported every test method that did not run inside <code>System.runAs</code>. Every test method now runs as a user built the way a subscriber builds the real one: a
+profile, this package's permission set, and the standard-object access the install guide has the
+admin add by hand. Staff code runs as a Standard User with the Marketing User checkbox, the
+<code>Fundraising_Admin</code> permission set and Campaign Create/Edit; guest controllers run as a
+<code>Fundraising_GuestDonor</code> user with the Campaign read a site guest gets from its profile. In the
+development and build orgs the persona carries the deployed permission sets, and the staff sets
+there still include standard-object grants that packaging strips, so a subscriber never receives
+them; the check against what a subscriber installs is the four-org account-model run before each
+release, which runs the packaged test suite as these personas. Test data the user could not
+create itself is written in system mode, and so is any check that reads a detail object of a
+standard master, which no packaged permission set can grant. The wrap was written by
+<code>scripts/refactor/wrap-tests-in-runas.py</code> from the rule's own findings, and the rule reports none.</p>
 <p><code>MethodNamingConventions</code> runs as PMD ships it (owner instruction 2026-11-28). The suite used to
 name its tests <code>test_thing_doesThing</code>, which the built-in rule (default pattern
 <code>[a-z][a-zA-Z0-9]*</code>) reported 1,315 times, and for a while a retuned copy admitted them. The test
@@ -2536,7 +2544,9 @@ that a rule added in a new analyzer release surfaces against unchanged code.</p>
   list. Such a file is fixed so the engine can read it, never added to the list: the usual causes
   are a <code>#!</code> line or non-ASCII punctuation in a <code>.mjs</code> file (the copy-paste detector cannot read
   them) and an optional <code>catch {</code> binding (the analyzer's JavaScript parser for PMD cannot). A pull request
-  cannot raise a number above, or drop a key from, the budget on the main branch; a changed hash is
+  cannot raise a number above, or drop a key from, the budget on the main branch, unless the owner
+  has approved that exact rise and it is declared in the budget file with its reason and who decided
+  it (the pull request then carries a warning naming it); a changed hash is
   flagged with a warning on the pull request (engine settings do change legitimately) and has to be
   explained in its description. Deliberate lint fixtures, which are bad code on purpose
   to prove that each of the repository's own lints fires, are counted separately and never fixed.</li>

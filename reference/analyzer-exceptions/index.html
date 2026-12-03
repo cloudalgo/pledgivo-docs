@@ -1871,6 +1871,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#empty-bodies-that-are-the-design-optional-hooks-a-factory-only-constructor-a-required-interface-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Empty bodies that are the design: optional hooks, a factory-only constructor, a required interface method
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1954,7 +1965,7 @@ is the <a href="../../assets/security-review/code-analyzer-false-positives.pdf">
 </tr>
 <tr>
 <td><code>Recommended</code> + <code>AppExchange</code> without <code>code-analyzer.yml</code></td>
-<td style="text-align: right;">13,916</td>
+<td style="text-align: right;">13,856</td>
 </tr>
 </tbody>
 </table>
@@ -2197,6 +2208,38 @@ Every line of every finding is in the false-positive document's appendix and its
 </tr>
 </tbody>
 </table>
+<h3 id="empty-bodies-that-are-the-design-optional-hooks-a-factory-only-constructor-a-required-interface-method">Empty bodies that are the design: optional hooks, a factory-only constructor, a required interface method<a class="headerlink" href="#empty-bodies-that-are-the-design-optional-hooks-a-factory-only-constructor-a-required-interface-method" title="Permanent link">#</a></h3>
+<p class="ca-meta"><strong>Working as designed</strong> &middot; 15 findings &middot; <code>EmptyStatementBlock</code></p>
+
+<p><strong>What the rule flags.</strong> PMD's <code>EmptyStatementBlock</code> reports every empty block, including an empty method body, because an empty block is often unfinished code or a swallowed error.</p>
+<p><strong>Why it is not a defect here.</strong> None of these blocks hides work or an error. Each is a method the language or the class's design requires, whose correct body is nothing: a virtual trigger hook that a domain class overrides only for the phases it handles (the template-method pattern, where the base class's default for a phase is to do nothing); a private no-argument constructor that exists only so that a class can be built through its named factory method and no other way; and the <code>finish()</code> method that <code>Database.Batchable</code> requires of every batch, on a batch with no end-of-run work. PMD itself treats the first two shapes as deliberate: the rule's <code>reportEmptyVirtualMethod</code> and <code>reportEmptyPrivateNoArgConstructor</code> properties exist to stop reporting them. Every other empty body in the package was removed rather than answered: a controller action with no input returns an empty list of validation errors instead of an empty validation method, test doubles record the calls they receive, and constructors nothing needed were deleted.</p>
+<p><strong>How to verify.</strong> Each listed method carries its reason at the declaration: <code>SObjectDomain</code>'s trigger hooks say "Does nothing unless the domain overrides it", each <code>Dml</code> writer constructor says it is private so that only the matching <code>Dml.userMode()</code>, <code>Dml.systemWithSharing()</code> or <code>Dml.systemWithoutSharing()</code> call builds it, and each batch's <code>finish()</code> documentation says it has no end-of-run work.</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th style="text-align: right;">Findings</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base/main/default/classes/framework/SObjectDomain.cls</code> (1 file)</td>
+<td style="text-align: right;">10</td>
+<td>The trigger dispatcher calls every hook of the trigger operation, and a domain class overrides only the phases it handles. The base class's default for a phase is therefore to do nothing, and an empty virtual method is that default. Making the hooks abstract would force every domain class to write empty overrides instead; no code or error is being skipped.</td>
+</tr>
+<tr>
+<td><code>base/main/default/classes/framework/Dml.cls</code> (1 file)</td>
+<td style="text-align: right;">3</td>
+<td>Each writer holds no state, so its constructor has nothing to do. It is declared private so that the only way to obtain a writer is the static call that names its access mode (<code>Dml.userMode()</code>, <code>Dml.systemWithSharing()</code>, <code>Dml.systemWithoutSharing()</code>): every database write therefore states its access mode in the call itself. Removing the constructor would make the writer constructible directly and lose that guarantee.</td>
+</tr>
+<tr>
+<td><code>base/main/default/classes/donation/async/StripePaymentSweep.cls</code>, <code>base/main/default/classes/recurring/async/RecurringAutoCancelBatch.cls</code> (2 files)</td>
+<td style="text-align: right;">2</td>
+<td><code>Database.Batchable</code> requires every batch class to implement <code>finish()</code>. These two batches have no end-of-run work: the payment sweep advances each account's cursor inside its own <code>execute()</code>, and the auto-cancel batch's cancel service records its own outcome. An empty <code>finish()</code> is the correct implementation; nothing is skipped or swallowed.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="findings-that-changes-in-progress-remove">Findings that changes in progress remove<a class="headerlink" href="#findings-that-changes-in-progress-remove" title="Permanent link">#</a></h2>
 <p>Not claimed as false positives. Each entry fails the build as soon as its findings are gone,
 so it is deleted the day the change lands.</p>
@@ -2221,12 +2264,6 @@ so it is deleted the day the change lands.</p>
 <td>every file</td>
 <td style="text-align: right;">1,092</td>
 <td>Fixed in a change not yet merged, where every test runs as a persona user. Not answered as a false positive.</td>
-</tr>
-<tr>
-<td><code>pmd:EmptyStatementBlock</code></td>
-<td>every file</td>
-<td style="text-align: right;">75</td>
-<td>Fixed in a change not yet merged (a new doValidate contract, test doubles that record their calls, unneeded constructors removed), which writes the verdicts for any block that remains. Not answered as a false positive.</td>
 </tr>
 </tbody>
 </table>

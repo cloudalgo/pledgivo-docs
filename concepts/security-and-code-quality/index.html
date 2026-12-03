@@ -2349,8 +2349,8 @@ on, measured on <code>base/</code> in the same scan:</p>
 </tr>
 <tr>
 <td><code>EmptyStatementBlock</code></td>
-<td>115</td>
-<td>Flags empty bodies that the language or the architecture requires. Replaced by a retuned copy, below.</td>
+<td>15</td>
+<td>Flags empty bodies. Every empty body that could be removed was (every controller action's <code>doValidate()</code> returns its recorded validation errors, an empty list when it takes no input, instead of being an empty body, test doubles record what they are given, unneeded constructors are gone); the 15 left are empty by design and say why at the block. Replaced by a retuned copy, below.</td>
 </tr>
 </tbody>
 </table>
@@ -2361,7 +2361,11 @@ on, measured on <code>base/</code> in the same scan:</p>
 <li><strong><code>EmptyStatementBlock</code></strong> is retuned to skip the shapes the language or the architecture
   requires: overrides of a deliberately abstract hook, methods of a class that implements an
   interface, virtual hooks, private no-arg constructors, and a no-arg constructor beside another
-  constructor. It still reports every empty <code>if</code>, loop or plain method.</li>
+  constructor. It still reports every empty <code>if</code>, loop or plain method. The built-in rule's 15
+  findings are all such shapes: <code>SObjectDomain</code>'s ten do-nothing trigger hooks (a domain overrides
+  only the phases it handles), the three <code>Dml</code> writers' private constructors (a writer is built
+  only through the factory call that names its access mode), and two batch <code>finish()</code> methods
+  with no end-of-run work.</li>
 </ul>
 <p><code>MethodNamingConventions</code> runs as PMD ships it (owner instruction 2026-11-28). The suite used to
 name its tests <code>test_thing_doesThing</code>, which the built-in rule (default pattern

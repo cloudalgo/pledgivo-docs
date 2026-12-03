@@ -7400,7 +7400,7 @@
 
 <h1 id="apex-reference">Apex Reference<a class="headerlink" href="#apex-reference" title="Permanent link">#</a></h1>
 <p class="fn-dek">Every packaged Apex class, grouped by domain and layer. Return types, extends/implements, and qualified method calls link to their definitions on this page when they resolve to another packaged class.</p>
-<p class="fn-platemeta"><span><b>Source</b><code>base/main/default/classes</code></span><span><b>Generator</b><code>generate_apex_docs.py</code></span><span><b>Classes</b><code>431</code></span><span><b>Test classes</b><code>324</code></span></p>
+<p class="fn-platemeta"><span><b>Source</b><code>base/main/default/classes</code></span><span><b>Generator</b><code>generate_apex_docs.py</code></span><span><b>Classes</b><code>431</code></span><span><b>Test classes</b><code>323</code></span></p>
 
 <div class="admonition note">
 <p class="admonition-title">Generated file</p>
@@ -8818,6 +8818,11 @@
 </thead>
 <tbody>
 <tr>
+<td><a id="apex-campaigndesignationservice-activedesignationoptions"></a><code>activeDesignationOptions(1 arg)</code></td>
+<td><code>List&lt;Map&lt;String, Object&gt;&gt;</code></td>
+<td></td>
+</tr>
+<tr>
 <td><a id="apex-campaigndesignationservice-resolvedesignationconfig"></a><code>resolveDesignationConfig(3 args)</code></td>
 <td><code>[CampaignDesignationConfig](#apex-campaigndesignationconfig)</code></td>
 <td></td>
@@ -10109,7 +10114,7 @@
 <p class="fn-entry__src"><code>campaign/<wbr>service/<wbr>ICampaignDesignationService.cls</code></p>
 </div>
 <div class="fn-entry__body">
-<p>Contract for resolving which funds a campaign offers on its donation form and for filtering donor-submitted splits down to those funds.</p>
+<p>Contract for resolving which funds a campaign offers on its donation form, for filtering donor-submitted splits down to those funds, and for listing the active funds a staff picker offers.</p>
 <p>Layer role: Service interface.</p>
 </div>
 </div>
@@ -18217,6 +18222,7 @@
 <p>The hooks run in a fixed order. Before insert calls onApplyDefaults() then onBeforeInsert(); after insert calls onValidate() then onAfterInsert(); after update calls onValidate(existing) then onAfterUpdate(existing). The other operations call their one hook. Records is the new rows, except before and after delete, where it is the old rows.</p>
 <p>There is no trigger CRUD check. A save in user mode is checked by the platform, and a system-mode save is a reasoned bypass at its own call site. There is no re-entry guard either: a rollup that updates rows of its own object runs its domain again.</p>
 <p>The field is declared <code>records</code>, the casing the naming rule asks for. Apex names are case-insensitive, so <code>Records</code>, the spelling feature domains use, is the same field.</p>
+<p><strong>Why the hooks have empty bodies.</strong> They are the template-method pattern: <a href="#apex-triggerdispatcher"><code>TriggerDispatcher</code></a> calls every hook of the trigger operation, and a domain overrides only the phases it handles, so the base's default for a phase is to do nothing. An empty body is that default, written out. Code Analyzer's EmptyStatementBlock reports each of them, and each is answered here. The alternative that leaves no empty method is one interface per phase (<code>SObjectDomain.BeforeInsert</code> and the rest), with the dispatcher calling a phase only on a domain that implements its interface. It would touch every domain class and the dispatcher to remove ten empty defaults, so it is described here and not built.</p>
 </div>
 <table>
 <thead>
@@ -23461,6 +23467,11 @@
 <td></td>
 </tr>
 <tr>
+<td></td>
+<td><em>calls:</em> <a href="#apex-recordtypemapping-packagedslot">RecordTypeMapping.packagedSlot()</a></td>
+<td></td>
+</tr>
+<tr>
 <td><a id="apex-postinstallhandler-seeddefaultpagedesign"></a><code>seedDefaultPageDesign(0 args)</code></td>
 <td><code>void</code></td>
 <td></td>
@@ -27129,6 +27140,26 @@
 </div>
 <div class="fn-entry__body">
 <p>Plain value object for one packaged record-type slot — the shape encoded/decoded exclusively by <a href="#apex-recordtypemappingservice"><code>RecordTypeMappingService</code></a> into the compact delimited string stored (chunked) across Settings__c's Record_Type_Mapping_Chunk_1__c..4__c fields. Every other class that needs slot data goes through that service and works with these objects, never with the raw encoded string or the underlying Settings__c fields.</p>
+<div class="fn-docnote">
+<p class="fn-docnote__label">Docs note</p>
+<p>The class has no constructor of its own, so <code>new RecordTypeMapping()</code> (the editor's empty slot, JSON deserialization, the decoder) is the implicit one; a packaged default slot is built by name through packagedSlot().</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="apex-recordtypemapping-packagedslot"></a><code>packagedSlot(3 args)</code></td>
+<td><code>[RecordTypeMapping](#apex-recordtypemapping)</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="fn-entry">
@@ -28029,18 +28060,20 @@
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>          private String param;
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>          DoSomethingAction(String param) { this.param = param; }
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>          protected override void doValidate() {
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>              if (String.isBlank(param)) addError(&#39;param is required&#39;);
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>          }
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>          protected override Object doExecute() {
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>              return MyService.doWork(param);
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>          }
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>      }
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>  }
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>          protected override List&lt;String&gt; doValidate() {
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>              requireNotBlank(param, &#39;param&#39;);
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>              return validationErrors();
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>          }
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>          protected override Object doExecute() {
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>              return MyService.doWork(param);
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>          }
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>      }
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>  }
 </code></pre></div>
 <div class="fn-docnote">
 <p class="fn-docnote__label">Docs note</p>
 <p>This is what produces the { success, data/error } response envelope every @AuraEnabled method in this package must return (see AGENTS.md). A controller method that builds its response map by hand instead of extending this class is the one place that contract can silently drift.</p>
+<p><strong>doValidate() returns the action's validation errors, and every action returns them the same way: <code>return validationErrors();</code>.</strong> The method is abstract, so every action states its validation. An action that takes input checks it with requireNotBlank, requireNotNull, requireDeletable or addError; an action that takes none records nothing, so the list it returns is empty. run() raises the returned errors, joined with "; ", as the envelope's error, and doExecute() does not run. Because the returned list is the whole answer, an action that returned a list of its own would drop every error a helper recorded, a permission check included, and run doExecute() anyway. scripts/lint/security-review-scan.py (rule validation-return) therefore fails any doValidate() that returns anything else, any other use of validationErrors() outside this class, and any call to doValidate() other than a bare <code>super.doValidate();</code>. A null return cannot happen under that rule.</p>
 <p>Every payload leaving an <code>@AuraEnabled</code> method is walked here: any SObject in it becomes a plain Map keyed by field API names, with the packaging namespace removed.</p>
 <p><strong>Why it exists.</strong> An SObject handed to the client serializes under its <em>runtime</em> API names, so the same Campaign arrives as <code>{"Tagline__c": ...}</code> in an unmanaged dev org and as <code>{"pledgivo__Tagline__c": ...}</code> once the package carries a namespace — while every LWC in this repo reads the unprefixed name (source never carries the prefix; see the Namespace Rule in AGENTS.md). Verified 2026-08-09 in the <code>pledgivo_test</code> org:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>JSON.serialize(new Campaign(Header_Image_URL__c=&#39;x&#39;))

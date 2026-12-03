@@ -2191,10 +2191,11 @@ runs, the scan returns exactly those two findings and nothing else.</p>
 <code>base/</code> with no configuration file. That run reports 5 findings: the same two, and three
 <code>no-inner-html</code> findings, severity High, inside the generated embed-widget bundle, which a change
 in progress rewrites; until it lands, those three are listed but not answered. Without the file, the
-wider <code>Recommended</code> + <code>AppExchange</code> selection reports 15,370, nearly all of them rules the
-configuration turns off. Among them are 51 High-severity <code>no-unused-vars</code> findings (unused
-<code>catch (e)</code> bindings), none of them in the review's command, which another change in progress
-removes. CI runs both config-free scans on every pull request and fails if any of their findings
+wider <code>Recommended</code> + <code>AppExchange</code> selection reports 15,319, nearly all of them rules the
+configuration turns off. It used to report 51 more: High-severity <code>no-unused-vars</code> findings, each
+an unused <code>catch (e)</code> binding in a component. They were removed in December 2026 without changing
+what any of those components catches, shows or falls back to: each now uses the promise's own
+<code>.catch</code>, or a shared helper (<code>c/uiAttempt</code>) that owns the one catch and returns the fallback. CI runs both config-free scans on every pull request and fails if any of their findings
 has no verdict: either a written answer, or an entry that names the change removing it and pins its
 exact count, so a new finding, or one more severe than the entry recorded, still fails.</p>
 <p>What changed since September was fixed in the code, not switched off. Every public class, method

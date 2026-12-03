@@ -2798,6 +2798,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#uiattempt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Fallback Utility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#uibase" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3153,7 +3164,7 @@
 
 <h1 id="lwc-reference">LWC Reference<a class="headerlink" href="#lwc-reference" title="Permanent link">#</a></h1>
 <p class="fn-dek">Every packaged Lightning web component, grouped by the folder-prefix scheme (public/lex/pf/df/ui/adm/set).</p>
-<p class="fn-platemeta"><span><b>Source</b><code>base/main/default/lwc</code></span><span><b>Generator</b><code>generate_lwc_docs.py</code></span><span><b>Bundles</b><code>116</code></span></p>
+<p class="fn-platemeta"><span><b>Source</b><code>base/main/default/lwc</code></span><span><b>Generator</b><code>generate_lwc_docs.py</code></span><span><b>Bundles</b><code>117</code></span></p>
 
 <div class="admonition note">
 <p class="admonition-title">Generated file</p>
@@ -3202,8 +3213,8 @@
 <li>
 <p><strong><a href="#group-ui">Ui (shared primitives)</a></strong></p>
 <hr />
-<p>31 bundles</p>
-<p><a href="#uiapexerror">Apex Error Formatting Utility</a> · <a href="#uibase">Internal Base Component</a> · <a href="#uicampaignpostform">Campaign Post Form Utility</a> · <a href="#uiconfirmdialog">Confirm Dialog</a> · <a href="#uidialogstyles">Dialog Shared Styles</a> · <a href="#uieventcampaigngate">Event Campaign Gate Utility</a> · <a href="#uieventday">Event Day Utility</a> · <a href="#uifontstacks">Font Stack Allowlist</a> · <a href="#uigiftactions">Gift Actions Utility</a> · <a href="#uiguestrequestresolve">Guest Request Resolve Utility</a> · <a href="#uiherofallback">Hero Image Fallback Utility</a> · <a href="#uilicensenotice">Licence Notice</a> · <a href="#uimarkdown">Markdown Renderer</a> · <a href="#uimarkdowneditor">Markdown Editor</a> · <a href="#uimarkdownparser">Markdown Parser</a> · <a href="#uimodal">Ember Modal</a> · <a href="#uimoney">Money Formatting Utility</a> · <a href="#uipagetheme">Page Theme (shared)</a> · <a href="#uiprintwindow">Print Window Utility</a> · <a href="#uiqrcode">QR Code</a> · <a href="#uireceiptdocument">Receipt Document</a> · <a href="#uireplicacopy">Setup Replica Copy Utility</a> · <a href="#uisectionbleed">Section Bleed Utility</a> · <a href="#uisegmented">Ember Segmented Control</a> · <a href="#uisettingsform">Settings Form Utility</a> · <a href="#uisetupreplica">Setup Screen Replica Styles</a> · <a href="#uistatementprint">Giving Statement Print Utility</a> · <a href="#uitemplatepicker">Template Picker Utility</a> · <a href="#uitoggle">Ember Toggle</a> · <a href="#uitrialbadge">Trial Badge</a> · <a href="#uiworkspacetabs">Workspace Tabs Utility</a></p>
+<p>32 bundles</p>
+<p><a href="#uiapexerror">Apex Error Formatting Utility</a> · <a href="#uiattempt">Error Fallback Utility</a> · <a href="#uibase">Internal Base Component</a> · <a href="#uicampaignpostform">Campaign Post Form Utility</a> · <a href="#uiconfirmdialog">Confirm Dialog</a> · <a href="#uidialogstyles">Dialog Shared Styles</a> · <a href="#uieventcampaigngate">Event Campaign Gate Utility</a> · <a href="#uieventday">Event Day Utility</a> · <a href="#uifontstacks">Font Stack Allowlist</a> · <a href="#uigiftactions">Gift Actions Utility</a> · <a href="#uiguestrequestresolve">Guest Request Resolve Utility</a> · <a href="#uiherofallback">Hero Image Fallback Utility</a> · <a href="#uilicensenotice">Licence Notice</a> · <a href="#uimarkdown">Markdown Renderer</a> · <a href="#uimarkdowneditor">Markdown Editor</a> · <a href="#uimarkdownparser">Markdown Parser</a> · <a href="#uimodal">Ember Modal</a> · <a href="#uimoney">Money Formatting Utility</a> · <a href="#uipagetheme">Page Theme (shared)</a> · <a href="#uiprintwindow">Print Window Utility</a> · <a href="#uiqrcode">QR Code</a> · <a href="#uireceiptdocument">Receipt Document</a> · <a href="#uireplicacopy">Setup Replica Copy Utility</a> · <a href="#uisectionbleed">Section Bleed Utility</a> · <a href="#uisegmented">Ember Segmented Control</a> · <a href="#uisettingsform">Settings Form Utility</a> · <a href="#uisetupreplica">Setup Screen Replica Styles</a> · <a href="#uistatementprint">Giving Statement Print Utility</a> · <a href="#uitemplatepicker">Template Picker Utility</a> · <a href="#uitoggle">Ember Toggle</a> · <a href="#uitrialbadge">Trial Badge</a> · <a href="#uiworkspacetabs">Workspace Tabs Utility</a></p>
 </li>
 </ul>
 </div>
@@ -3265,7 +3276,7 @@
 <p>Donor self-service portal gated by an emailed sign-in code exchanged for a session token — giving summary, history, saved cards, and recurring-gift management (pause, resume, cancel, retry, change amount or fund, skip a payment, replace or remove a card).</p>
 <div class="fn-docnote">
 <p class="fn-docnote__label">Docs note</p>
-<p>sessionStorage, never localStorage - the session dies with the tab and is never written to disk (spec section 2). Every access is wrapped in try/catch because storage throws outright in some sandboxed contexts, and the portal has to still render its sign-in form when it does. The key is prefixed because an Experience Cloud site is one origin shared by every component on it - a bare name like "portalSession" is a collision waiting to happen.</p>
+<p>sessionStorage, never localStorage - the session dies with the tab and is never written to disk (spec section 2). Every access goes through c/<a href="#uiattempt"><code>uiAttempt</code></a>'s readStorage/writeStorage/removeStorage, which answer null or false instead of throwing, because storage throws outright in some sandboxed contexts, and the portal has to still render its sign-in form when it does. The key is prefixed because an Experience Cloud site is one origin shared by every component on it - a bare name like "portalSession" is a collision waiting to happen.</p>
 <p>The shape of the only value this component ever writes under SESSION_KEY - the 64 lowercase hex characters PortalAccessCodes.generateToken() mints (a 256-bit key through EncodingUtil.convertToHex). A stored value that does not match is not a session: it is discarded on read, so nothing another script on the origin put there is ever sent to the server as a token or kept in component state. The server is still the authority - it hashes the token and looks the hash up - this only stops untrusted storage content at the point it enters the component.</p>
 <p>The exact string DonorPortalService throws for a session failure - an unknown, expired, replayed or revoked token - and the only thing it throws for one (PortalAccessCodes.INVALID_MSG, raised by PortalSessions behind DonorPortalService.validateToken). It is copied byte-for-byte on purpose: every @AuraEnabled method in this package answers with the same { success, data/error } envelope, which carries no error code, so the message text is the only discriminator available without changing a contract the whole package shares. Matching it is safe because validateToken is the only place that raises this string on a call that passes a session token, so there it cannot mean anything else. (verifyAccessCode raises it too, but that runs on the sign-in screen, where there is no session to end.) A business rule ("this card pays for a monthly gift") never produces it, which is what stops an ordinary refusal from signing the donor out. Keep in lockstep with PortalAccessCodes.INVALID_MSG - if that wording changes, this must change with it in the same PR.</p>
 <p>Guest-request statuses split three ways for the donor. Anything still moving reads as "saving"; Failed/Declined is re-surfaced with the seats still nameable so the donor can retry (a request that dies quietly is worse than one that says so). Completed is deliberately absent — the names are on the seats by then, so unnamedCount alone tells the whole story.</p>
@@ -4927,6 +4938,23 @@
 <p class="fn-docnote__label">Docs note</p>
 <p>Consumed by <a href="#lexfundraisersconsole"><code>lexFundraisersConsole</code></a>'s wizard save-failure panel. Lives here rather than in <a href="#uibase"><code>uiBase</code></a> because uiBase is a base <em>class</em> (callApex/toast plumbing) — this is a pure function any console can import without inheriting from it, following the <a href="#uimoney"><code>uiMoney</code></a> precedent for JS-only shared utilities.</p>
 <p>Salesforce status codes are SCREAMING_SNAKE and always followed by ", " before the human message. Six-char minimum keeps the pattern off ordinary uppercase words in prose.</p>
+</div>
+</div>
+</div>
+<div class="fn-entry">
+<div class="fn-entry__id">
+<h4 id="uiattempt">Error Fallback Utility<a class="headerlink" href="#uiattempt" title="Permanent link">#</a></h4>
+<p><code>uiAttempt</code></p>
+<p><code>not exposed</code></p>
+</div>
+<div class="fn-entry__body">
+<p>Non-exposed JS-only utility module (no markup) that runs code and returns a fallback when it throws: JSON parsing, URLs, browser storage and guarded server calls, so components share one catch path.</p>
+<div class="fn-docnote">
+<p class="fn-docnote__label">Docs note</p>
+<p>The one place a package component turns a thrown error into a fallback. A component that needs "this value, or that one if it throws" calls a helper here instead of writing its own try/catch around a JSON parse, a URL, browser storage or an Intl formatter.</p>
+<p>attempt(work, recover) is the synchronous form and the only catch clause in the module. It hands the error to recover, the same contract Promise#catch has with its handler, so the binding is used and the caller decides whether the error matters. Every caller in the package today ignores it, because every fallback here is a quiet one: show the code instead of a symbol, show the sign-in form, keep the URL the donor already has.</p>
+<p>attemptAsync(work, recover) is the asynchronous form and has no catch clause at all. It runs work inside a promise executor, so a synchronous throw and a rejected await both reach recover, which is exactly what a try/catch around the same statements in an async method catches. A component uses it when the guarded block awaits a server call AND then does work that can also throw (reading result.data, opening a print window, posting to the Stripe iframe); a block that only awaits one promise uses that promise's own .catch instead.</p>
+<p>An optional catch binding (<code>catch {}</code>) is never used in the package: Code Analyzer's PMD JavaScript parser cannot read it and drops the whole file from the security-review rules.</p>
 </div>
 </div>
 </div>

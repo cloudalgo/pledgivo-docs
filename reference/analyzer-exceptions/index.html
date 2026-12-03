@@ -1971,7 +1971,7 @@ is the <a href="../../assets/security-review/code-analyzer-false-positives.pdf">
 </tr>
 <tr>
 <td><code>Recommended</code> + <code>AppExchange</code> without <code>code-analyzer.yml</code></td>
-<td style="text-align: right;">15,370</td>
+<td style="text-align: right;">14,051</td>
 </tr>
 </tbody>
 </table>
@@ -2237,12 +2237,6 @@ so it is deleted the day the change lands.</p>
 <td><code>base/main/default/lwc/*</code></td>
 <td style="text-align: right;">51</td>
 <td>Severity High; none is in the security review's own command (AppExchange + Recommended:Security). Every one is an unused <code>catch (e)</code> binding, and all are removed, without changing any error handling, in a change not yet merged. Not answered as a false positive.</td>
-</tr>
-<tr>
-<td><code>pmd:MethodNamingConventions</code></td>
-<td>every file</td>
-<td style="text-align: right;">1,319</td>
-<td>Fixed by renaming the test methods to camelCase and running the built-in rule again, in a change not yet merged. Not answered as a false positive.</td>
 </tr>
 <tr>
 <td><code>pmd:ApexUnitTestClassShouldHaveRunAs</code></td>

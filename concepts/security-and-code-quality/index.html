@@ -1653,10 +1653,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#two-rules-are-measured-against-this-projects-conventions-not-pmds-defaults" class="md-nav__link">
+  <a href="#one-rule-is-measured-against-this-projects-conventions-not-pmds-defaults" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Two rules are measured against this project's conventions, not PMD's defaults
+        One rule is measured against this project's conventions, not PMD's defaults
       
     </span>
   </a>
@@ -1999,10 +1999,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#two-rules-are-measured-against-this-projects-conventions-not-pmds-defaults" class="md-nav__link">
+  <a href="#one-rule-is-measured-against-this-projects-conventions-not-pmds-defaults" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Two rules are measured against this project's conventions, not PMD's defaults
+        One rule is measured against this project's conventions, not PMD's defaults
       
     </span>
   </a>
@@ -2324,7 +2324,7 @@ decision. None is left behind for style. The decisions:</p>
   reported by two rules, which is why three hooks appear as six findings.</li>
 </ul>
 <h3 id="rules-that-are-switched-off-and-why">Rules that are switched off, and why<a class="headerlink" href="#rules-that-are-switched-off-and-why" title="Permanent link">#</a></h3>
-<p>Four rules are disabled in <code>code-analyzer.yml</code>, each with its reason written next to it. None is
+<p>Three rules are disabled in <code>code-analyzer.yml</code>, each with its reason written next to it. None is
 a security rule, and none runs under the <code>AppExchange</code> + <code>Recommended:Security</code> selectors the
 AppExchange reviewer uses. The counts below are what each rule reports when it is switched back
 on, measured on <code>base/</code> in the same scan:</p>
@@ -2348,34 +2348,31 @@ on, measured on <code>base/</code> in the same scan:</p>
 <td>Reports every test method that doesn't wrap itself in <code>System.runAs</code>: one finding per method, none in shipped code. Tests whose result depends on who is running them (CRUD/FLS, sharing, guest access) already run as a constructed user.</td>
 </tr>
 <tr>
-<td><code>MethodNamingConventions</code></td>
-<td>2,727</td>
-<td>Rejects the <code>test_thing_doesThing</code> naming the whole test suite uses on purpose. Replaced by a retuned copy of the same rule, below.</td>
-</tr>
-<tr>
 <td><code>EmptyStatementBlock</code></td>
 <td>115</td>
 <td>Flags empty bodies that the language or the architecture requires. Replaced by a retuned copy, below.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="two-rules-are-measured-against-this-projects-conventions-not-pmds-defaults">Two rules are measured against this project's conventions, not PMD's defaults<a class="headerlink" href="#two-rules-are-measured-against-this-projects-conventions-not-pmds-defaults" title="Permanent link">#</a></h3>
-<p><code>code-analyzer.yml</code> switches off the last two rules above and re-registers each one through a
-custom ruleset (<code>scripts/lint/pmd/pledgivo-conventions.xml</code>) so that it tests what it is meant to
-test:</p>
+<h3 id="one-rule-is-measured-against-this-projects-conventions-not-pmds-defaults">One rule is measured against this project's conventions, not PMD's defaults<a class="headerlink" href="#one-rule-is-measured-against-this-projects-conventions-not-pmds-defaults" title="Permanent link">#</a></h3>
+<p><code>code-analyzer.yml</code> switches off the last rule above and re-registers it through a custom ruleset
+(<code>scripts/lint/pmd/pledgivo-conventions.xml</code>) so that it tests what it is meant to test:</p>
 <ul>
-<li><strong><code>MethodNamingConventions</code></strong> is retuned to this project's <code>testPattern</code>, so the deliberate
-  <code>test_thing_doesThing</code> convention passes while a badly named production method is still
-  reported.</li>
 <li><strong><code>EmptyStatementBlock</code></strong> is retuned to skip the shapes the language or the architecture
   requires: overrides of a deliberately abstract hook, methods of a class that implements an
   interface, virtual hooks, private no-arg constructors, and a no-arg constructor beside another
   constructor. It still reports every empty <code>if</code>, loop or plain method.</li>
 </ul>
-<p>On this tree the two retuned rules report nothing, so neither appears in the total. They are
-still enforcing: a method named badly and an empty <code>if</code> body are both still reported. That was
-checked against a deliberately bad fixture rather than assumed, because a mis-registered custom
-rule and a correctly-registered one look identical on a clean tree — both produce zero findings.</p>
+<p><code>MethodNamingConventions</code> runs as PMD ships it (owner instruction 2026-11-28). The suite used to
+name its tests <code>test_thing_doesThing</code>, which the built-in rule (default pattern
+<code>[a-z][a-zA-Z0-9]*</code>) reported 1,315 times, and for a while a retuned copy admitted them. The test
+methods are now camelCase (<code>testThingDoesThing</code>), renamed by
+<code>scripts/refactor/camel-case-test-methods.py</code>, the retuned copy was dropped, and the shipped rule
+reports none. A method named badly, in production code or in a test, is reported.</p>
+<p>On this tree the retuned rule reports nothing, so it does not appear in the total. It is still
+enforcing: an empty <code>if</code> body is still reported. That was checked against a deliberately bad
+fixture rather than assumed, because a mis-registered custom rule and a correctly-registered one
+look identical on a clean tree — both produce zero findings.</p>
 <p><code>ApexUnitTestClassShouldHaveAsserts</code> runs as PMD ships it (owner ruling 2026-11-28). It recognises
 only <code>System.assert*</code> and <code>Assert.*</code> in the test method itself, and until that date it was
 disabled in favour of a retuned copy that also accepted this repository's named <code>assert*</code>

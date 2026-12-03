@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Every Salesforce Code Analyzer finding this package does not fix, with the reason and the evidence. Generated from a live scan.">
+        <meta name="description" content="Every Salesforce Code Analyzer finding this package does not fix, with the reason and the evidence. Generated from live scans.">
       
       
       
@@ -98,7 +98,7 @@
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Code Analyzer Exceptions - Pledgivo" />
-<meta property="og:description" content="Every Salesforce Code Analyzer finding this package does not fix, with the reason and the evidence. Generated from a live scan." />
+<meta property="og:description" content="Every Salesforce Code Analyzer finding this package does not fix, with the reason and the evidence. Generated from live scans." />
 <meta property="og:image" content="https://pledgivo.cloudalgo.com/assets/images/social/reference/analyzer-exceptions.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -106,7 +106,7 @@
 <meta property="og:url" content="https://pledgivo.cloudalgo.com/reference/analyzer-exceptions/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Code Analyzer Exceptions - Pledgivo" />
-<meta property="twitter:description" content="Every Salesforce Code Analyzer finding this package does not fix, with the reason and the evidence. Generated from a live scan." />
+<meta property="twitter:description" content="Every Salesforce Code Analyzer finding this package does not fix, with the reason and the evidence. Generated from live scans." />
 <meta property="twitter:image" content="https://pledgivo.cloudalgo.com/assets/images/social/reference/analyzer-exceptions.png" />
 </head>
   
@@ -1761,10 +1761,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#paths-excluded-from-the-scan" class="md-nav__link">
+  <a href="#paths-excluded-from-the-configured-scan" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Paths excluded from the scan
+        Paths excluded from the configured scan
       
     </span>
   </a>
@@ -1777,15 +1777,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#every-finding-and-why-it-stands" class="md-nav__link">
+  <a href="#every-exception-and-why-it-stands" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Every finding, and why it stands
+        Every exception, and why it stands
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Every finding, and why it stands">
+    <nav class="md-nav" aria-label="Every exception, and why it stands">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1805,10 +1805,99 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-not-in-this-report" class="md-nav__link">
+  <a href="#other-findings-and-why-each-stands" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is not in this report
+        Other findings, and why each stands
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Other findings, and why each stands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#slds-1-component-styling-hooks-on-the-base-component-modal-and-buttons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SLDS 1 component styling hooks on the base-component modal and buttons
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#salesforcecommunitybasepath-in-the-module-that-only-experience-builder-pages-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        @salesforce/community/basePath in the module that only Experience Builder pages import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parallel-test-scenarios-that-assert-in-the-test-method-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parallel test scenarios that assert in the test method itself
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-only-a-scan-without-code-analyzeryml-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings only a scan without code-analyzer.yml reports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Findings only a scan without code-analyzer.yml reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#literal-css-values-in-the-packages-own-design-where-the-slds-linter-asks-for-slds-2-styling-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Literal CSS values in the package's own design, where the SLDS linter asks for SLDS 2 styling hooks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timers-that-wait-for-time-itself-where-no-lifecycle-hook-or-event-applies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timers that wait for time itself, where no lifecycle hook or event applies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-that-changes-in-progress-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings that changes in progress remove
       
     </span>
   </a>
@@ -1848,71 +1937,101 @@
 <h1 id="code-analyzer-exceptions">Code Analyzer Exceptions<a class="headerlink" href="#code-analyzer-exceptions" title="Permanent link">#</a></h1>
 <div class="ca-actions" markdown="0">
   <button type="button" class="ca-print" onclick="window.print()">Print / Save as PDF</button>
-  <span class="ca-stamp">Generated 2026-11-28 from a live scan</span>
+  <span class="ca-stamp">Generated 2026-12-03 from a live scan</span>
 </div>
 
 <p>This page exists for one purpose: to answer, in writing and in one place, <em>why</em> every
 Salesforce Code Analyzer finding that this package does not fix is not a defect. It is
 written for a reviewer who has run the scan themselves and wants to check our reasoning
 against the code.</p>
-<p><strong>It is generated, not written.</strong> A script joins a live scan against a triage file and
+<p><strong>It is generated, not written.</strong> A script joins live scans against a triage file and
 fails the build in both directions—a new finding with no written justification fails,
 and a justification whose finding no longer exists also fails. So this page cannot quietly
 go stale: it is either current or the build is red.</p>
+<p>The full response to each finding, on Salesforce's <em>False Positive Documentation</em> template,
+is the <a href="../../assets/security-review/code-analyzer-false-positives.pdf">Code Analyzer false-positive document</a>
+(<a href="../../assets/security-review/code-analyzer-false-positives.xlsx">XLSX</a>, one row per finding).</p>
 <h2 id="scan-summary">Scan summary<a class="headerlink" href="#scan-summary" title="Permanent link">#</a></h2>
+<p>Three scans of <code>base/</code>, every finding of each one answered here:</p>
+<table>
+<thead>
+<tr>
+<th>Scan</th>
+<th style="text-align: right;">Findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The security review's own command (<code>AppExchange</code> + <code>Recommended:Security</code>), run without <code>code-analyzer.yml</code> as a reviewer does</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><code>Recommended</code> + <code>AppExchange</code> with <code>code-analyzer.yml</code> (the CI gate)</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td><code>Recommended</code> + <code>AppExchange</code> without <code>code-analyzer.yml</code></td>
+<td style="text-align: right;">15,370</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>code-analyzer.yml</code>, by severity:</p>
 <table>
 <thead>
 <tr>
 <th>Severity</th>
 <th style="text-align: right;">Findings</th>
-<th>In this report</th>
+<th>How it is answered</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Critical</td>
 <td style="text-align: right;">0</td>
-<td>Every one, individually justified below</td>
+<td>Every one an exception, individually justified below</td>
 </tr>
 <tr>
 <td>High</td>
 <td style="text-align: right;">2</td>
-<td>Every one, individually justified below</td>
+<td>Every one an exception, individually justified below</td>
 </tr>
 <tr>
 <td>Moderate</td>
 <td style="text-align: right;">4</td>
-<td>Style and maintainability only—see <em>What is not in this report</em></td>
+<td>Answered below, under <em>Other findings</em></td>
 </tr>
 <tr>
 <td>Low</td>
-<td style="text-align: right;">4</td>
-<td>Style and maintainability only—see <em>What is not in this report</em></td>
+<td style="text-align: right;">3</td>
+<td>Answered below, under <em>Other findings</em></td>
 </tr>
 <tr>
 <td>Info</td>
 <td style="text-align: right;">4</td>
-<td>Style and maintainability only—see <em>What is not in this report</em></td>
+<td>Answered below, under <em>Other findings</em></td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>14</strong></td>
-<td><strong>2 individually justified</strong></td>
+<td style="text-align: right;"><strong>13</strong></td>
+<td><strong>2 exceptions</strong></td>
 </tr>
 </tbody>
 </table>
 <p><strong>There are no Critical findings.</strong> The remaining High-severity findings are
 enumerated below with a written reason for each, and none of them is a security defect.</p>
 <h2 id="what-this-report-covers">What this report covers<a class="headerlink" href="#what-this-report-covers" title="Permanent link">#</a></h2>
-<p>A finding earns an individual written justification here if it is
+<p>A finding of the configured scan is an <strong>exception</strong> if it is
 <strong>High severity or above</strong>, <em>or</em> if it carries the
-<strong><code>Security</code></strong> tag at any severity. That is the set a security reviewer needs; it is
-defined in the triage file, not chosen per-run.</p>
-<h3 id="paths-excluded-from-the-scan">Paths excluded from the scan<a class="headerlink" href="#paths-excluded-from-the-scan" title="Permanent link">#</a></h3>
-<p>These are declared, not silent. A reviewer should know what was not scanned and why.</p>
+<strong><code>Security</code></strong> tag at any severity: the gate lets it through only on a written,
+individually justified entry. Every other finding, of every scan, has a written
+<strong>response</strong>, which exempts it from nothing: it is still counted by the project's
+findings ratchet, where a new one fails the build.</p>
+<h3 id="paths-excluded-from-the-configured-scan">Paths excluded from the configured scan<a class="headerlink" href="#paths-excluded-from-the-configured-scan" title="Permanent link">#</a></h3>
+<p>These are declared, not silent. A reviewer should know what was not scanned and why.
+Without <code>code-analyzer.yml</code> they are scanned, and their findings are answered or listed below.</p>
 <p><strong><code>base/main/default/staticresources/embedWidget.js</code></strong></p>
 <p>Build output, not source. Generated by <code>node widget-src/build.mjs</code> from widget-src/src/*, minified by esbuild. Findings here are artifacts of minification (mangled names, inlined DOM writes) and cannot be fixed in the file itself. Its hand-written source, widget-src/src, IS scanned: it is a target of the findings ratchet's non-package ESLint run and of its PMD/CPD run (scripts/lint/findings-inventory.py, the three-run scan of 2026-11-28), so the code that becomes this bundle is analysed, only not in its minified form.</p>
-<h2 id="every-finding-and-why-it-stands">Every finding, and why it stands<a class="headerlink" href="#every-finding-and-why-it-stands" title="Permanent link">#</a></h2>
+<h2 id="every-exception-and-why-it-stands">Every exception, and why it stands<a class="headerlink" href="#every-exception-and-why-it-stands" title="Permanent link">#</a></h2>
 <h3 id="stripejs-loaded-from-jsstripecom-in-the-two-visualforce-payment-pages">Stripe.js loaded from js.stripe.com in the two Visualforce payment pages<a class="headerlink" href="#stripejs-loaded-from-jsstripecom-in-the-two-visualforce-payment-pages" title="Permanent link">#</a></h3>
 <p class="ca-meta"><strong>Working as designed</strong> &middot; 2 findings &middot; <code>LoadJavaScriptHtmlScript</code></p>
 
@@ -1940,53 +2059,211 @@ defined in the triage file, not chosen per-run.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="what-is-not-in-this-report">What is not in this report<a class="headerlink" href="#what-is-not-in-this-report" title="Permanent link">#</a></h2>
-<p>The other 12 findings are Moderate, Low and Info style and maintainability
-rules that carry no <code>Security</code> tag. They are not individually justified because none of
-them describes a behaviour a reviewer would act on. The largest groups, for completeness:</p>
+<h2 id="other-findings-and-why-each-stands">Other findings, and why each stands<a class="headerlink" href="#other-findings-and-why-each-stands" title="Permanent link">#</a></h2>
+<p>Moderate, Low and Info findings of the configured scan. None carries a <code>Security</code> tag.</p>
+<h3 id="slds-1-component-styling-hooks-on-the-base-component-modal-and-buttons">SLDS 1 component styling hooks on the base-component modal and buttons<a class="headerlink" href="#slds-1-component-styling-hooks-on-the-base-component-modal-and-buttons" title="Permanent link">#</a></h3>
+<p class="ca-meta"><strong>Working as designed</strong> &middot; 6 findings &middot; <code>@salesforce-ux/slds/no-slds-namespace-for-custom-hooks</code>, <code>@salesforce-ux/slds/no-unsupported-hooks-slds2</code></p>
+
+<p><strong>What the rule flags.</strong> Two SLDS linter rules read <code>--slds-c-*</code> custom properties. <code>no-unsupported-hooks-slds2</code> reports a hook SLDS 2 does not support; <code>no-slds-namespace-for-custom-hooks</code> reports an <code>--slds-</code> name it does not recognise as a hook and asks for it to be renamed into the component's own namespace.</p>
+<p><strong>Why it is not a defect here.</strong> These are not custom hooks. <code>--slds-c-modal-heading-line-height</code>, <code>--slds-c-button-destructive-color-background-active</code> and <code>--slds-c-button-destructive-color-border-active</code> are Salesforce's own component styling hooks, published in the SLDS 1 stylesheet, and they style the <code>lightning-modal</code> and <code>lightning-button</code> base components the package's dialogs are built from. A base component reads only the hook name SLDS defines, so a renamed hook would style nothing. Salesforce documents that SLDS 2 does not yet support component-level <code>--slds-c-*</code> hooks and recommends SLDS 1 themes for orgs whose components use them; in an SLDS 1 org (Lightning Blue) the three declarations keep the dialog heading and the pressed destructive button on the package's design, and in an SLDS 2 org they are simply not read and the base component renders its platform default. Removing them changes the SLDS 1 rendering and gains nothing in SLDS 2.</p>
+<p><strong>How to verify.</strong> <code>grep -n 'slds-c-modal-heading-line-height\|slds-c-button-destructive-color-background-active\|slds-c-button-destructive-color-border-active'</code> over the SLDS 1 stylesheet of <code>@salesforce-ux/design-system</code> 2.26.2 finds each hook defined there. Each of the three declarations in <code>lwc/uiDialogStyles/uiDialogStyles.css</code> carries a comment saying it is kept so SLDS 1 renders unchanged and is unsupported in SLDS 2. The other <code>--slds-c-*</code> declarations in the same <code>:host</code> block are hooks SLDS 2 still supports and are not reported.</p>
 <table>
 <thead>
 <tr>
-<th>Rule</th>
-<th>Severity</th>
-<th style="text-align: right;">Findings</th>
+<th>File</th>
+<th>Line(s)</th>
+<th>Detail</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>cpd:DetectCopyPasteForApex</code></td>
-<td>Info</td>
-<td style="text-align: right;">4</td>
+<td><code>base/main/default/lwc/uiDialogStyles/uiDialogStyles.css</code></td>
+<td>50, 82, 86</td>
+<td>Three declarations in the <code>:host</code> block that themes every <code>lightning/modal</code> dialog: the heading line height and the pressed (active) background and border of the destructive button.</td>
 </tr>
 <tr>
-<td><code>eslint:@salesforce-ux/slds/no-slds-namespace-for-custom-hooks</code></td>
-<td>Low</td>
-<td style="text-align: right;">3</td>
-</tr>
-<tr>
-<td><code>eslint:@salesforce-ux/slds/no-unsupported-hooks-slds2</code></td>
-<td>Moderate</td>
-<td style="text-align: right;">3</td>
-</tr>
-<tr>
-<td><code>eslint:@lwc/lwc-platform/no-community-import</code></td>
-<td>Moderate</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr>
-<td><code>pmd:ApexDoc</code></td>
-<td>Low</td>
-<td style="text-align: right;">1</td>
+<td><code>base/main/default/lwc/uiDialogStyles/uiDialogStyles.css</code></td>
+<td>50, 82, 86</td>
+<td>The same three declarations, reported a second time under this rule.</td>
 </tr>
 </tbody>
 </table>
-<p>The SLDS hardcoded-value rule (<code>no-hardcoded-values-slds2</code>) is not in the table because it is
-disabled in the analyzer configuration, so none of its hits are counted. Its hits would be the
-<em>fallback</em> half of the <code>var(--pf-token, value)</code> pattern this package requires everywhere a
-themeable value appears: the token wins when a campaign sets it, and the fallback renders the
-intended design when it does not. Taking the rule's suggested fix would replace those
-fallbacks and break per-campaign theming, so it is a rule this codebase deliberately
-does not follow.</p>
+<h3 id="salesforcecommunitybasepath-in-the-module-that-only-experience-builder-pages-import"><code>@salesforce/community/basePath</code> in the module that only Experience Builder pages import<a class="headerlink" href="#salesforcecommunitybasepath-in-the-module-that-only-experience-builder-pages-import" title="Permanent link">#</a></h3>
+<p class="ca-meta"><strong>Working as designed</strong> &middot; 1 finding &middot; <code>@lwc/lwc-platform/no-community-import</code></p>
+
+<p><strong>What the rule flags.</strong> <code>@lwc/lwc-platform/no-community-import</code> reports any import of <code>@salesforce/community/*</code>, because a component that imports it can target only an Experience Builder page and cannot be used in any other Salesforce container.</p>
+<p><strong>Why it is not a defect here.</strong> That restriction is the intended one. <code>pfSitePath</code> is the one place a guest page builds a link to another page of the same Experience site: <code>basePath</code> is empty on a site served at the domain root and <code>/&lt;prefix&gt;</code> on a site served under the URL prefix the admin chose, so no bundle may hardcode the prefix. The module is not exposed, and every bundle that imports it is a guest-site page whose only targets are <code>lightningCommunity__Page</code> and <code>lightningCommunity__Default</code>, or a helper those pages render. No internal Lightning page imports it, and the module keeps the import out of the shared base class that internal bundles extend for exactly that reason.</p>
+<p><strong>How to verify.</strong> <code>lwc/pfSitePath/pfSitePath.js-meta.xml</code> has <code>isExposed</code> false and no target. <code>grep -rl 'c/pfSitePath' lwc</code> lists only <code>public*</code> bundles (each targeting only <code>lightningCommunity__Page</code> / <code>lightningCommunity__Default</code>) and <code>pfContactBand</code>, which is itself not exposed and rendered only by those pages. The module's header comment states the rule: never import it from an internal (lex, adm, set) bundle.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Line(s)</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base/main/default/lwc/pfSitePath/pfSitePath.js</code></td>
+<td>12</td>
+<td><code>import BASE_PATH from '@salesforce/community/basePath';</code> in the non-exposed module that builds site-absolute links.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parallel-test-scenarios-that-assert-in-the-test-method-itself">Parallel test scenarios that assert in the test method itself<a class="headerlink" href="#parallel-test-scenarios-that-assert-in-the-test-method-itself" title="Permanent link">#</a></h3>
+<p class="ca-meta"><strong>Working as designed</strong> &middot; 4 findings &middot; <code>DetectCopyPasteForApex</code></p>
+
+<p><strong>What the rule flags.</strong> CPD (copy-paste detection) reports a block of tokens that appears twice.</p>
+<p><strong>Why it is not a defect here.</strong> The four blocks are test code, not shipped behaviour: the same scenario written once for each of two services that share one contract (the FAQ and the custom-question selection savers), or once for each donor model of the Opportunity rollup (a Contact donor and an Account donor). The repeated part is each test's own assertions. Moving them into a shared helper is what PMD's <code>ApexUnitTestClassShouldHaveAsserts</code> reports, because that rule requires every test method to assert itself, and in the rollup tests each assertion on a system access mode must also carry its reason comment at the line that names the mode. Duplicated assertions keep each test readable on its own and keep both rules satisfied.</p>
+<p><strong>How to verify.</strong> The blocks CPD names are inside <code>@IsTest</code> methods; each block ends in <code>Assert</code>/<code>System.assert*</code> calls; the classes are <code>@IsTest</code> and are not part of the package's runtime.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Line(s)</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base/main/default/classes/campaign/service/CampaignFaqService_Test.cls</code></td>
+<td>112, 126</td>
+<td>Two blocks between <code>CampaignFaqService_Test</code> and <code>CustomQuestionService_Test</code> (the same save-permission scenarios for two savers), and two pairs inside <code>OpportunitiesRollup_Test</code> (the same rollup assertions for a Contact donor and an Account donor).</td>
+</tr>
+<tr>
+<td><code>base/main/default/classes/donation/domain/OpportunitiesRollup_Test.cls</code></td>
+<td>131, 255</td>
+<td>Two blocks between <code>CampaignFaqService_Test</code> and <code>CustomQuestionService_Test</code> (the same save-permission scenarios for two savers), and two pairs inside <code>OpportunitiesRollup_Test</code> (the same rollup assertions for a Contact donor and an Account donor).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="findings-only-a-scan-without-code-analyzeryml-reports">Findings only a scan without code-analyzer.yml reports<a class="headerlink" href="#findings-only-a-scan-without-code-analyzeryml-reports" title="Permanent link">#</a></h2>
+<p>The rules and files <code>code-analyzer.yml</code> turns off or narrows, answered as a reviewer will see them.
+Every line of every finding is in the false-positive document's appendix and its XLSX.</p>
+<h3 id="literal-css-values-in-the-packages-own-design-where-the-slds-linter-asks-for-slds-2-styling-hooks">Literal CSS values in the package's own design, where the SLDS linter asks for SLDS 2 styling hooks<a class="headerlink" href="#literal-css-values-in-the-packages-own-design-where-the-slds-linter-asks-for-slds-2-styling-hooks" title="Permanent link">#</a></h3>
+<p class="ca-meta"><strong>Working as designed</strong> &middot; 12,673 findings &middot; <code>@salesforce-ux/slds/no-hardcoded-values-slds2</code></p>
+
+<p><strong>What the rule flags.</strong> <code>@salesforce-ux/slds/no-hardcoded-values-slds2</code> (tags Design, SLDS, Recommended) reports every literal colour, length, font weight or line height in CSS and suggests an SLDS 2 global styling hook with a similar value, or, when SLDS 2 has none, tells the author to remove the value. It is a design-consistency rule. It carries no Security tag and is not selected by the security review's command (<code>AppExchange</code> + <code>Recommended:Security</code>).</p>
+<p><strong>Why it is not a defect here.</strong> The package does not style itself with SLDS 2's global hooks: guest pages render each campaign's own design through the package's theme tokens, and the staff consoles are drawn in the package's own palette and type scale. Taking the rule's suggestion changes each value to the org theme's nearest SLDS 2 value, which is a redesign, and for more than half of the findings the rule itself says SLDS 2 has no hook to use. A literal CSS value has no runtime effect beyond rendering, carries no data, and cannot introduce a vulnerability.</p>
+<p><strong>How to verify.</strong> Run the rule against <code>base/</code> and compare the reported column with the line: the rule does not report a value written as a <code>var(--token, fallback)</code> fallback, so every finding is a plain literal. 6,852 of the 12,673 findings carry the rule's own "There's no replacement styling hook" message.</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th style="text-align: right;">Findings</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base/main/default/lwc/set*</code>, <code>base/main/default/lwc/lex*</code>, <code>base/main/default/lwc/adm*</code> (61 files)</td>
+<td style="text-align: right;">9,373</td>
+<td>The claim that these values should be SLDS 2 hooks does not hold for the staff consoles: they are drawn in the package's own brand palette and type scale (for example Midnight <code>#1c2b46</code> text and the console's own font sizes and spacing), the same design the guest pages use, and an SLDS 2 hook would replace each value with the org theme's nearest one. For 4,887 of these 9,373 findings the rule itself reports that SLDS 2 has no hook for the value.</td>
+</tr>
+<tr>
+<td><code>base/main/default/lwc/public*</code>, <code>base/main/default/lwc/pf*</code>, <code>base/main/default/lwc/df*</code> (18 files)</td>
+<td style="text-align: right;">2,532</td>
+<td>The claim does not hold for the guest pages. The values a campaign can change are read through the package's theme tokens as <code>var(--pf-token, fallback)</code>, and the rule reports none of those. What it reports are values no campaign changes: the page geometry and type scale (padding, margins, widths and heights, 401 font sizes, 254 font weights, line heights), border widths, 49 border radii (30 of them <code>50%</code>, which draws the round elements: radio and status dots, check badges, the giving donut, spinners) and 40 colour values (white text on token-coloured buttons, loading-skeleton and spinner shades, the QR code's ink, and the print stylesheets' black on white for receipts and tickets). For 1,686 of these 2,532 findings the rule itself reports that SLDS 2 has no hook for the value. Replacing the rest with SLDS 2 hooks would give a campaign's page the Salesforce org theme's spacing and type instead of its own design.</td>
+</tr>
+<tr>
+<td><code>base/main/default/lwc/ui*</code> (11 files)</td>
+<td style="text-align: right;">616</td>
+<td>The claim does not hold for the shared primitives for the same reason: they render inside both the staff consoles and the guest pages and carry the package's own design values, which an SLDS 2 hook would replace with the org theme's.</td>
+</tr>
+<tr>
+<td><code>base/main/default/staticresources/PublicFonts/fonts.css</code> (1 file)</td>
+<td style="text-align: right;">152</td>
+<td>The claim is false for this file: these values are <code>@font-face</code> descriptors, which state the weights a packaged font file contains, not styles applied to an element. A styling hook is a CSS custom property, and <code>var()</code> is valid only in property values, so no hook can be used here; removing the descriptor would make the browser treat a variable-weight font as a single weight.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="timers-that-wait-for-time-itself-where-no-lifecycle-hook-or-event-applies">Timers that wait for time itself, where no lifecycle hook or event applies<a class="headerlink" href="#timers-that-wait-for-time-itself-where-no-lifecycle-hook-or-event-applies" title="Permanent link">#</a></h3>
+<p class="ca-meta"><strong>Working as designed</strong> &middot; 12 findings &middot; <code>@lwc/lwc/no-async-operation</code></p>
+
+<p><strong>What the rule flags.</strong> <code>@lwc/lwc/no-async-operation</code> reports every <code>setTimeout</code>, <code>setInterval</code> and <code>requestAnimationFrame</code>, because "asynchronous operations make it difficult to track page performance" and "in most cases, you can use a lifecycle hook instead".</p>
+<p><strong>Why it is not a defect here.</strong> Each remaining timer waits for something no lifecycle hook or DOM event reports: the passage of time (a payment frame that stopped answering, a "still working" note), a status that changes on the server while the guest waits, a search box that should settle before a query, or a measured layout that must hold still for two frames. The guest pages cannot be pushed to: <code>lightning/empApi</code> is for Lightning Experience only, and a site's guest user holds no API session for a raw Streaming API subscription, so the page polls. Every timer is held in a field and cleared when the component is removed or the wait ends, which is the performance hazard the rule exists to catch.</p>
+<p><strong>How to verify.</strong> At each listed line the timer handle is stored on the component (<code>this._pollTimer</code>, <code>this._paymentSlowTimer</code>, <code>this._paymentTimeout</code>, <code>this._searchTimer</code>, <code>this._namesRecheck</code>) and cleared with <code>clearInterval</code>/<code>clearTimeout</code> in <code>disconnectedCallback()</code> and when the wait resolves; the two <code>requestAnimationFrame</code> calls in <code>dfForm</code> are single frames guarded by a sequence number or capped at 30 attempts.</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th style="text-align: right;">Findings</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base/main/default/lwc/dfForm/dfForm.js</code> (1 file)</td>
+<td style="text-align: right;">5</td>
+<td>No lifecycle hook replaces these: a guest cannot be pushed the payment result, a timeout is by definition the absence of an event, <code>renderedCallback</code> does not fire when the same error message repeats (the case the shake exists for), and a ResizeObserver reports changes but not that a width has stopped changing. The poll and both timeouts are cleared in <code>disconnectedCallback()</code> and when the payment resolves.</td>
+</tr>
+<tr>
+<td><code>base/main/default/lwc/lexDonorsConsole/lexDonorsConsole.js</code> (1 file)</td>
+<td style="text-align: right;">1</td>
+<td>Every keystroke would otherwise run a paged query and five count queries on the server; the timer waits until typing stops, is replaced on each keystroke, and is cleared in <code>disconnectedCallback()</code>. The event alternative, <code>lightning-input</code>'s commit on Enter or blur, would end search-as-you-type, which is a behaviour change rather than an equivalent.</td>
+</tr>
+<tr>
+<td><code>base/main/default/lwc/publicEventRegistration/publicEventRegistration.js</code> (1 file)</td>
+<td style="text-align: right;">4</td>
+<td>As in the donation form, the guest page cannot be pushed the order's status and a timeout has no event; the handles are stored on the component and cleared in <code>disconnectedCallback()</code> and when the wait resolves.</td>
+</tr>
+<tr>
+<td><code>base/main/default/lwc/publicThankYou/publicThankYou.js</code> (1 file)</td>
+<td style="text-align: right;">1</td>
+<td>The gift is finalised on the server after the donor reaches the page, and the receipt fills in once it is; the guest page cannot be pushed that change, so it re-reads on a fixed schedule. The pending timer is cleared before each new one and when the page is removed.</td>
+</tr>
+<tr>
+<td><code>base/main/default/lwc/publicDonorDashboard/publicDonorDashboard.js</code> (1 file)</td>
+<td style="text-align: right;">1</td>
+<td>The names are processed by a queued job, so nothing on the page can say when it has finished; one re-read clears the "names pending" banner without a reload. The pending timer is replaced on each submit and cleared when the page is removed.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="findings-that-changes-in-progress-remove">Findings that changes in progress remove<a class="headerlink" href="#findings-that-changes-in-progress-remove" title="Permanent link">#</a></h2>
+<p>Not claimed as false positives. Each entry fails the build as soon as its findings are gone,
+so it is deleted the day the change lands.</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Files</th>
+<th style="text-align: right;">Findings</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eslint:no-unused-vars</code></td>
+<td><code>base/main/default/lwc/*</code></td>
+<td style="text-align: right;">51</td>
+<td>Severity High; none is in the security review's own command (AppExchange + Recommended:Security). Every one is an unused <code>catch (e)</code> binding, and all are removed, without changing any error handling, in a change not yet merged. Not answered as a false positive.</td>
+</tr>
+<tr>
+<td><code>pmd:MethodNamingConventions</code></td>
+<td>every file</td>
+<td style="text-align: right;">1,319</td>
+<td>Fixed by renaming the test methods to camelCase and running the built-in rule again, in a change not yet merged. Not answered as a false positive.</td>
+</tr>
+<tr>
+<td><code>pmd:ApexUnitTestClassShouldHaveRunAs</code></td>
+<td>every file</td>
+<td style="text-align: right;">1,092</td>
+<td>Fixed in a change not yet merged, where every test runs as a persona user. Not answered as a false positive.</td>
+</tr>
+<tr>
+<td><code>pmd:EmptyStatementBlock</code></td>
+<td>every file</td>
+<td style="text-align: right;">75</td>
+<td>Fixed in a change not yet merged (a new doValidate contract, test doubles that record their calls, unneeded constructors removed), which writes the verdicts for any block that remains. Not answered as a false positive.</td>
+</tr>
+<tr>
+<td><code>eslint:*</code></td>
+<td><code>base/main/default/staticresources/embedWidget.js</code></td>
+<td style="text-align: right;">135</td>
+<td>The generated embed-widget bundle is rewritten without Preact in a change not yet merged, which also stops the package's own scan ignoring the file. Its findings include three High <code>@lwc/lwc/no-inner-html</code> in the security review's own command. Not answered as a false positive.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="provenance">Provenance<a class="headerlink" href="#provenance" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -1998,11 +2275,15 @@ does not follow.</p>
 <tbody>
 <tr>
 <td>Generated</td>
-<td>2026-11-28</td>
+<td>2026-12-03</td>
 </tr>
 <tr>
 <td>Triage source</td>
 <td><code>scripts/lint/analyzer-exceptions.json</code></td>
+</tr>
+<tr>
+<td>Verdict rules</td>
+<td><code>scripts/lint/analyzer_verdicts.py</code></td>
 </tr>
 <tr>
 <td>Generator</td>
@@ -2010,15 +2291,15 @@ does not follow.</p>
 </tr>
 <tr>
 <td>Rule set</td>
-<td><code>sf code-analyzer run --config-file code-analyzer.yml --rule-selector Recommended --rule-selector AppExchange</code> — a superset of the AppExchange security review's own <code>AppExchange</code> + <code>Recommended:Security</code> command</td>
+<td><code>sf code-analyzer run --rule-selector Recommended --rule-selector AppExchange</code>, with and without <code>code-analyzer.yml</code>, and the AppExchange security review's own <code>AppExchange</code> + <code>Recommended:Security</code> command without it</td>
 </tr>
 <tr>
 <td>Analyzer config</td>
 <td><code>code-analyzer.yml</code> + <code>scripts/lint/pmd/pledgivo-conventions.xml</code></td>
 </tr>
 <tr>
-<td>Findings in scan</td>
-<td>14 (after declared path exclusions)</td>
+<td>Findings in the configured scan</td>
+<td>13 (after declared path exclusions)</td>
 </tr>
 </tbody>
 </table>

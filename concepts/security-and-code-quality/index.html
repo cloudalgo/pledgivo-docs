@@ -2146,7 +2146,7 @@ demonstrably needs. A guest submission is written as a staging row and picked up
 job running in an authenticated context — a guest cannot create a Contact or an Opportunity, and
 cannot read one back.</p>
 <h2 id="the-latest-scan">The latest scan<a class="headerlink" href="#the-latest-scan" title="Permanent link">#</a></h2>
-<p class="fn-chip">Scanned 28 November 2026 · Code Analyzer 0.53.0 (CLI plugin 5.16.0) · rule selectors <code>Recommended</code> + <code>AppExchange</code></p>
+<p class="fn-chip">Scanned 3 December 2026 · Code Analyzer 0.53.0 (CLI plugin 5.16.0) · rule selectors <code>Recommended</code> + <code>AppExchange</code></p>
 
 <p>Engines: PMD, ESLint (including the LWC and SLDS rule sets), CPD, RetireJS, and Code Analyzer's
 regex engine. The table below is scoped to <code>base/</code>, the packaged source, and only that. The gate
@@ -2170,22 +2170,33 @@ that a local build script does. The next section widens the lens to the whole re
 </tr>
 <tr>
 <td>Moderate</td>
-<td>10</td>
+<td>4</td>
 </tr>
 <tr>
 <td>Low</td>
-<td>85</td>
+<td>3</td>
 </tr>
 <tr>
 <td>Info</td>
-<td>98</td>
+<td>4</td>
 </tr>
 </tbody>
 </table>
-<p><strong>195 total</strong>, down from 1,200 on 28 September. The two High findings are the Stripe.js script
+<p><strong>13 total</strong>, down from 1,200 on 28 September. The two High findings are the Stripe.js script
 tag described <a href="#every-security-tagged-finding-and-what-it-is">below</a>. Run against only the
 <code>AppExchange</code> and <code>Recommended:Security</code> selectors, which is the command the AppExchange reviewer
 runs, the scan returns exactly those two findings and nothing else.</p>
+<p>A reviewer runs that command in their own environment, without this project's
+<code>code-analyzer.yml</code>, so the package is also scanned the way they will scan it: from a copy of
+<code>base/</code> with no configuration file. That run reports 5 findings: the same two, and three
+<code>no-inner-html</code> findings, severity High, inside the generated embed-widget bundle, which a change
+in progress rewrites; until it lands, those three are listed but not answered. Without the file, the
+wider <code>Recommended</code> + <code>AppExchange</code> selection reports 15,370, nearly all of them rules the
+configuration turns off. Among them are 51 High-severity <code>no-unused-vars</code> findings (unused
+<code>catch (e)</code> bindings), none of them in the review's command, which another change in progress
+removes. CI runs both config-free scans on every pull request and fails if any of their findings
+has no verdict: either a written answer, or an entry that names the change removing it and pins its
+exact count, so a new finding, or one more severe than the entry recorded, still fails.</p>
 <p>What changed since September was fixed in the code, not switched off. Every public class, method
 and property in the shipped Apex has an ApexDoc block, unused local variables are gone, field
 declarations come before methods, and a vendored third-party library the package used to carry as
@@ -2445,8 +2456,8 @@ the submission see the same document.</p>
 <td><a href="../../assets/security-review/checkmarx-false-positives.pdf">PDF</a> · <a href="../../assets/security-review/checkmarx-false-positives.xlsx">XLSX</a></td>
 </tr>
 <tr>
-<td>Salesforce Code Analyzer, <code>AppExchange</code> + <code>Recommended:Security</code> (the command in <a href="#the-latest-scan">The latest scan</a>)</td>
-<td>Every finding in the table above, one response each, joined from the same triage record CI enforces. Each response states the scanner's claim in its own words, why that claim is false at that site, the supporting detail, the evidence to check against the code, and the sources it relies on</td>
+<td>Salesforce Code Analyzer: the review's <code>AppExchange</code> + <code>Recommended:Security</code> command and the wider <code>Recommended</code> + <code>AppExchange</code> selection, each with and without this project's configuration file (see <a href="#the-latest-scan">The latest scan</a>)</td>
+<td>Every finding those four scans report that is not fixed, one response per rule and reason, joined from the same triage record CI enforces; every finding is listed with its file and line in the appendix and as its own row in the XLSX. Each response states the scanner's claim in its own words, why that claim is false, the supporting detail, the evidence to check against the code, and the sources it relies on. Findings an open change removes are listed separately and not claimed as false positives</td>
 <td><a href="../../assets/security-review/code-analyzer-false-positives.pdf">PDF</a> · <a href="../../assets/security-review/code-analyzer-false-positives.xlsx">XLSX</a></td>
 </tr>
 </tbody>
@@ -2454,8 +2465,8 @@ the submission see the same document.</p>
 <p>Both PDFs follow the <em>False Positive Documentation</em> template Salesforce's security team
 gives partners: the application, package and version, partner and filing date once, then the
 template's four questions — vulnerability name, detected by, detailed explanation, evidence —
-repeated once per finding (one per flagged code location for Checkmarx, one per reported
-finding for Code Analyzer), with the box the Salesforce reviewer fills in left blank under each
+repeated once per finding (one per flagged code location for Checkmarx; for Code Analyzer, one
+per rule and reason, or per site where findings need answering one by one), with the box the Salesforce reviewer fills in left blank under each
 one. The explanation has a fixed shape: the scanner's claim (the rule's own description and the
 statement it points at), one paragraph stating why that claim is false for this statement, the
 supporting detail, and the Salesforce or vendor documentation each reason rests on; the evidence

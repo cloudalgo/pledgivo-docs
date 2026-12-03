@@ -2146,7 +2146,7 @@ demonstrably needs. A guest submission is written as a staging row and picked up
 job running in an authenticated context — a guest cannot create a Contact or an Opportunity, and
 cannot read one back.</p>
 <h2 id="the-latest-scan">The latest scan<a class="headerlink" href="#the-latest-scan" title="Permanent link">#</a></h2>
-<p class="fn-chip">Scanned 3 December 2026 · Code Analyzer 0.53.0 (CLI plugin 5.16.0) · rule selectors <code>Recommended</code> + <code>AppExchange</code></p>
+<p class="fn-chip">Scanned 4 December 2026 · Code Analyzer 0.53.0 (CLI plugin 5.16.0) · rule selectors <code>Recommended</code> + <code>AppExchange</code></p>
 
 <p>Engines: PMD, ESLint (including the LWC and SLDS rule sets), CPD, RetireJS, and Code Analyzer's
 regex engine. The table below is scoped to <code>base/</code>, the packaged source, and only that. The gate
@@ -2170,11 +2170,11 @@ that a local build script does. The next section widens the lens to the whole re
 </tr>
 <tr>
 <td>Moderate</td>
-<td>4</td>
+<td>1</td>
 </tr>
 <tr>
 <td>Low</td>
-<td>3</td>
+<td>0</td>
 </tr>
 <tr>
 <td>Info</td>
@@ -2182,16 +2182,15 @@ that a local build script does. The next section widens the lens to the whole re
 </tr>
 </tbody>
 </table>
-<p><strong>13 total</strong>, down from 1,200 on 28 September. The two High findings are the Stripe.js script
+<p><strong>7 total</strong>, down from 1,200 on 28 September. The two High findings are the Stripe.js script
 tag described <a href="#every-security-tagged-finding-and-what-it-is">below</a>. Run against only the
 <code>AppExchange</code> and <code>Recommended:Security</code> selectors, which is the command the AppExchange reviewer
 runs, the scan returns exactly those two findings and nothing else.</p>
 <p>A reviewer runs that command in their own environment, without this project's
 <code>code-analyzer.yml</code>, so the package is also scanned the way they will scan it: from a copy of
-<code>base/</code> with no configuration file. That run reports 5 findings: the same two, and three
-<code>no-inner-html</code> findings, severity High, inside the generated embed-widget bundle, which a change
-in progress rewrites; until it lands, those three are listed but not answered. Without the file, the
-wider <code>Recommended</code> + <code>AppExchange</code> selection reports 15,319, nearly all of them rules the
+<code>base/</code> with no configuration file. That run reports 2 findings: the same two Stripe.js
+script tags, and nothing else. Without the file, the
+wider <code>Recommended</code> + <code>AppExchange</code> selection reports 12,707, nearly all of them rules the
 configuration turns off. It used to report 51 more: High-severity <code>no-unused-vars</code> findings, each
 an unused <code>catch (e)</code> binding in a component. They were removed in December 2026 without changing
 what any of those components catches, shows or falls back to: each now uses the promise's own
@@ -2219,22 +2218,22 @@ Today that count is:</p>
 <tbody>
 <tr>
 <td><strong>Real findings</strong></td>
-<td><strong>197</strong></td>
+<td><strong>7</strong></td>
 </tr>
 <tr>
 <td>Raw findings</td>
-<td>493</td>
+<td>335</td>
 </tr>
 <tr>
 <td>Deliberate lint fixtures</td>
-<td>296</td>
+<td>328</td>
 </tr>
 </tbody>
 </table>
 <p>The fixtures are bad code on purpose: each one proves that a lint in the repository still fires
 when it should. They are counted separately, never fixed, and never part of the real total.</p>
 <p>Sprint 6B set out to burn the real count down. It started at <strong>556</strong> real findings (850 raw, 294
-of them fixtures) and stands at <strong>197</strong> on <code>main</code> today. The ratchet is what keeps it there: every
+of them fixtures) and stands at <strong>7</strong> today. The ratchet is what keeps it there: every
 rule has an exact budget, so a rule above its number fails the pull request and a rule below its
 number fails too, which forces each fix to lower its own number. No suppression can be added to
 make a count fall, because every kind of suppression has a number of its own and the list of what
@@ -2242,7 +2241,7 @@ each one covers may only shrink. Every engine has to have run, and each run's li
 rules may only shrink. The full mechanism is described under
 <a href="#how-it-stays-this-way">How it stays this way</a>.</p>
 <h3 id="what-remains-rule-by-rule">What remains, rule by rule<a class="headerlink" href="#what-remains-rule-by-rule" title="Permanent link">#</a></h3>
-<p>The 197 real findings, by rule:</p>
+<p>The 7 real findings, by rule:</p>
 <table>
 <thead>
 <tr>
@@ -2254,40 +2253,10 @@ rules may only shrink. The full mechanism is described under
 </thead>
 <tbody>
 <tr>
-<td><code>ApexDoc</code></td>
-<td>82</td>
-<td>Test classes and test helpers only</td>
-<td>Deferred until the test-suite trim lands, so the work goes only to the tests that stay</td>
-</tr>
-<tr>
 <td><code>DetectCopyPasteForApex</code></td>
-<td>79</td>
-<td>77 in test code, 2 in the framework</td>
-<td>The 77 wait for the test-suite trim. The 2 are an owner decision, below</td>
-</tr>
-<tr>
-<td><code>DetectCopyPasteForJavascript</code></td>
-<td>21</td>
-<td>19 in packaged LWC, 2 in e2e scripts</td>
-<td>Being fixed in an open Sprint 6B task</td>
-</tr>
-<tr>
-<td><code>no-inline-disable</code></td>
-<td>6</td>
-<td>Packaged LWC</td>
-<td>Being fixed in the same open task</td>
-</tr>
-<tr>
-<td><code>no-slds-namespace-for-custom-hooks</code></td>
-<td>3</td>
-<td><code>uiDialogStyles.css</code></td>
-<td>Owner decision, below</td>
-</tr>
-<tr>
-<td><code>no-unsupported-hooks-slds2</code></td>
-<td>3</td>
-<td><code>uiDialogStyles.css</code></td>
-<td>Owner decision, below</td>
+<td>4</td>
+<td>Test classes only (<code>CampaignFaqService_Test</code>, <code>CustomQuestionService_Test</code>, <code>OpportunitiesRollup_Test</code>)</td>
+<td>Counted, with an exact budget of 154 duplicated lines</td>
 </tr>
 <tr>
 <td><code>LoadJavaScriptHtmlScript</code></td>
@@ -2303,27 +2272,25 @@ rules may only shrink. The full mechanism is described under
 </tr>
 </tbody>
 </table>
-<p>Every remaining finding is either being fixed in an open Sprint 6B task or is a recorded owner
-decision. None is left behind for style. The decisions:</p>
+<p>Three of the seven are recorded owner decisions; the other four are copy-paste inside test
+classes, counted and budgeted. The decisions:</p>
 <ul>
 <li><strong>The two Stripe.js findings.</strong> Stripe requires its script to load from <code>js.stripe.com</code>, never
   bundled or pinned, for PCI reasons. This is the one external script in the package and the one
   exception to the rule that nothing external loads. It runs in a Visualforce iframe that holds
   no Salesforce session.</li>
-<li><strong>The framework's runners are no longer duplicated.</strong> Until 2026-11-28 the framework's <code>Dml</code>
-  and <code>Query</code> each kept a <code>with sharing</code> and a <code>without sharing</code> runner that differed only by the
-  keyword, which the analyzer counted as two copy-paste findings. Every statement now runs in one
-  of two framework runners, <code>WithSharingRunner</code> (user mode and system mode with sharing) and
-  <code>WithoutSharingRunner</code>, the package's one non-test <code>without sharing</code> class, and a call site that knows
-  its mode names it in the call (<code>Dml.systemWithoutSharing()</code>, a query's <code>.systemWithSharing()</code>),
-  so it reaches exactly one statement. Every other class is <code>with sharing</code>.</li>
 <li><strong><code>pfSitePath</code>'s <code>@salesforce/community</code> import.</strong> The platform requires that import to
   resolve a site's base path, and the Apex alternative reintroduces a bug the import fixed. It
   stays as a counted finding.</li>
-<li><strong>The three SLDS 1 styling hooks in <code>uiDialogStyles.css</code>.</strong> SLDS 2 has no equivalent for them,
-  and keeping them means orgs still on SLDS 1 render the dialogs exactly as before. Each hook is
-  reported by two rules, which is why three hooks appear as six findings.</li>
 </ul>
+<p>Not a finding any more, and not one of the decisions:</p>
+<p><strong>The framework's runners are no longer duplicated.</strong> Until 2026-11-28 the framework's <code>Dml</code>
+and <code>Query</code> each kept a <code>with sharing</code> and a <code>without sharing</code> runner that differed only by the
+keyword, which the analyzer counted as two copy-paste findings. Every statement now runs in one
+of two framework runners, <code>WithSharingRunner</code> (user mode and system mode with sharing) and
+<code>WithoutSharingRunner</code>, the package's one non-test <code>without sharing</code> class, and a call site that knows
+its mode names it in the call (<code>Dml.systemWithoutSharing()</code>, a query's <code>.systemWithSharing()</code>),
+so it reaches exactly one statement. Every other class is <code>with sharing</code>.</p>
 <h3 id="rules-that-are-switched-off-and-why">Rules that are switched off, and why<a class="headerlink" href="#rules-that-are-switched-off-and-why" title="Permanent link">#</a></h3>
 <p>Two rules are disabled in <code>code-analyzer.yml</code>, each with its reason written next to it. None is
 a security rule, and none runs under the <code>AppExchange</code> + <code>Recommended:Security</code> selectors the
@@ -2394,7 +2361,7 @@ their own body: a request a test pins byte for byte, a "nothing was written" che
 Unit of Work, a refusal envelope. So the shipped rule reports none, and a test with no assertion
 fails the findings ratchet.</p>
 <h2 id="every-security-tagged-finding-and-what-it-is">Every security-tagged finding, and what it is<a class="headerlink" href="#every-security-tagged-finding-and-what-it-is" title="Permanent link">#</a></h2>
-<p>The analyzer tags 2 findings across the whole package as security-relevant (scan of 2026-11-28,
+<p>The analyzer tags 2 findings across the whole package as security-relevant (scan of 2026-12-04,
 <code>AppExchange</code> + <code>Recommended:Security</code> rule selectors — the same command the AppExchange reviewer
 runs). Both are listed here with a verdict, and both are also recorded in the project's triage
 record and annotated in the code itself.</p>
@@ -2557,7 +2524,7 @@ that a rule added in a new analyzer release surfaces against unchanged code.</p>
 <p>Alongside it, a separate workflow audits the package's shipped JavaScript dependencies weekly and
 on every pull request, and fails on any advisory at any severity.</p>
 <h2 id="test-coverage">Test coverage<a class="headerlink" href="#test-coverage" title="Permanent link">#</a></h2>
-<p>145 Apex test classes and over 2,300 test methods ship inside the package. Salesforce recomputes
+<p>275 Apex test classes and 1,349 test methods ship inside the package. Salesforce recomputes
 coverage itself when a package version is built and refuses to release one below 75%; the current
 version measured <strong>95%</strong>.</p>
 <p>Coverage is also verified across account models a development org can't reproduce. Before a

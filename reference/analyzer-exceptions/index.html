@@ -1800,17 +1800,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#slds-1-component-styling-hooks-on-the-base-component-modal-and-buttons" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SLDS 1 component styling hooks on the base-component modal and buttons
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#salesforcecommunitybasepath-in-the-module-that-only-experience-builder-pages-import" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1950,11 +1939,11 @@ is the <a href="../../assets/security-review/code-analyzer-false-positives.pdf">
 </tr>
 <tr>
 <td><code>Recommended</code> + <code>AppExchange</code> with <code>code-analyzer.yml</code> (the CI gate)</td>
-<td style="text-align: right;">13</td>
+<td style="text-align: right;">7</td>
 </tr>
 <tr>
 <td><code>Recommended</code> + <code>AppExchange</code> without <code>code-analyzer.yml</code></td>
-<td style="text-align: right;">12,713</td>
+<td style="text-align: right;">12,707</td>
 </tr>
 </tbody>
 </table>
@@ -1980,12 +1969,12 @@ is the <a href="../../assets/security-review/code-analyzer-false-positives.pdf">
 </tr>
 <tr>
 <td>Moderate</td>
-<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
 <td>Answered below, under <em>Other findings</em></td>
 </tr>
 <tr>
 <td>Low</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
 <td>Answered below, under <em>Other findings</em></td>
 </tr>
 <tr>
@@ -1995,7 +1984,7 @@ is the <a href="../../assets/security-review/code-analyzer-false-positives.pdf">
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>13</strong></td>
+<td style="text-align: right;"><strong>7</strong></td>
 <td><strong>2 exceptions</strong></td>
 </tr>
 </tbody>
@@ -2039,33 +2028,6 @@ findings ratchet, where a new one fails the build.</p>
 </table>
 <h2 id="other-findings-and-why-each-stands">Other findings, and why each stands<a class="headerlink" href="#other-findings-and-why-each-stands" title="Permanent link">#</a></h2>
 <p>Moderate, Low and Info findings of the configured scan. None carries a <code>Security</code> tag.</p>
-<h3 id="slds-1-component-styling-hooks-on-the-base-component-modal-and-buttons">SLDS 1 component styling hooks on the base-component modal and buttons<a class="headerlink" href="#slds-1-component-styling-hooks-on-the-base-component-modal-and-buttons" title="Permanent link">#</a></h3>
-<p class="ca-meta"><strong>Working as designed</strong> &middot; 6 findings &middot; <code>@salesforce-ux/slds/no-slds-namespace-for-custom-hooks</code>, <code>@salesforce-ux/slds/no-unsupported-hooks-slds2</code></p>
-
-<p><strong>What the rule flags.</strong> Two SLDS linter rules read <code>--slds-c-*</code> custom properties. <code>no-unsupported-hooks-slds2</code> reports a hook SLDS 2 does not support; <code>no-slds-namespace-for-custom-hooks</code> reports an <code>--slds-</code> name it does not recognise as a hook and asks for it to be renamed into the component's own namespace.</p>
-<p><strong>Why it is not a defect here.</strong> These are not custom hooks. <code>--slds-c-modal-heading-line-height</code>, <code>--slds-c-button-destructive-color-background-active</code> and <code>--slds-c-button-destructive-color-border-active</code> are Salesforce's own component styling hooks, published in the SLDS 1 stylesheet, and they style the <code>lightning-modal</code> and <code>lightning-button</code> base components the package's dialogs are built from. A base component reads only the hook name SLDS defines, so a renamed hook would style nothing. Salesforce documents that SLDS 2 does not yet support component-level <code>--slds-c-*</code> hooks and recommends SLDS 1 themes for orgs whose components use them; in an SLDS 1 org (Lightning Blue) the three declarations keep the dialog heading and the pressed destructive button on the package's design, and in an SLDS 2 org they are simply not read and the base component renders its platform default. Removing them changes the SLDS 1 rendering and gains nothing in SLDS 2.</p>
-<p><strong>How to verify.</strong> <code>grep -n 'slds-c-modal-heading-line-height\|slds-c-button-destructive-color-background-active\|slds-c-button-destructive-color-border-active'</code> over the SLDS 1 stylesheet of <code>@salesforce-ux/design-system</code> 2.26.2 finds each hook defined there. Each of the three declarations in <code>lwc/uiDialogStyles/uiDialogStyles.css</code> carries a comment saying it is kept so SLDS 1 renders unchanged and is unsupported in SLDS 2. The other <code>--slds-c-*</code> declarations in the same <code>:host</code> block are hooks SLDS 2 still supports and are not reported.</p>
-<table>
-<thead>
-<tr>
-<th>File</th>
-<th>Line(s)</th>
-<th>Detail</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>base/main/default/lwc/uiDialogStyles/uiDialogStyles.css</code></td>
-<td>50, 82, 86</td>
-<td>Three declarations in the <code>:host</code> block that themes every <code>lightning/modal</code> dialog: the heading line height and the pressed (active) background and border of the destructive button.</td>
-</tr>
-<tr>
-<td><code>base/main/default/lwc/uiDialogStyles/uiDialogStyles.css</code></td>
-<td>50, 82, 86</td>
-<td>The same three declarations, reported a second time under this rule.</td>
-</tr>
-</tbody>
-</table>
 <h3 id="salesforcecommunitybasepath-in-the-module-that-only-experience-builder-pages-import"><code>@salesforce/community/basePath</code> in the module that only Experience Builder pages import<a class="headerlink" href="#salesforcecommunitybasepath-in-the-module-that-only-experience-builder-pages-import" title="Permanent link">#</a></h3>
 <p class="ca-meta"><strong>Working as designed</strong> &middot; 1 finding &middot; <code>@lwc/lwc-platform/no-community-import</code></p>
 
@@ -2264,7 +2226,7 @@ Every line of every finding is in the false-positive document's appendix and its
 </tr>
 <tr>
 <td>Findings in the configured scan</td>
-<td>13 (after declared path exclusions)</td>
+<td>7 (after declared path exclusions)</td>
 </tr>
 </tbody>
 </table>

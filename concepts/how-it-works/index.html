@@ -2084,7 +2084,7 @@
       "body": "Card entry happens on a Visualforce page shown in an iframe. Stripe.js is loaded there and nowhere else, because Stripe requires it to come straight from Stripe. The card number goes from the donor's browser to Stripe, and Salesforce only ever sees the payment's Id.",
       "code": ["stripePayment.page", "stripePaymentReturn.page", "StripePaymentPageController"] },
     { "id": "widget", "kind": "external", "x": 680, "y": 44, "w": 150, "h": 68,
-      "tag": "Your own website", "title": "Donate widget", "sub": "embedWidget.js\nPreact · Shadow DOM",
+      "tag": "Your own website", "title": "Donate widget", "sub": "embedWidget.js\nPlain JavaScript · Shadow DOM",
       "body": "A script tag you paste into your own website. It shows a campaign's amounts or ticket tiers and its progress bar, then sends the donor to your /donate page with their choice filled in. It never collects payment details.",
       "code": ["embedWidget.js (static resource)", "lexEmbedBuilder"],
       "more": { "text": "Embed a donate widget", "href": "../../guides/embed-donate-widget/" } },

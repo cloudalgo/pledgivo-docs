@@ -2029,7 +2029,7 @@ Skipping any one of them is the most common cause of "the widget doesn't show up
 <h2 id="1-get-the-embed-code">1. Get the embed code<a class="headerlink" href="#1-get-the-embed-code" title="Permanent link">#</a></h2>
 <p>Open the <strong>Campaign</strong> record and find the <strong>Embed &amp; Share</strong> panel.</p>
 <div class="fn-shot"><img src="../../assets/images/cd-05-embed-share.png" alt="Embed and Share panel on a Campaign record with the Form mode selected and its snippet"></div>
-<p class="fn-figure-caption"><b>What it shows.</b> The panel with <b>Form</b> selected. The snippet is two pieces and you need both: a <code>&lt;script&gt;</code> that loads the widget from your own Experience site, and a <code>&lt;div data-donation-widget&gt;</code> carrying the mode and the campaign slug. Change the mode toggle and the snippet below it rewrites itself — the only difference between the three is <code>data-mode</code>. The line under the code block links straight to the allowlist screen you have to visit before any of it works, and <b>Preview live</b> opens the real hosted page in a new tab so you can check the campaign before you paste anything anywhere.</p>
+<p class="fn-figure-caption"><b>What it shows.</b> The panel with <b>Form</b> selected. This screenshot was taken before the snippet changed and shows the earlier two-piece snippet: a <code>&lt;script&gt;</code> plus a separate <code>&lt;div data-donation-widget&gt;</code>. The panel now generates one <code>&lt;script&gt;</code> tag instead, which loads the widget from your own Experience site and carries the mode and the campaign slug itself, so the widget appears right where the tag sits. Change the mode toggle and the snippet below it rewrites itself — the only difference between the three is <code>data-mode</code>. The line under the code block links straight to the allowlist screen you have to visit before any of it works, and <b>Preview live</b> opens the real hosted page in a new tab so you can check the campaign before you paste anything anywhere.</p>
 
 <p>Choose an embed type:</p>
 <table>
@@ -2075,13 +2075,21 @@ override always wins over the name.</p>
 <p>The hosted donation page is deliberately different: it keeps the <strong>form title</strong> (default
 "Make your gift"), because the campaign's name is already on the page around the form.</p>
 </div>
-<p>Click <strong>Copy code</strong> — it copies a small HTML snippet (a <code>&lt;script&gt;</code> tag plus a widget element).</p>
+<p>Click <strong>Copy code</strong> — it copies one small HTML tag, a <code>&lt;script&gt;</code> that carries the mode and the campaign slug.</p>
 <h2 id="2-place-it-on-the-external-site">2. Place it on the external site<a class="headerlink" href="#2-place-it-on-the-external-site" title="Permanent link">#</a></h2>
-<p>Paste the snippet wherever the campaign should appear. It's plain HTML, so it works with a
+<p>Paste the snippet exactly where the campaign should appear: the widget is drawn right after the tag, in the page body. (A tag pasted into the page's <code>&lt;head&gt;</code> has no place beside it, so its widget goes at the top of the page.) It's plain HTML, so it works with a
 Custom HTML block/element in WordPress, Squarespace, Webflow, Wix, Shopify, or a
 traditional HTML/CSS site. Avoid "visual" editors that strip <code>&lt;script&gt;</code> tags — use the
 platform's Custom HTML / Code / Embed block instead.</p>
-<p>More than one campaign can go on the same page — each gets its own snippet.</p>
+<p>More than one campaign can go on the same page — each gets its own snippet, and each draws its own widget beside its own tag.</p>
+<div class="admonition warning">
+<p class="admonition-title">Changed paste step: re-copy any earlier snippet</p>
+<p>Earlier snippets were a <code>&lt;script&gt;</code> tag <strong>plus</strong> a separate <code>&lt;div data-donation-widget ...&gt;</code> that held the
+mode and slug. The widget no longer searches the page for that <code>&lt;div&gt;</code>: it reads its options from its own
+<code>&lt;script&gt;</code> tag. An old snippet keeps loading but shows "Donations are currently unavailable." (the script
+tag has no campaign slug) and leaves the old <code>&lt;div&gt;</code> empty. Open the campaign's <strong>Embed &amp; Share</strong> panel, click
+<strong>Copy code</strong>, and replace both pieces on your site with the one new tag.</p>
+</div>
 <h2 id="what-it-looks-like-on-a-real-site">What it looks like on a real site<a class="headerlink" href="#what-it-looks-like-on-a-real-site" title="Permanent link">#</a></h2>
 <p>Below is the widget running on a plain static page with no Salesforce libraries of its own —
 the fixture used to prove the binding end to end during the fresh-install audit.</p>
@@ -2109,7 +2117,7 @@ own URL are carried across too.</p>
 <div class="admonition note">
 <p class="admonition-title">The widget mounts inside a shadow root</p>
 <p>If you go looking for the widget in the browser's element inspector and the container
-<code>&lt;div&gt;</code> appears to have no children, nothing is wrong — the widget calls
+<code>&lt;div data-donation-widget&gt;</code> that the widget adds after your script tag appears to have no children, nothing is wrong — the widget calls
 <code>attachShadow</code>, so its markup lives in a shadow root rather than the page's own
 DOM. This also means your site's stylesheet cannot accidentally restyle it, and the widget
 cannot leak styles into your site.</p>
@@ -2158,8 +2166,10 @@ Experience Cloud donation page — never on the embedding site.</p>
    (right-click → Inspect → Console) — a CORS error confirms this. Add the exact domain
    under <strong>Settings → Experience Cloud → Site &amp; Domain → Allowed Embed Origins</strong>.</li>
 <li><strong>The snippet is incomplete.</strong> Some visual/WYSIWYG editors strip the <code>&lt;script&gt;</code> tag —
-   confirm both the script line and the widget element were pasted, using a Custom
-   HTML/Code block rather than a rich-text field.</li>
+   confirm the whole <code>&lt;script&gt;</code> tag was pasted, using a Custom
+   HTML/Code block rather than a rich-text field. If the widget says "Donations are currently
+   unavailable." right where you pasted it, the snippet is probably an old two-part one: re-copy it
+   from the Embed &amp; Share panel.</li>
 </ol>
 <p>If neither applies, confirm the campaign is still Active, that the org-wide embedding
 switch hasn't been turned off, and that the site's <strong>Experience Site URL</strong> is filled in under

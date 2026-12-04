@@ -12796,7 +12796,7 @@
 <p class="fn-entry__src"><code>donation/<wbr>service/<wbr>DonationIntentOpener.cls</code></p>
 </div>
 <div class="fn-entry__body">
-<p>The guest half of the donation pipeline: refuses a gift the campaign, the org or the abuse throttle will not take, then opens the gateway PaymentIntent and stages the gift in a Donation_Staging__c row for the finalizer. No Contact or Opportunity is written here.</p>
+<p>The guest half of the donation pipeline: refuses a gift the abuse throttle, the campaign or the org will not take, then opens the gateway PaymentIntent and stages the gift in a Donation_Staging__c row for the finalizer. No Contact or Opportunity is written here.</p>
 <div class="fn-docnote">
 <p class="fn-docnote__label">Docs note</p>
 <p>Moved out of <a href="#apex-donationservice-createdonorandintent"><code>DonationService.createDonorAndIntent</code></a> on 2026-11-20 with no change to any gate, callout, staged field or returned key; DonationService.createDonorAndIntent delegates here. A Stripe Customer is created only for a RECURRING signup — a one-time gift is charged customerless (see the callout block below for why).</p>
@@ -12821,7 +12821,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-finalizersettings-assertcheckoutnotblocked">FinalizerSettings.assertCheckoutNotBlocked()</a>, <a href="#apex-guestthrottleservice-newinstance">GuestThrottleService.newInstance()</a>, <a href="#apex-donationservice-validateamountbounds">DonationService.validateAmountBounds()</a>, <a href="#apex-securetokens-uuid">SecureTokens.uuid()</a>, <a href="#apex-securetokens-opaque">SecureTokens.opaque()</a>, <a href="#apex-paymentgatewayfactory-getbyaccount">PaymentGatewayFactory.getByAccount()</a>, <a href="#apex-paymentintentrequest-foramount">PaymentIntentRequest.forAmount()</a>, <a href="#apex-currencystamphelper-applyto">CurrencyStampHelper.applyTo()</a></td>
+<td><em>calls:</em> <a href="#apex-guestthrottleservice-newinstance">GuestThrottleService.newInstance()</a>, <a href="#apex-finalizersettings-assertcheckoutnotblocked">FinalizerSettings.assertCheckoutNotBlocked()</a>, <a href="#apex-donationservice-validateamountbounds">DonationService.validateAmountBounds()</a>, <a href="#apex-securetokens-uuid">SecureTokens.uuid()</a>, <a href="#apex-securetokens-opaque">SecureTokens.opaque()</a>, <a href="#apex-paymentgatewayfactory-getbyaccount">PaymentGatewayFactory.getByAccount()</a>, <a href="#apex-paymentintentrequest-foramount">PaymentIntentRequest.forAmount()</a>, <a href="#apex-currencystamphelper-applyto">CurrencyStampHelper.applyTo()</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -16649,7 +16649,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-paymentgatewayfactory-soleactiveaccountid">PaymentGatewayFactory.soleActiveAccountId()</a>, <a href="#apex-applogger-error">AppLogger.error()</a></td>
+<td><em>calls:</em> <a href="#apex-paymentgatewayfactory-soleactiveaccountid">PaymentGatewayFactory.soleActiveAccountId()</a></td>
 <td></td>
 </tr>
 <tr>
@@ -27873,7 +27873,7 @@
 <p><a href="#apex-application"><code>Application</code></a> exception whose message is safe to show to a user; guest entry points pass it through and collapse every other exception to a generic line.</p>
 <div class="fn-docnote">
 <p class="fn-docnote__label">Docs note</p>
-<p>The message is what the user sees, so it never carries a record id, an API name or an admin remedy. A throw site that knows something the person reading Log__c needs (the missing record id, the setting to fix, which of two causes fired) attaches it with withDetail. The detail is never returned to the caller: the entry point's catch (<a href="#apex-controlleraction"><code>ControllerAction</code></a>'s run method, through logFailure) writes it into the one Log__c row for the failure, after any savepoint the failure passed through has been rolled back, so each refused request costs one row and a rollback cannot take that row with it. A catch that handles the failure itself (a batch that records it on the row it was working, a check that answers with a verdict) writes describe(e), the message plus the detail, wherever it records the failure; a catch that logs only the message drops the detail. One throw site logs as well: <a href="#apex-stripebackofficeguard"><code>StripeBackOfficeGuard</code></a> writes its row before the throw, because a tripped guard is a defect that must be recorded even when the caller swallows it (<a href="#apex-stripekeyprobe"><code>StripeKeyProbe</code></a>'s admin key probe does), at the cost of two rows on an entry-point path and three on the staff refund path, where <a href="#apex-refundservice"><code>RefundService</code></a>'s refund catch logs as well. In a subscriber org the stack trace of managed code may come back blank, so a cause the log must tell apart goes in the detail, not only in the stack trace.</p>
+<p>The message is what the user sees, so it never carries a record id, an API name or an admin remedy. A throw site that knows something the person reading Log__c needs (the missing record id, the setting to fix, which of two causes fired) attaches it with withDetail. The detail is never returned to the caller: the entry point's catch (<a href="#apex-controlleraction"><code>ControllerAction</code></a>'s run method, through logFailure) writes it into the one Log__c row for the failure, after any savepoint the failure passed through has been rolled back, so a staff failure costs one row and a rollback cannot take that row with it. A guest refusal is capped (owner decision 2026-12-04, "Cap repeated rows"): for a <a href="#apex-guestaction"><code>GuestAction</code></a>, an AppException writes at most one row per action and message in a ten-minute window. GuestAction's run method holds the refusal ControllerAction's catch logs (holdRefusals) and writes it afterwards unless the window already has its row (releaseRefusals), so the cap's Log__c read is reached from guest entry points only. A guest can repeat a refused request as often as it likes, and nothing else bounds the rows: the abuse throttle counts staging rows, which a refused request never writes, so a flood a gate refuses (a closed campaign, a blocked checkout) never trips it. The cap keeps one row per reason per window, so an admin still sees each reason, the throttle's included, without a row per request. Distinct messages log separately. Any other exception on a guest path is not a refusal but a defect, so it keeps one row per failure. A catch that handles the failure itself (a batch that records it on the row it was working, a check that answers with a verdict) writes describe(e), the message plus the detail, wherever it records the failure; a catch that logs only the message drops the detail. One throw site logs as well: <a href="#apex-stripebackofficeguard"><code>StripeBackOfficeGuard</code></a> writes its row before the throw, because a tripped guard is a defect that must be recorded even when the caller swallows it (<a href="#apex-stripekeyprobe"><code>StripeKeyProbe</code></a>'s admin key probe does), at the cost of two rows on an entry-point path and three on the staff refund path, where <a href="#apex-refundservice"><code>RefundService</code></a>'s refund catch logs as well. In a subscriber org the stack trace of managed code may come back blank, so a cause the log must tell apart goes in the detail, not only in the stack trace.</p>
 </div>
 <table>
 <thead>
@@ -27901,6 +27901,21 @@
 </tr>
 <tr>
 <td><a id="apex-appexception-logfailure"></a><code>logFailure(2 args)</code></td>
+<td><code>void</code></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><em>calls:</em> <a href="#apex-applogger-error">AppLogger.error()</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a id="apex-appexception-holdrefusals"></a><code>holdRefusals(0 args)</code></td>
+<td><code>void</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a id="apex-appexception-releaserefusals"></a><code>releaseRefusals(0 args)</code></td>
 <td><code>void</code></td>
 <td></td>
 </tr>
@@ -28082,6 +28097,7 @@
 <p class="fn-docnote__label">Docs note</p>
 <p>This is what produces the { success, data/error } response envelope every @AuraEnabled method in this package must return (see AGENTS.md). A controller method that builds its response map by hand instead of extending this class is the one place that contract can silently drift.</p>
 <p><strong>doValidate() returns the action's validation errors, and every action returns them the same way: <code>return validationErrors();</code>.</strong> The method is abstract, so every action states its validation. An action that takes input checks it with requireNotBlank, requireNotNull, requireDeletable or addError; an action that takes none records nothing, so the list it returns is empty. run() raises the returned errors, joined with "; ", as the envelope's error, and doExecute() does not run. Because the returned list is the whole answer, an action that returned a list of its own would drop every error a helper recorded, a permission check included, and run doExecute() anyway. scripts/lint/security-review-scan.py (rule validation-return) therefore fails any doValidate() that returns anything else, any other use of validationErrors() outside this class, and any call to doValidate() other than a bare <code>super.doValidate();</code>. A null return cannot happen under that rule.</p>
+<p><strong>run() writes one Log__c row per failure, except repeated guest refusals.</strong> It logs through <a href="#apex-appexception-logfailure"><code>AppException.logFailure</code></a>. <a href="#apex-guestaction"><code>GuestAction</code></a> overrides run to cap its refusals: for a guest action an <a href="#apex-appexception"><code>AppException</code></a> (a refusal: a closed campaign, a blocked checkout, the abuse throttle) writes at most one row per action and message in a ten-minute window, because a visitor can repeat a refused request at will and nothing else bounds the rows (owner decision 2026-12-04, "Cap repeated rows"). Every staff failure, and every guest failure that is not an AppException, writes its row. Validation errors returned by doValidate() never write one.</p>
 <p>Every payload leaving an <code>@AuraEnabled</code> method is walked here: any SObject in it becomes a plain Map keyed by field API names, with the packaging namespace removed.</p>
 <p><strong>Why it exists.</strong> An SObject handed to the client serializes under its <em>runtime</em> API names, so the same Campaign arrives as <code>{"Tagline__c": ...}</code> in an unmanaged dev org and as <code>{"pledgivo__Tagline__c": ...}</code> once the package carries a namespace — while every LWC in this repo reads the unprefixed name (source never carries the prefix; see the Namespace Rule in AGENTS.md). Verified 2026-08-09 in the <code>pledgivo_test</code> org:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>JSON.serialize(new Campaign(Header_Image_URL__c=&#39;x&#39;))
@@ -28340,6 +28356,27 @@
 <p class="fn-docnote__label">Docs note</p>
 <p>The guest counterpart to <a href="#apex-controlleraction"><code>ControllerAction</code></a>. Which controllers must use it is decided by the Fundraising_GuestDonor permission set: every class listed in its &lt;classAccesses&gt; is, by definition, callable by an unauthenticated visitor. <a href="#apex-uiconfigcontroller"><code>UiConfigController</code></a> is the one member of that list which does NOT extend this — see the rationale comment on the class itself. It is dual-use, so it applies this class's rule by hand for a guest caller and keeps the raw text for staff, using GENERIC_FAILURE as the guest sentence. The passthrough is only as safe as the <a href="#apex-appexception"><code>AppException</code></a> messages behind it: an AppException raised on a guest-reachable path must be written for a donor and must not embed a record id or an internal API name, because it is printed verbatim. security-review-scan.py's guest-message rule enforces that: it computes which methods a guest entry point reaches and fails an AppException or validation message there that concatenates a value or names an API name, unless a <code>// guest-message-ok: &lt;reason&gt;</code> line directly above the site says why the value is one the donor can act on (a gift limit, the tickets left).</p>
 </div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="apex-guestaction-run"></a><code>run(0 args)</code></td>
+<td><code>Map&lt;String, Object&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><em>calls:</em> <a href="#apex-appexception-holdrefusals">AppException.holdRefusals()</a>, <a href="#apex-appexception-releaserefusals">AppException.releaseRefusals()</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="fn-entry">
@@ -28351,18 +28388,19 @@
 </div>
 <div class="fn-entry__body">
 <p>GuestThrottleService — the rate limit in front of every guest-initiated checkout intent.</p>
-<p>Layer role: Service. Read-only by construction — it counts through a Selector and writes nothing, so a throttled attempt leaves no trace of its own to be flooded in turn.</p>
+<p>Layer role: Service. Read-only by construction — it counts through a Selector and writes nothing. What it bounds is the attempts the org admits: the staging rows, PaymentIntents and seat holds a checkout opens. It does not bound refused requests, which write no staging row and so never raise its counts; the Log__c rows those refusals write are bounded by the guest refusal cap in <a href="#apex-appexception-releaserefusals"><code>AppException.releaseRefusals</code></a> (one row per entry point and message in ten minutes), which also applies to this throttle's own refusal.</p>
 <p>The endpoints it guards are unauthenticated by design: anyone who can load a campaign page can ask the package to open a PaymentIntent. Two distinct abuses follow from that, and they need different keys, which is why there are two limits rather than one:</p>
 <ul>
 <li>Card testing. A carder pushes a stolen list through one address, learns which numbers are live from the decline codes, and leaves the subscriber holding the authorization fees. The per-email limit is what makes that expensive, so it is keyed per campaign as well — a real donor who gives to two appeals in the same minute is not the target.</li>
 <li>Staging-row flooding. The same attacker rotating addresses stays under every per-email ceiling forever. The per-campaign count is the circuit breaker for that: deliberately loose enough that a genuine surge (a matching hour, a broadcast mention) passes, tight enough that a script does not.</li>
 </ul>
 <p>The counts must see every visitor's rows, not the caller's: a count narrowed to whatever the guest user happens to own would never fire the throttle. Both selector methods name SYSTEM_WITHOUT_SHARING (<code>guest</code>), whose statements run in the framework's without-sharing runner, so they count every row whatever this class declares. Nothing about another visitor's row leaves this class — both selector methods return a bare Integer.</p>
+<p>Every caller runs assertIntentAllowed first in its execution, after only the action's own field validation (which writes no log row) and before every check that can refuse the request by throwing: the campaign gates, the checkout-blocked gate, the idempotency-key refusal. A visitor over the limit is therefore answered by the throttle, whatever else is wrong with the request. The one exception is a ticket buyer resubmitting an attempt they already hold under the same key, which skips the throttle so they can always finish (owner decision 2026-12-04, "Exempt resubmits"). The inputs are the visitor's own and not yet checked against any record: both counts are bind variables, a blank email skips the per-email count, a null campaign skips both, and an Id of another object type matches no row.</p>
 <p>assertIntentAllowed's failure is explicit, unlike <a href="#apex-donorportalservice"><code>DonorPortalService</code></a>'s code-request cooldown, which is a silent no-op. That one stays silent because speaking would confirm an address is on file; the checkout path has no such oracle — the attempts being counted are the caller's own — so a donor who trips the limit is told, instead of watching a button do nothing.</p>
 <p>isPortalCodeRequestAllowed is the third bucket and the one exception to that: it guards the portal sign-in form, which is the same anti-enumeration surface as the cooldown, so it returns a Boolean the caller drops on the floor rather than throwing a message a visitor could read. Both of the checkout limits above still throw; a method here is loud or quiet according to whether the endpoint it guards can afford to speak, not according to a house style.</p>
 <div class="fn-docnote">
 <p class="fn-docnote__label">Docs note</p>
-<p>Thresholds are Tier 1 settings (Settings__c, via <a href="#apex-settingsservice"><code>SettingsService</code></a>), editable by an admin in the <a href="#apex-settings"><code>Settings</code></a> console without a package upgrade — a limit that can only be changed by shipping a new version is not a limit anyone can respond to an incident with. This is the package's own control, not a replacement for the gateway's. Stripe Radar sees signals no Salesforce-side count can (card fingerprints across merchants, device, network), and the two are complementary: Radar blocks the individual charge, this stops the flood from reaching the org at all. The admin-facing write-up is in the Stripe integration guide.</p>
+<p>Thresholds are Tier 1 settings (Settings__c, via <a href="#apex-settingsservice"><code>SettingsService</code></a>), editable by an admin in the <a href="#apex-settings"><code>Settings</code></a> console without a package upgrade — a limit that can only be changed by shipping a new version is not a limit anyone can respond to an incident with. This is the package's own control, not a replacement for the gateway's. Stripe Radar sees signals no Salesforce-side count can (card fingerprints across merchants, device, network), and the two are complementary: Radar blocks the individual charge, this bounds how many attempts the org admits. The admin-facing write-up is in the Stripe integration guide.</p>
 <p>The per-email bucket is keyed on the address trimmed and lower-cased, so "A@x.com" and " a@x.com " are one donor and share one count (security review GUEST-9). The key is normalised here rather than left to the query's collation, so the limit does not depend on how the selector happens to compare text.</p>
 </div>
 <table>
@@ -29450,11 +29488,11 @@
 <p class="fn-entry__src"><code>shared/<wbr>selector/<wbr>LogsSelector.cls</code></p>
 </div>
 <div class="fn-entry__body">
-<p>Selector for Log__c, reading diagnostic logs back under the running admin's access.</p>
+<p>Selector for Log__c. The Diagnostic Logs tab reads logs back under the running admin's access (user mode); the guest refusal cap and the retention purge read in system mode without sharing.</p>
 <p>Layer role: Selector.</p>
 <div class="fn-docnote">
 <p class="fn-docnote__label">Docs note</p>
-<p>Asymmetric with <a href="#apex-applogger"><code>AppLogger</code></a> by design: AppLogger inserts Log__c directly (without sharing, no UoW — see that class) so a log write never fails because of the calling user's access, but reads here go through the normal selector path (user mode) because reading logs back — e.g. <a href="#apex-diagnosticlogcontroller"><code>DiagnosticLogController</code></a> behind the Diagnostic Logs tab — is a staff-facing action that should respect the running admin's FLS/sharing like any other read.</p>
+<p>Asymmetric with <a href="#apex-applogger"><code>AppLogger</code></a> by design: AppLogger inserts Log__c directly (without sharing, no UoW — see that class) so a log write never fails because of the calling user's access, but the staff read here (selectRecent) goes through the normal selector path (user mode) because reading logs back — <a href="#apex-diagnosticlogcontroller"><code>DiagnosticLogController</code></a> behind the Diagnostic Logs tab — is a staff-facing action that should respect the running admin's FLS/sharing like any other read. The two other reads are system mode without sharing, each with its reason at the call: the guest refusal cap (selectRecentErrorMessages), which only decides whether to write a row and returns nothing to a guest, and the retention purge (selectOlderThanLocator), which must see every row.</p>
 <p>That asymmetry is why the tab is granted only to permission sets holding viewAllRecords on Log__c: the object is Private and AppLogger owns each row as whoever ran the transaction, so a user without it sees only their own sessions — a partial list that reads as a clean org.</p>
 </div>
 <table>
@@ -29479,6 +29517,16 @@
 <tr>
 <td><a id="apex-logsselector-selectrecent"></a><code>selectRecent(1 arg)</code></td>
 <td><code>List&lt;Log__c&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a id="apex-logsselector-selectrecenterrormessages"></a><code>selectRecentErrorMessages(2 args)</code></td>
+<td><code>List&lt;Log__c&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><em>calls:</em> <a href="#apex-query-of">Query.of()</a></td>
 <td></td>
 </tr>
 <tr>

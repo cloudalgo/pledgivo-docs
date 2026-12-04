@@ -3004,9 +3004,10 @@ the gap in between, when your reports show fewer gifts than your Stripe dashboar
 are re-owned, on this step or by the first Settings save. Nothing has ever demonstrated that a charged card becomes an
 Opportunity here, so <strong>the donation form and the ticket page refuse the payment outright</strong>.
 Instead of a card field the visitor sees: <em>"Online giving is temporarily unavailable on this
-site. Its background jobs have not completed a pass yet…"</em> — with the remedy named, because
-on a fresh install the person seeing that message is almost always you, testing your own
-page. It clears itself: the finalizer stamps its marker at the end of every pass whether or
+site. Please try again later."</em> The public page names no remedy, because a donor cannot act
+on one. The remedy is where you look: the Health Check's <strong>Gifts Being Recorded</strong> row warns
+while the jobs have never completed a pass, and every refused checkout writes an error to the
+log (<strong>Diagnostic Logs</strong>) that names this step. It clears itself: the finalizer stamps its marker at the end of every pass whether or
 not there was anything to reconcile, so the form comes back on its own within one cadence of
 your pressing <strong>Restart the background jobs</strong> — there is nothing else to switch back on.</p>
 <p><em>The pipeline was running and has stalled</em> — a healthy org whose jobs paused. Here the form

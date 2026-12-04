@@ -10759,7 +10759,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-paymentgatewayfactory-getbyaccount">PaymentGatewayFactory.getByAccount()</a></td>
+<td><em>calls:</em> <a href="#apex-paymentgatewayfactory-getbyaccount">PaymentGatewayFactory.getByAccount()</a>, <a href="#apex-appexception-describe">AppException.describe()</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -11005,7 +11005,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-paymentgatewayfactory-getbyaccount">PaymentGatewayFactory.getByAccount()</a>, <a href="#apex-applogger-debug">AppLogger.debug()</a></td>
+<td><em>calls:</em> <a href="#apex-paymentgatewayfactory-getbyaccount">PaymentGatewayFactory.getByAccount()</a>, <a href="#apex-appexception-describe">AppException.describe()</a>, <a href="#apex-applogger-debug">AppLogger.debug()</a></td>
 <td></td>
 </tr>
 <tr>
@@ -11020,7 +11020,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-paymentgatewayfactory-getbyaccount">PaymentGatewayFactory.getByAccount()</a></td>
+<td><em>calls:</em> <a href="#apex-paymentgatewayfactory-getbyaccount">PaymentGatewayFactory.getByAccount()</a>, <a href="#apex-appexception-describe">AppException.describe()</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -19826,7 +19826,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-applogger-error">AppLogger.error()</a>, <a href="#apex-paymentgatewayregistry-newgateway">PaymentGatewayRegistry.newGateway()</a></td>
+<td><em>calls:</em> <a href="#apex-paymentgatewayregistry-newgateway">PaymentGatewayRegistry.newGateway()</a></td>
 <td></td>
 </tr>
 <tr>
@@ -20758,12 +20758,12 @@
 <p>The credential split decides which key an operation uses; this guard decides which caller may run it at all. Every back-office operation in the stripe package calls assertBackOffice() first.</p>
 <div class="fn-docnote">
 <p class="fn-docnote__label">Docs note</p>
-<p>Split out of <a href="#apex-stripegateway"><code>StripeGateway</code></a> unchanged, so the operations that now live in <a href="#apex-stripeintents"><code>StripeIntents</code></a> and <a href="#apex-stripekeyprobe"><code>StripeKeyProbe</code></a> share the one guard. It logs under the 'StripeGateway' source, as it always has.</p>
+<p>Split out of <a href="#apex-stripegateway"><code>StripeGateway</code></a> unchanged, so the operations that now live in <a href="#apex-stripeintents"><code>StripeIntents</code></a> and <a href="#apex-stripekeyprobe"><code>StripeKeyProbe</code></a> share the one guard. It logs under the 'StripeGateway' source, as it always has, and carries the same text on the exception as its internal detail.</p>
 <p>Set only by the Stripe test classes. Site.getSiteId() returns null in a test by default and nothing in Apex can make it return otherwise, so simulating a public site request needs this seam. It is read only when Test.isRunningTest() is true, so it cannot weaken the guard in a subscriber org.</p>
 <p>The predicate is "am I serving a public site request", not "is this user a guest", for two reasons: it also catches a LOGGED-IN community user on the same path, and it avoids depending on UserInfo.getUserType() returning 'Guest', which this repo has never been able to confirm from official documentation. The User.UserType FIELD value is proven in three places (<a href="#apex-setupguidemodel-countassignees"><code>SetupGuideModel.countAssignees</code></a>, <a href="#apex-setupcontroller"><code>SetupController</code></a>, <a href="#apex-communityservice"><code>CommunityService</code></a>); the session-level UserInfo equivalent is not, so the guard does not rest on it. Site.getSiteId() is documented to return null when the current request is not a site request, which is exactly the question asked here.</p>
 <p>This is the second of two layers, and it is defense against a FUTURE DEVELOPER rather than against a subscriber admin — which is why it is not redundant with the per-operation credential routing above it. Routing decides WHICH KEY an operation uses, so a leaked donor key cannot refund; this guard decides WHICH CALLER may run it at all.</p>
 <p>Today no guest-reachable code path reaches http.admin(), but a new guest-granted @AuraEnabled controller that called refund() would route to the admin credential perfectly correctly and succeed, with nothing to notice. The first layer makes the wrong key useless; this one makes the wrong caller fail loudly.</p>
-<p>The log line is written BEFORE the throw because a tripped guard is a code defect, and it must be diagnosable from the log rather than only from whatever the caller does with the message. The message names the operation and nothing else — never a credential name or any part of a key.</p>
+<p>The one deliberate exception to the package rule that a throw site attaches its detail and does not log: the guard writes its log row BEFORE the throw. A tripped guard is a code defect, and it must be recorded whatever the caller does with the exception, and one caller already swallows it (StripeKeyProbe's admin key probe turns it into an inconclusive verdict and logs nothing). The same text rides on the exception as its internal detail. The accepted cost: on a path through <a href="#apex-controlleraction"><code>ControllerAction</code></a>'s run method a tripped guard writes two rows, and three on the staff refund path, where <a href="#apex-refundservice"><code>RefundService</code></a>'s refund catch logs as well; neither path should ever run. The message names nothing, because a guest reads it verbatim (the 2026-12-04 guest-message sweep), and neither ever holds a credential name or any part of a key.</p>
 <p>The guard asks where the CALLER is running, not which credential resolved, so an account that names the same credential in both fields (shared mode, a supported configuration) gets exactly the same answer.</p>
 <p>The reverse direction — a back-office operation running on the donor credential — is deliberately NOT guarded. It fails loudly at Stripe with an HTTP 403, harms nothing, and the credential routing already prevents it.</p>
 </div>
@@ -21202,7 +21202,7 @@
 <p>What a 403 proves is "not an unrestricted secret key", not "scoped exactly as documented" — a restricted key with some other unnecessary permission still passes. That is the honest limit of any probe: Salesforce never returns a saved secret, so the only evidence available is what the gateway refuses. The guide's wording says the weaker thing the probe actually establishes.</p>
 <p>The converse limit matters more, and is why a 200 is graded FAILED rather than amber: an admin who left Products on Read has a restricted key and will be told to narrow it, which is the right instruction either way. An unrestricted key reaches every resource in the account — Connect, payouts, webhooks, the API keys themselves — and this package refuses to call that configuration acceptable (owner decision, 2026-09-02).</p>
 <p>Deliberately a READ, unlike the donor probe. Read and Write on Products are both outside the admin scope, so the weaker request already answers the question, and a write here would risk leaving a junk product behind in the subscriber's Stripe account on exactly the runs that fail.</p>
-<p>Guarded by assertBackOffice, unlike probeDonorKeyScope: this one runs on the admin credential, so it is a back-office operation by the guard's own definition. The guard throws, and the catch-all below turns that into an inconclusive verdict rather than letting it escape — the never-throws contract holds, and <a href="#apex-applogger-error"><code>AppLogger.error</code></a> has already recorded the defect.</p>
+<p>Guarded by assertBackOffice, unlike probeDonorKeyScope: this one runs on the admin credential, so it is a back-office operation by the guard's own definition. The guard throws, and the catch-all below turns that into an inconclusive verdict rather than letting it escape — the never-throws contract holds, and the guard has already written its Log__c row for the defect before throwing (it is the one throw site that logs as well as attaching a detail, for exactly this kind of caller).</p>
 <p>A missing Allowed-Namespaces-for-Callouts entry and a genuinely absent named credential raise the SAME platform CalloutException, whose stock text ("You might not have the required permissions, or the named credential ... might not exist") names two causes that are both wrong in the case an admin actually hits — and sends them to check a permission set or a spelling instead of the one setting the package cannot grant itself. Managed Package Access is not exposed on the NamedCredential object, so nothing here can tell the two apart; the message therefore leads with the likelier cause and keeps Salesforce's own text after it rather than replacing it. Audit finding F-54.</p>
 <p>Derived from this class's own type name rather than hardcoded, for the same reason <a href="#apex-setupguidemodel-packagenamespace"><code>SetupGuideModel.packageNamespace</code></a>() is: the packaging namespace is not final (AGENTS.md), and a literal would go stale silently inside copy telling an admin exactly what to type. Null in an unmanaged org, where no namespace grant is needed at all.</p>
 <p>'restricted' and 'permitted' are two flags, not one, because a probe has THREE outcomes: refused (restricted), accepted (permitted), or unable to say (neither — a 401, a namespace-grant error, no callout at all). The setup guide grades each of the three differently, and collapsing them to !restricted would turn "could not check" into "failed".</p>
@@ -27950,6 +27950,46 @@
 </div>
 <div class="fn-entry__body">
 <p><a href="#apex-application"><code>Application</code></a> exception whose message is safe to show to a user; guest entry points pass it through and collapse every other exception to a generic line.</p>
+<div class="fn-docnote">
+<p class="fn-docnote__label">Docs note</p>
+<p>The message is what the user sees, so it never carries a record id, an API name or an admin remedy. A throw site that knows something the person reading Log__c needs (the missing record id, the setting to fix, which of two causes fired) attaches it with withDetail. The detail is never returned to the caller: the entry point's catch (<a href="#apex-controlleraction"><code>ControllerAction</code></a>'s run method, through logFailure) writes it into the one Log__c row for the failure, after any savepoint the failure passed through has been rolled back, so each refused request costs one row and a rollback cannot take that row with it. A catch that handles the failure itself (a batch that records it on the row it was working, a check that answers with a verdict) writes describe(e), the message plus the detail, wherever it records the failure; a catch that logs only the message drops the detail. One throw site logs as well: <a href="#apex-stripebackofficeguard"><code>StripeBackOfficeGuard</code></a> writes its row before the throw, because a tripped guard is a defect that must be recorded even when the caller swallows it (<a href="#apex-stripekeyprobe"><code>StripeKeyProbe</code></a>'s admin key probe does), at the cost of two rows on an entry-point path and three on the staff refund path, where <a href="#apex-refundservice"><code>RefundService</code></a>'s refund catch logs as well. In a subscriber org the stack trace of managed code may come back blank, so a cause the log must tell apart goes in the detail, not only in the stack trace.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="apex-appexception-withdetail"></a><code>withDetail(1 arg)</code></td>
+<td><code>[AppException](#apex-appexception)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a id="apex-appexception-getinternaldetail"></a><code>getInternalDetail(0 args)</code></td>
+<td><code>String</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a id="apex-appexception-describe"></a><code>describe(1 arg)</code></td>
+<td><code>String</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a id="apex-appexception-logfailure"></a><code>logFailure(2 args)</code></td>
+<td><code>void</code></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><em>calls:</em> <a href="#apex-applogger-error">AppLogger.error()</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="fn-entry">
@@ -28161,7 +28201,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-applogger-error">AppLogger.error()</a></td>
+<td><em>calls:</em> <a href="#apex-appexception-logfailure">AppException.logFailure()</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -28377,7 +28417,7 @@
 <p>Validation errors added with addError() are NOT affected — they never travel this path, and "Amount is required" still reaches the donor verbatim.</p>
 <div class="fn-docnote">
 <p class="fn-docnote__label">Docs note</p>
-<p>The guest counterpart to <a href="#apex-controlleraction"><code>ControllerAction</code></a>. Which controllers must use it is decided by the Fundraising_GuestDonor permission set: every class listed in its &lt;classAccesses&gt; is, by definition, callable by an unauthenticated visitor. <a href="#apex-uiconfigcontroller"><code>UiConfigController</code></a> is the one member of that list which does NOT extend this — see the rationale comment on the class itself. The passthrough is only as safe as the <a href="#apex-appexception"><code>AppException</code></a> messages behind it: an AppException raised on a guest-reachable path must be written for a donor and must not embed a record id or an internal API name, because it is printed verbatim.</p>
+<p>The guest counterpart to <a href="#apex-controlleraction"><code>ControllerAction</code></a>. Which controllers must use it is decided by the Fundraising_GuestDonor permission set: every class listed in its &lt;classAccesses&gt; is, by definition, callable by an unauthenticated visitor. <a href="#apex-uiconfigcontroller"><code>UiConfigController</code></a> is the one member of that list which does NOT extend this — see the rationale comment on the class itself. The passthrough is only as safe as the <a href="#apex-appexception"><code>AppException</code></a> messages behind it: an AppException raised on a guest-reachable path must be written for a donor and must not embed a record id or an internal API name, because it is printed verbatim. security-review-scan.py's guest-message rule enforces that: it computes which methods a guest entry point reaches and fails an AppException or validation message there that concatenates a value or names an API name, unless a <code>// guest-message-ok: &lt;reason&gt;</code> line directly above the site says why the value is one the donor can act on (a gift limit, the tickets left).</p>
 </div>
 </div>
 </div>

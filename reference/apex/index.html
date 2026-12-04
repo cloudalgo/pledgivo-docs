@@ -4424,6 +4424,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#apex-emails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Emails
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#apex-iunitofwork" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7400,7 +7411,7 @@
 
 <h1 id="apex-reference">Apex Reference<a class="headerlink" href="#apex-reference" title="Permanent link">#</a></h1>
 <p class="fn-dek">Every packaged Apex class, grouped by domain and layer. Return types, extends/implements, and qualified method calls link to their definitions on this page when they resolve to another packaged class.</p>
-<p class="fn-platemeta"><span><b>Source</b><code>base/main/default/classes</code></span><span><b>Generator</b><code>generate_apex_docs.py</code></span><span><b>Classes</b><code>431</code></span><span><b>Test classes</b><code>324</code></span></p>
+<p class="fn-platemeta"><span><b>Source</b><code>base/main/default/classes</code></span><span><b>Generator</b><code>generate_apex_docs.py</code></span><span><b>Classes</b><code>432</code></span><span><b>Test classes</b><code>325</code></span></p>
 
 <div class="admonition note">
 <p class="admonition-title">Generated file</p>
@@ -7437,7 +7448,7 @@
 <li>
 <p><strong><a href="#domain-framework">Framework</a></strong></p>
 <hr />
-<p>19 classes</p>
+<p>20 classes</p>
 <p><a href="#domain-framework-root">Core</a></p>
 </li>
 <li>
@@ -12743,7 +12754,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-applogger-warn">AppLogger.warn()</a></td>
+<td><em>calls:</em> <a href="#apex-emails-send">Emails.send()</a>, <a href="#apex-applogger-warn">AppLogger.warn()</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -12940,7 +12951,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-applogger-warn">AppLogger.warn()</a></td>
+<td><em>calls:</em> <a href="#apex-emails-send">Emails.send()</a>, <a href="#apex-applogger-warn">AppLogger.warn()</a></td>
 <td></td>
 </tr>
 <tr>
@@ -12982,7 +12993,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-emailsettings-autoreceiptenabled">EmailSettings.autoReceiptEnabled()</a>, <a href="#apex-applogger-warn">AppLogger.warn()</a>, <a href="#apex-donorresolutionservice-resolvereceiptcontactid">DonorResolutionService.resolveReceiptContactId()</a>, <a href="#apex-receipttemplates-donationreceipt">ReceiptTemplates.donationReceipt()</a>, <a href="#apex-receipttemplates-message">ReceiptTemplates.message()</a>, <a href="#apex-emailsenderservice-applysender">EmailSenderService.applySender()</a></td>
+<td><em>calls:</em> <a href="#apex-emailsettings-autoreceiptenabled">EmailSettings.autoReceiptEnabled()</a>, <a href="#apex-applogger-warn">AppLogger.warn()</a>, <a href="#apex-donorresolutionservice-resolvereceiptcontactid">DonorResolutionService.resolveReceiptContactId()</a>, <a href="#apex-receipttemplates-donationreceipt">ReceiptTemplates.donationReceipt()</a>, <a href="#apex-receipttemplates-message">ReceiptTemplates.message()</a>, <a href="#apex-emailsenderservice-applysender">EmailSenderService.applySender()</a>, <a href="#apex-emails-send">Emails.send()</a></td>
 <td></td>
 </tr>
 <tr>
@@ -12992,7 +13003,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-donorresolutionservice-resolvereceiptcontactid">DonorResolutionService.resolveReceiptContactId()</a>, <a href="#apex-applogger-warn">AppLogger.warn()</a>, <a href="#apex-receipttemplates-eventticket">ReceiptTemplates.eventTicket()</a>, <a href="#apex-receipttemplates-message">ReceiptTemplates.message()</a>, <a href="#apex-emailsenderservice-applysender">EmailSenderService.applySender()</a></td>
+<td><em>calls:</em> <a href="#apex-donorresolutionservice-resolvereceiptcontactid">DonorResolutionService.resolveReceiptContactId()</a>, <a href="#apex-applogger-warn">AppLogger.warn()</a>, <a href="#apex-receipttemplates-eventticket">ReceiptTemplates.eventTicket()</a>, <a href="#apex-receipttemplates-message">ReceiptTemplates.message()</a>, <a href="#apex-emailsenderservice-applysender">EmailSenderService.applySender()</a>, <a href="#apex-emails-send">Emails.send()</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -13614,7 +13625,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-applogger-warn">AppLogger.warn()</a></td>
+<td><em>calls:</em> <a href="#apex-emails-send">Emails.send()</a>, <a href="#apex-applogger-warn">AppLogger.warn()</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -14183,7 +14194,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-applogger-warn">AppLogger.warn()</a></td>
+<td><em>calls:</em> <a href="#apex-emails-send">Emails.send()</a>, <a href="#apex-applogger-warn">AppLogger.warn()</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -15660,7 +15671,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-applogger-error">AppLogger.error()</a>, <a href="#apex-dml-systemwithoutsharing">Dml.systemWithoutSharing()</a>, <a href="#apex-portalaccesscodes-resolvedonorbyemail">PortalAccessCodes.resolveDonorByEmail()</a>, <a href="#apex-applogger-info">AppLogger.info()</a>, <a href="#apex-portalaccesscodes-generatecode">PortalAccessCodes.generateCode()</a>, <a href="#apex-portalsessionsettings-portalcodettlminutes">PortalSessionSettings.portalCodeTtlMinutes()</a>, <a href="#apex-portalcodeemail-build">PortalCodeEmail.build()</a>, <a href="#apex-applogger-warn">AppLogger.warn()</a></td>
+<td><em>calls:</em> <a href="#apex-applogger-error">AppLogger.error()</a>, <a href="#apex-dml-systemwithoutsharing">Dml.systemWithoutSharing()</a>, <a href="#apex-portalaccesscodes-resolvedonorbyemail">PortalAccessCodes.resolveDonorByEmail()</a>, <a href="#apex-applogger-info">AppLogger.info()</a>, <a href="#apex-portalaccesscodes-generatecode">PortalAccessCodes.generateCode()</a>, <a href="#apex-portalsessionsettings-portalcodettlminutes">PortalSessionSettings.portalCodeTtlMinutes()</a>, <a href="#apex-emails-send">Emails.send()</a>, <a href="#apex-portalcodeemail-build">PortalCodeEmail.build()</a>, <a href="#apex-applogger-warn">AppLogger.warn()</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -16016,7 +16027,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-portalcodeemail-blockreason">PortalCodeEmail.blockReason()</a>, <a href="#apex-applogger-warn">AppLogger.warn()</a>, <a href="#apex-applogger-info">AppLogger.info()</a>, <a href="#apex-portalsessionsettings-portalcodettlminutes">PortalSessionSettings.portalCodeTtlMinutes()</a>, <a href="#apex-portalaccesscodes-generatecode">PortalAccessCodes.generateCode()</a>, <a href="#apex-portalaccesscodes-issuestaffcoderow">PortalAccessCodes.issueStaffCodeRow()</a>, <a href="#apex-portalaccesscodes-formatcode">PortalAccessCodes.formatCode()</a>, <a href="#apex-portalcodeemail-build">PortalCodeEmail.build()</a>, <a href="#apex-donorresolutionservice-ispersonaccountorg">DonorResolutionService.isPersonAccountOrg()</a></td>
+<td><em>calls:</em> <a href="#apex-portalcodeemail-blockreason">PortalCodeEmail.blockReason()</a>, <a href="#apex-emails-send">Emails.send()</a>, <a href="#apex-applogger-warn">AppLogger.warn()</a>, <a href="#apex-applogger-info">AppLogger.info()</a>, <a href="#apex-portalsessionsettings-portalcodettlminutes">PortalSessionSettings.portalCodeTtlMinutes()</a>, <a href="#apex-portalaccesscodes-generatecode">PortalAccessCodes.generateCode()</a>, <a href="#apex-portalaccesscodes-issuestaffcoderow">PortalAccessCodes.issueStaffCodeRow()</a>, <a href="#apex-portalaccesscodes-formatcode">PortalAccessCodes.formatCode()</a>, <a href="#apex-portalcodeemail-build">PortalCodeEmail.build()</a>, <a href="#apex-donorresolutionservice-ispersonaccountorg">DonorResolutionService.isPersonAccountOrg()</a></td>
 <td></td>
 </tr>
 <tr>
@@ -17789,6 +17800,36 @@
 <tr>
 <td><a id="apex-dmlexecutions-record"></a><code>record(3 args)</code></td>
 <td><code>void</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="fn-entry">
+<div class="fn-entry__id">
+<h4 id="apex-emails">Emails<a class="headerlink" href="#apex-emails" title="Permanent link">#</a></h4>
+<p><code>class</code> · <code>public with sharing</code></p>
+<p class="fn-entry__src"><code>framework/<wbr>Emails.cls</code></p>
+</div>
+<div class="fn-entry__body">
+<p>The framework's one email sink: the only class in the package that calls <code>Messaging.sendEmail</code>. Every email the package sends goes through <code>Emails.send</code>, the way every database statement goes through one of the two runners, so a static analyser finds one send site instead of one per feature. It adds no behaviour: callers keep their own try/catch, their own recipient checks and every flag on each message (<code>saveAsActivity</code>, the sender), exactly as before.</p>
+<div class="fn-docnote">
+<p class="fn-docnote__label">Docs note</p>
+<p>Checkmarx reports every <code>Messaging.sendEmail</code> call as "Apex CRUD Violation", because the call takes no access-level argument and the engine reads any send as a write the running user needs object access to. This class is the one place the package makes that call, so the scan reports one site and this is the one verdict (false positive): sending an email is not a create, update or delete on any object. The platform checks nothing here through object permissions, so there is no CRUD or FLS check to add. What the platform does write is an Activity (a task on the recipient or related record) when a message sets <code>saveAsActivity</code>, and only when it also names a record to attach it to (<code>setTargetObjectId</code> or <code>setWhatId</code>). Every message built in the package sets <code>setSaveAsActivity(false)</code> itself, except the stuck-payment alert in <a href="#apex-reconciliationheartbeat"><code>ReconciliationHeartbeat</code></a>, which is addressed by <code>setToAddresses</code> only and names no record, so the platform has nothing to attach an activity to. A reader checks by grepping the package for <code>setSaveAsActivity</code>, for <code>new Messaging.SingleEmailMessage</code> and for <code>Messaging.renderStoredEmailTemplate</code> (the tribute e-card is built that way, so it has the flag and no <code>new</code>); this class never sets the flag, so it is the callers' job, and it does not change a message it is given. Who receives a message is decided by the caller, which already holds the data, and this class does not check it. A message addressed with <code>setTargetObjectId</code> goes to a Contact the caller read through a selector (the donor Contact of a gift, resolved by <a href="#apex-donorresolutionservice"><code>DonorResolutionService</code></a>, or of a recurring gift, resolved by <a href="#apex-receiptservice"><code>ReceiptService</code></a>). A message addressed with <code>setToAddresses</code> goes to one of: an address from a setting or a user record (the org reply-to address, the gift owner, the active administrators); the address on a donor's own record (the refund acknowledgement, copied from the record after the donor's access token was validated; the portal sign-in code, sent only to the address that matched a donor row); or the honoree address a donor typed on the donation form, stored on an Email-type field, which the platform format-checks and the package does not otherwise verify. The platform's daily email allocation caps volume.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="apex-emails-send"></a><code>send(1 arg)</code></td>
+<td><code>List&lt;Messaging.SendEmailResult&gt;</code></td>
 <td></td>
 </tr>
 </tbody>

@@ -2291,6 +2291,10 @@ of two framework runners, <code>WithSharingRunner</code> (user mode and system m
 <code>WithoutSharingRunner</code>, the package's one non-test <code>without sharing</code> class, and a call site that knows
 its mode names it in the call (<code>Dml.systemWithoutSharing()</code>, a query's <code>.systemWithSharing()</code>),
 so it reaches exactly one statement. Every other class is <code>with sharing</code>.</p>
+<p><strong>Every email goes through one class.</strong> Checkmarx reports each <code>Messaging.sendEmail</code> call as
+<em>Apex CRUD Violation</em>, because the call takes no access-level argument. The framework's <code>Emails</code> class
+holds the package's only call, so a scan shows one site, with one written verdict, where the last scans
+showed eleven and the simulator predicted thirteen. Features build their own messages and call <code>Emails.send</code>; the scan fails a send anywhere else.</p>
 <h3 id="rules-that-are-switched-off-and-why">Rules that are switched off, and why<a class="headerlink" href="#rules-that-are-switched-off-and-why" title="Permanent link">#</a></h3>
 <p>Two rules are disabled in <code>code-analyzer.yml</code>, each with its reason written next to it. None is
 a security rule, and none runs under the <code>AppExchange</code> + <code>Recommended:Security</code> selectors the

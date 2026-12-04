@@ -22509,7 +22509,7 @@
 <td></td>
 </tr>
 <tr>
-<td><a id="apex-recurringschedules-gatewayfor"></a><code>gatewayFor(2 args)</code></td>
+<td><a id="apex-recurringschedules-gatewayfor"></a><code>gatewayFor(3 args)</code></td>
 <td><code>[IPaymentGateway](#apex-ipaymentgateway)</code></td>
 <td></td>
 </tr>
@@ -28338,7 +28338,7 @@
 <p>Validation errors added with addError() are NOT affected — they never travel this path, and "Amount is required" still reaches the donor verbatim.</p>
 <div class="fn-docnote">
 <p class="fn-docnote__label">Docs note</p>
-<p>The guest counterpart to <a href="#apex-controlleraction"><code>ControllerAction</code></a>. Which controllers must use it is decided by the Fundraising_GuestDonor permission set: every class listed in its &lt;classAccesses&gt; is, by definition, callable by an unauthenticated visitor. <a href="#apex-uiconfigcontroller"><code>UiConfigController</code></a> is the one member of that list which does NOT extend this — see the rationale comment on the class itself. The passthrough is only as safe as the <a href="#apex-appexception"><code>AppException</code></a> messages behind it: an AppException raised on a guest-reachable path must be written for a donor and must not embed a record id or an internal API name, because it is printed verbatim. security-review-scan.py's guest-message rule enforces that: it computes which methods a guest entry point reaches and fails an AppException or validation message there that concatenates a value or names an API name, unless a <code>// guest-message-ok: &lt;reason&gt;</code> line directly above the site says why the value is one the donor can act on (a gift limit, the tickets left).</p>
+<p>The guest counterpart to <a href="#apex-controlleraction"><code>ControllerAction</code></a>. Which controllers must use it is decided by the Fundraising_GuestDonor permission set: every class listed in its &lt;classAccesses&gt; is, by definition, callable by an unauthenticated visitor. <a href="#apex-uiconfigcontroller"><code>UiConfigController</code></a> is the one member of that list which does NOT extend this — see the rationale comment on the class itself. It is dual-use, so it applies this class's rule by hand for a guest caller and keeps the raw text for staff, using GENERIC_FAILURE as the guest sentence. The passthrough is only as safe as the <a href="#apex-appexception"><code>AppException</code></a> messages behind it: an AppException raised on a guest-reachable path must be written for a donor and must not embed a record id or an internal API name, because it is printed verbatim. security-review-scan.py's guest-message rule enforces that: it computes which methods a guest entry point reaches and fails an AppException or validation message there that concatenates a value or names an API name, unless a <code>// guest-message-ok: &lt;reason&gt;</code> line directly above the site says why the value is one the donor can act on (a gift limit, the tickets left).</p>
 </div>
 </div>
 </div>

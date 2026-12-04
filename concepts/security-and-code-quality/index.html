@@ -2178,11 +2178,11 @@ that a local build script does. The next section widens the lens to the whole re
 </tr>
 <tr>
 <td>Info</td>
-<td>4</td>
+<td>0</td>
 </tr>
 </tbody>
 </table>
-<p><strong>7 total</strong>, down from 1,200 on 28 September. The two High findings are the Stripe.js script
+<p><strong>3 total</strong>, down from 1,200 on 28 September. The two High findings are the Stripe.js script
 tag described <a href="#every-security-tagged-finding-and-what-it-is">below</a>. Run against only the
 <code>AppExchange</code> and <code>Recommended:Security</code> selectors, which is the command the AppExchange reviewer
 runs, the scan returns exactly those two findings and nothing else.</p>
@@ -2190,7 +2190,7 @@ runs, the scan returns exactly those two findings and nothing else.</p>
 <code>code-analyzer.yml</code>, so the package is also scanned the way they will scan it: from a copy of
 <code>base/</code> with no configuration file. That run reports 2 findings: the same two Stripe.js
 script tags, and nothing else. Without the file, the
-wider <code>Recommended</code> + <code>AppExchange</code> selection reports 12,707, nearly all of them rules the
+wider <code>Recommended</code> + <code>AppExchange</code> selection reports 12,703, nearly all of them rules the
 configuration turns off. It used to report 51 more: High-severity <code>no-unused-vars</code> findings, each
 an unused <code>catch (e)</code> binding in a component. They were removed in December 2026 without changing
 what any of those components catches, shows or falls back to: each now uses the promise's own
@@ -2218,7 +2218,7 @@ Today that count is:</p>
 <tbody>
 <tr>
 <td><strong>Real findings</strong></td>
-<td><strong>7</strong></td>
+<td><strong>3</strong></td>
 </tr>
 <tr>
 <td>Raw findings</td>
@@ -2226,14 +2226,14 @@ Today that count is:</p>
 </tr>
 <tr>
 <td>Deliberate lint fixtures</td>
-<td>328</td>
+<td>332</td>
 </tr>
 </tbody>
 </table>
 <p>The fixtures are bad code on purpose: each one proves that a lint in the repository still fires
 when it should. They are counted separately, never fixed, and never part of the real total.</p>
 <p>Sprint 6B set out to burn the real count down. It started at <strong>556</strong> real findings (850 raw, 294
-of them fixtures) and stands at <strong>7</strong> today. The ratchet is what keeps it there: every
+of them fixtures) and stands at <strong>3</strong> today. The ratchet is what keeps it there: every
 rule has an exact budget, so a rule above its number fails the pull request and a rule below its
 number fails too, which forces each fix to lower its own number. No suppression can be added to
 make a count fall, because every kind of suppression has a number of its own and the list of what
@@ -2241,7 +2241,7 @@ each one covers may only shrink. Every engine has to have run, and each run's li
 rules may only shrink. The full mechanism is described under
 <a href="#how-it-stays-this-way">How it stays this way</a>.</p>
 <h3 id="what-remains-rule-by-rule">What remains, rule by rule<a class="headerlink" href="#what-remains-rule-by-rule" title="Permanent link">#</a></h3>
-<p>The 7 real findings, by rule:</p>
+<p>The 3 real findings, by rule:</p>
 <table>
 <thead>
 <tr>
@@ -2252,12 +2252,6 @@ rules may only shrink. The full mechanism is described under
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>DetectCopyPasteForApex</code></td>
-<td>4</td>
-<td>Test classes only (<code>CampaignFaqService_Test</code>, <code>CustomQuestionService_Test</code>, <code>OpportunitiesRollup_Test</code>)</td>
-<td>Counted, with an exact budget of 154 duplicated lines</td>
-</tr>
 <tr>
 <td><code>LoadJavaScriptHtmlScript</code></td>
 <td>2</td>
@@ -2272,8 +2266,7 @@ rules may only shrink. The full mechanism is described under
 </tr>
 </tbody>
 </table>
-<p>Three of the seven are recorded owner decisions; the other four are copy-paste inside test
-classes, counted and budgeted. The decisions:</p>
+<p>All three are recorded owner decisions. The decisions:</p>
 <ul>
 <li><strong>The two Stripe.js findings.</strong> Stripe requires its script to load from <code>js.stripe.com</code>, never
   bundled or pinned, for PCI reasons. This is the one external script in the package and the one

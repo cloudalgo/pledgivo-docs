@@ -1810,17 +1810,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#parallel-test-scenarios-that-assert-in-the-test-method-itself" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Parallel test scenarios that assert in the test method itself
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -1939,11 +1928,11 @@ is the <a href="../../assets/security-review/code-analyzer-false-positives.pdf">
 </tr>
 <tr>
 <td><code>Recommended</code> + <code>AppExchange</code> with <code>code-analyzer.yml</code> (the CI gate)</td>
-<td style="text-align: right;">7</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr>
 <td><code>Recommended</code> + <code>AppExchange</code> without <code>code-analyzer.yml</code></td>
-<td style="text-align: right;">12,707</td>
+<td style="text-align: right;">12,703</td>
 </tr>
 </tbody>
 </table>
@@ -1979,12 +1968,12 @@ is the <a href="../../assets/security-review/code-analyzer-false-positives.pdf">
 </tr>
 <tr>
 <td>Info</td>
-<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
 <td>Answered below, under <em>Other findings</em></td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>7</strong></td>
+<td style="text-align: right;"><strong>3</strong></td>
 <td><strong>2 exceptions</strong></td>
 </tr>
 </tbody>
@@ -2047,33 +2036,6 @@ findings ratchet, where a new one fails the build.</p>
 <td><code>base/main/default/lwc/pfSitePath/pfSitePath.js</code></td>
 <td>12</td>
 <td><code>import BASE_PATH from '@salesforce/community/basePath';</code> in the non-exposed module that builds site-absolute links.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="parallel-test-scenarios-that-assert-in-the-test-method-itself">Parallel test scenarios that assert in the test method itself<a class="headerlink" href="#parallel-test-scenarios-that-assert-in-the-test-method-itself" title="Permanent link">#</a></h3>
-<p class="ca-meta"><strong>Working as designed</strong> &middot; 4 findings &middot; <code>DetectCopyPasteForApex</code></p>
-
-<p><strong>What the rule flags.</strong> CPD (copy-paste detection) reports a block of tokens that appears twice.</p>
-<p><strong>Why it is not a defect here.</strong> The four blocks are test code, not shipped behaviour: the same scenario written once for each of two services that share one contract (the FAQ and the custom-question selection savers), or once for each donor model of the Opportunity rollup (a Contact donor and an Account donor). The repeated part is each test's own assertions. Moving them into a shared helper is what PMD's <code>ApexUnitTestClassShouldHaveAsserts</code> reports, because that rule requires every test method to assert itself, and in the rollup tests each assertion on a system access mode must also carry its reason comment at the line that names the mode. Duplicated assertions keep each test readable on its own and keep both rules satisfied.</p>
-<p><strong>How to verify.</strong> The blocks CPD names are inside <code>@IsTest</code> methods; each block ends in <code>Assert</code>/<code>System.assert*</code> calls; the classes are <code>@IsTest</code> and are not part of the package's runtime.</p>
-<table>
-<thead>
-<tr>
-<th>File</th>
-<th>Line(s)</th>
-<th>Detail</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>base/main/default/classes/campaign/service/CampaignFaqService_Test.cls</code></td>
-<td>122, 138</td>
-<td>Two blocks between <code>CampaignFaqService_Test</code> and <code>CustomQuestionService_Test</code> (the same save-permission scenarios for two savers), and two pairs inside <code>OpportunitiesRollup_Test</code> (the same rollup assertions for a Contact donor and an Account donor).</td>
-</tr>
-<tr>
-<td><code>base/main/default/classes/donation/domain/OpportunitiesRollup_Test.cls</code></td>
-<td>135, 267</td>
-<td>Two blocks between <code>CampaignFaqService_Test</code> and <code>CustomQuestionService_Test</code> (the same save-permission scenarios for two savers), and two pairs inside <code>OpportunitiesRollup_Test</code> (the same rollup assertions for a Contact donor and an Account donor).</td>
 </tr>
 </tbody>
 </table>
@@ -2226,7 +2188,7 @@ Every line of every finding is in the false-positive document's appendix and its
 </tr>
 <tr>
 <td>Findings in the configured scan</td>
-<td>7 (after declared path exclusions)</td>
+<td>3 (after declared path exclusions)</td>
 </tr>
 </tbody>
 </table>

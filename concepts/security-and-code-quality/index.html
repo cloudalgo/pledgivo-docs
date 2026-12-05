@@ -2314,6 +2314,11 @@ on, measured on <code>base/</code> in the same scan:</p>
 </tr>
 </tbody>
 </table>
+<p>The owner confirmed on 4 December 2026 that the 12,673 <code>slds/no-hardcoded-values-slds2</code> findings stay as
+documented exceptions. A pilot that converted one staff bundle to SLDS 2 styling hooks (no pixel changed) was
+closed without merging, because the newest global styling hooks are not supported on Experience Cloud sites
+and the guest design is not to be compromised. The rule stays switched off in <code>code-analyzer.yml</code> with its reason written next to it, and no
+suppression covers it in code.</p>
 <h3 id="one-rule-is-measured-against-this-projects-conventions-not-pmds-defaults">One rule is measured against this project's conventions, not PMD's defaults<a class="headerlink" href="#one-rule-is-measured-against-this-projects-conventions-not-pmds-defaults" title="Permanent link">#</a></h3>
 <p><code>code-analyzer.yml</code> switches off the last rule above and re-registers it through a custom ruleset
 (<code>scripts/lint/pmd/pledgivo-conventions.xml</code>) so that it tests what it is meant to test:</p>
@@ -2386,7 +2391,7 @@ all), eight credential-shaped identifier names that were renamed to say what the
 hold (a Named Credential <em>endpoint</em>, a setup-checklist label, an email closing), and the 17
 <code>ProtectSensitiveData</code> findings. That rule reads nothing but a custom field's API name, and matched
 substrings such as <code>Sign</code> (in <code>Designation</code>), <code>Cred</code> (in <code>Credit</code>), <code>Token</code>, <code>Key</code> and <code>Hash</code>. Each
-field was renamed before the first release to say what it holds: the fund lookups are <code>Fund__c</code>, the
+field was renamed before the first release under the current namespace to say what it holds: the fund lookups are <code>Fund__c</code>, the
 two Named Credential name fields are <code>Stripe_Donor_Callout_Name__c</code> and
 <code>Stripe_Admin_Callout_Name__c</code>, the portal's SHA-256 fields are <code>Code_Digest__c</code> and
 <code>Session_Digest__c</code>, and the checkout's capability token is <code>Checkout_Capability__c</code>. Their labels

@@ -2436,7 +2436,7 @@ the submission see the same document.</p>
 </tr>
 <tr>
 <td>Salesforce Code Analyzer: the review's <code>AppExchange</code> + <code>Recommended:Security</code> command and the wider <code>Recommended</code> + <code>AppExchange</code> selection, each with and without this project's configuration file (see <a href="#the-latest-scan">The latest scan</a>)</td>
-<td>Every finding those four scans report that is not fixed, one response per rule and reason, joined from the same triage record CI enforces; every finding is listed with its file and line in the appendix and as its own row in the XLSX. Each response states the scanner's claim in its own words, why that claim is false, the supporting detail, the evidence to check against the code, and the sources it relies on. Findings an open change removes are listed separately and not claimed as false positives</td>
+<td>Every finding those four scans report that is not fixed, one response per rule and reason, joined from the same triage record CI enforces; every finding is its own row in the XLSX, with its file and line (the PDF carries the responses, not the list). Each response states the scanner's claim in its own words, why that claim is false, the supporting detail, the evidence to check against the code, and the sources it relies on. Findings an open change removes are rows of the XLSX marked as being fixed and are not claimed as false positives</td>
 <td><a href="../../assets/security-review/code-analyzer-false-positives.pdf">PDF</a> · <a href="../../assets/security-review/code-analyzer-false-positives.xlsx">XLSX</a></td>
 </tr>
 </tbody>
@@ -2450,9 +2450,10 @@ one. The explanation has a fixed shape: the scanner's claim (the rule's own desc
 statement it points at), one paragraph stating why that claim is false for this statement, the
 supporting detail, and the Salesforce or vendor documentation each reason rests on; the evidence
 gives the flagged code (for Checkmarx, the dataflow the scanner reported as well) and what was
-checked. An appendix records the scan itself and indexes every raw finding to its entry; the
-Checkmarx one also gives the code-quality paths their dispositions. Each spreadsheet holds the
-same responses as rows, for anyone who prefers to filter.</p>
+checked. An appendix records the scan itself. The raw findings are not printed: each spreadsheet holds
+the same responses as rows and every finding as a row of its own, with its file and line (for
+Checkmarx, every scanner path mapped to its entry, and the code-quality paths with their
+dispositions), for anyone who prefers to filter.</p>
 <p>They are built, not written: a script in the repository turns the scan output and the triage
 record into the PDF and spreadsheet, so when a finding is fixed or a verdict changes the
 document is regenerated from source rather than edited by hand.</p>

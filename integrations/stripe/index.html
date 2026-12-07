@@ -1877,11 +1877,11 @@
 
 <h2 id="the-gateway-abstraction">The gateway abstraction<a class="headerlink" href="#the-gateway-abstraction" title="Permanent link">#</a></h2>
 <p>Every gateway call in the package goes through <code>IPaymentGateway</code> — an interface whose first
-method is <code>init(Id paymentAccountId)</code>. <code>PaymentGatewayFactory.getByAccount(Id)</code> is the sole
+method is <code>init(Id paymentAccountId, DataAccess.Mode access)</code>. <code>PaymentGatewayFactory.getByAccount(Id, DataAccess.Mode)</code> is the sole
 resolution path from a <code>Payment_Account__c</code> record to the Apex class that talks to that
 account's processor; nothing else in the codebase branches on gateway type.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>IPaymentGateway
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── init(Id paymentAccountId)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>IPaymentGateway                (a selection of its members, among others)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── init(Id paymentAccountId, DataAccess.Mode access)
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── createIntent(...)         → GatewayResult.Intent
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── chargeOffSession(...)     → GatewayResult.Intent
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── refund(...)
@@ -2016,7 +2016,7 @@ to say which field is wrong:</p>
 <tbody>
 <tr>
 <td>External Credential (you name it)</td>
-<td>The Stripe secret key, in an encrypted parameter on a Named Principal</td>
+<td>A Stripe restricted key, in an encrypted parameter on a Named Principal</td>
 </tr>
 <tr>
 <td>Named Credential (you name it)</td>
@@ -2047,7 +2047,7 @@ hold this grant no matter what the package ships.</p>
 <p>Nor can the package build the credential for you: a Named Credential created from Apex is born
 with callouts <strong>disabled</strong>, and no Apex API can enable it — so provisioning could never finish
 the job, only move the manual step somewhere less visible. <code>PaymentSetupGuideService</code> therefore
-verifies instead of creating. It grades eleven steps as done, action needed, confirm-this-yourself,
+verifies instead of creating. It grades ten steps as done, action needed, confirm-this-yourself,
 or on demand — naming the exact checkbox that is wrong rather than repeating Stripe's "Invalid API
 Key provided".</p>
 <p>What it can read is bounded by the platform, not by effort. <code>ConnectApi.NamedCredentials</code> reaches
@@ -2057,14 +2057,14 @@ reads what SOQL exposes — <code>NamedCredential</code>, two of its three callo
 stored key, the auth header, the callout URL, <em>Enabled for Callouts</em> and the Allowed Namespaces
 entry are invisible to packaged Apex, so those steps return an amber <strong>confirm this yourself</strong>
 verdict naming the exact screen and value rather than an error. A stored secret is write-only in
-any case (Salesforce reports its own status as <em>Unknown</em>). Two live calls settle the rest: step 7's
-probe proves the public key is really restricted, and step 11's <strong>Test connection</strong> proves the
-whole chain works. Both read your Stripe account and move no money.</p>
+any case (Salesforce reports its own status as <em>Unknown</em>). Three live calls settle the rest: step 8's
+probe proves the donor key is really restricted, step 9's proves the admin key is a scoped key and
+not your full secret key, and step 10's <strong>Test connection</strong> proves the whole chain works. Step 9's probe and <strong>Test connection</strong> only read your Stripe account; step 8's probe sends one deliberately empty charge request that Stripe stops at validation, so nothing is charged or created. None of the three moves money.</p>
 <p>Granting the <strong>public</strong> credential to the <strong>site guest user</strong> is the one step that widens what an
 anonymous visitor can reach, so it stays an explicit decision of yours. Public donations are
-unauthorized until it's done; the guide flags it, and step 9 raises the opposite mistake — a guest
+unauthorized until it's done; the guide flags it, and step 6 raises the opposite mistake — a guest
 user holding the admin credential — naming the permission sets the guest holds for you to check,
-since a package cannot see which credential a grant belongs to. Step 7's probe catches the same
+since a package cannot see which credential a grant belongs to. Step 8's probe catches the same
 exposure from the other side and does grade it a failure. See
 <a href="../../getting-started/connecting-stripe/#connect-an-account">Connecting Stripe</a>.</p>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A tour of the Settings console — the Get Started checklist plus the four navigation groups and fourteen panels that configure the package.">
+        <meta name="description" content="A tour of the Settings console — the Get Started checklist plus the four navigation groups and sixteen panels that configure the package.">
       
       
       
@@ -101,7 +101,7 @@
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Setup assistant - Pledgivo" />
-<meta property="og:description" content="A tour of the Settings console — the Get Started checklist plus the four navigation groups and fourteen panels that configure the package." />
+<meta property="og:description" content="A tour of the Settings console — the Get Started checklist plus the four navigation groups and sixteen panels that configure the package." />
 <meta property="og:image" content="https://pledgivo.cloudalgo.com/assets/images/social/getting-started/setup-assistant.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -109,7 +109,7 @@
 <meta property="og:url" content="https://pledgivo.cloudalgo.com/getting-started/setup-assistant/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Setup assistant - Pledgivo" />
-<meta property="twitter:description" content="A tour of the Settings console — the Get Started checklist plus the four navigation groups and fourteen panels that configure the package." />
+<meta property="twitter:description" content="A tour of the Settings console — the Get Started checklist plus the four navigation groups and sixteen panels that configure the package." />
 <meta property="twitter:image" content="https://pledgivo.cloudalgo.com/assets/images/social/getting-started/setup-assistant.png" />
 </head>
   
@@ -2117,7 +2117,7 @@ ignore it and go straight to whatever you came to change.</p>
 </tr>
 <tr>
 <td>Email &amp; Receipts</td>
-<td>Sender info, brand colors, and copy overrides for the 5 receipt/notification emails. See <a href="../../guides/email-branding/">Brand your receipt and notification emails</a>.</td>
+<td>Sender info, brand colors, and copy overrides for the receipt and notification emails. See <a href="../../guides/email-branding/">Brand your receipt and notification emails</a>.</td>
 </tr>
 <tr>
 <td>Events &amp; Ticketing</td>
@@ -2125,7 +2125,11 @@ ignore it and go straight to whatever you came to change.</p>
 </tr>
 <tr>
 <td>Logging</td>
-<td>The org's <code>Log_Level__c</code> — how verbose <code>AppLogger</code> writes are, for troubleshooting without leaving debug logs on permanently</td>
+<td>The log level — how verbose <code>AppLogger</code> writes are, for troubleshooting without leaving debug logs on permanently — and how many days log rows are kept before the retention purge deletes them</td>
+</tr>
+<tr>
+<td>Licence &amp; Seats</td>
+<td>Seats the org holds, how many are taken, renewal date, and the Manage subscription link</td>
 </tr>
 </tbody>
 </table>
@@ -2140,15 +2144,19 @@ ignore it and go straight to whatever you came to change.</p>
 <tbody>
 <tr>
 <td>Payment Accounts</td>
-<td>An twelve-step guided checklist for building the two Stripe credentials yourself in Setup (the package builds none), each step graded against your org where the platform lets a package read it and marked <em>confirm this yourself</em> where it doesn't, plus the accounts themselves and their connection test. See <a href="../connecting-stripe/">Connecting Stripe</a>.</td>
+<td>A ten-step guided checklist for building the two Stripe credentials yourself in Setup (the package builds none), each step graded against your org where the platform lets a package read it and marked <em>confirm this yourself</em> where it doesn't, plus the accounts themselves and their connection test. See <a href="../connecting-stripe/">Connecting Stripe</a>.</td>
 </tr>
 <tr>
 <td>Refunds</td>
-<td>The refund master switch, refund window (days), and refund permission gating</td>
+<td>The refund master switch, whether donors may request a refund from the portal, and the refund window (days). Who may issue a refund is the Process Refunds custom permission, not a setting.</td>
 </tr>
 <tr>
 <td>Recurring &amp; Dunning</td>
 <td>Failed-payment retry count, retry interval, grace period before auto-cancel, and dunning email frequency. See <a href="../../guides/recurring-dunning/">Configure recurring dunning</a>.</td>
+</tr>
+<tr>
+<td>Checkout Protection</td>
+<td>The guest abuse throttle: attempts per email address and per campaign, each with its window in minutes</td>
 </tr>
 </tbody>
 </table>

@@ -2095,9 +2095,9 @@ visitor never names a target. Handlers are required to act only on this field �
 record id out of the payload instead would be an insecure direct object reference with an
 asynchronous delay bolted on.</p>
 <p>This is also why Subject is plain text rather than a lookup: one queue serves request types
-whose subjects are different objects. The cost is that requests do not appear as a related list
-on the record they concern — the Guest Requests tab and the Campaign related list are where you
-find them.</p>
+whose subjects are different objects. When the subject is a gift or ticket order, the package
+also fills an Opportunity lookup, so the request appears in a Guest Requests related list on
+that record, as well as on the Guest Requests tab and the Campaign.</p>
 </div>
 <h2 id="the-statuses">The statuses<a class="headerlink" href="#the-statuses" title="Permanent link">#</a></h2>
 <table>
@@ -2175,8 +2175,8 @@ best-effort. The queued row is the record of the ask, and it reaches your team's
 either message sends.</p>
 <p>See <a href="../../guides/process-refund/">Process a refund</a> for the reviewer's side.</p>
 <h2 id="what-happens-to-old-requests">What happens to old requests<a class="headerlink" href="#what-happens-to-old-requests" title="Permanent link">#</a></h2>
-<p>Processed requests are purged on the same retention job as application logs and abandoned donation
-staging rows, on the schedule set in <strong>Settings → Data retention</strong>. The queue is a work surface,
+<p>Processed requests are purged by the same nightly retention job as application logs and completed
+donation staging rows, after the retention period set in <strong>Settings → General → Logging</strong>. The queue is a work surface,
 not an archive — the donation record and its refund fields are the permanent record of what
 actually happened.</p>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>

@@ -2133,12 +2133,8 @@ related objects on top rather than introducing a parallel structure.</p>
 <td>Optional fund designations a donor can choose (e.g. "Where needed most," "Youth programs")</td>
 </tr>
 <tr>
-<td><code>Custom_Question__c</code></td>
-<td>Optional extra questions shown on the donation form</td>
-</tr>
-<tr>
-<td><code>Campaign_FAQ__c</code></td>
-<td>FAQ content shown on the public campaign page</td>
+<td><code>Content_Template__c</code> (Custom Question / FAQ record types)</td>
+<td>Reusable questions and FAQ entries, attached to the campaign through its JSON id-list fields; answers land in <code>Custom_Answer__c</code></td>
 </tr>
 </tbody>
 </table>
@@ -2266,7 +2262,7 @@ year-end push turns it on. The rate itself is org-wide — see
    step's custom copy does not yet reach it — see
    <a href="../donations-payments/#after-the-gift-the-confirmation-page">Donations &amp; payments</a>.</li>
 </ol>
-<p>Admins build this in <strong>Settings → Experience Cloud → Designs</strong>, using the Page Canvas
+<p>Admins build this in <strong>Settings → Experience Cloud → Page Designs</strong>, using the Page Canvas
 composer — drag blocks into Step 1, leave Step 2 alone, customize Step 3.</p>
 <p><strong>A design a campaign uses cannot be deleted.</strong> <code>Campaign.Design__c</code> is a lookup that refuses the
 delete, so the Page Designs panel answers "this design is in use by a campaign" instead of deleting

@@ -1989,7 +1989,7 @@
   <tr><td><code>Authorization</code></td><td><code>Bearer rk_live_&lt;restricted key&gt;</code></td><td>The platform, from the Named Credential. Never set in packaged code and never visible to it. The key value does not appear in any packaged file, field, custom setting, static resource or log.</td></tr>
   <tr><td><code>Stripe-Version</code></td><td><code>2026-03-25.dahlia</code></td><td>Package. Pinned in <code>PaymentGatewayRegistry</code> and upgraded only by a package upgrade, so a Stripe API change cannot alter behaviour in an installed org.</td></tr>
   <tr><td><code>Content-Type</code></td><td><code>application/x-www-form-urlencoded</code></td><td>Package. Stripe's API is form-encoded, not JSON.</td></tr>
-  <tr><td><code>Idempotency-Key</code></td><td><code>&lt;deterministic key&gt;</code></td><td>Package, on write operations only. Omitted entirely when blank, so no empty header is sent.</td></tr>
+  <tr><td><code>Idempotency-Key</code></td><td><code>&lt;caller-supplied key&gt;</code></td><td>Package, on write operations only. Omitted entirely when blank, so no empty header is sent.</td></tr>
 </table>
 <p><b>Endpoint resolution.</b> The package sets the endpoint as <code>callout:&lt;NamedCredentialName&gt; + &lt;path&gt;</code>. The platform resolves that to <code>https://api.stripe.com</code> and injects the credential. Two credentials are used and are referred to below as:</p>
 <p><span class="key donor">DONOR KEY</span> reachable on the public/guest path — write on Payment Intents, Setup Intents, Customers, Payment Methods; <em>None</em> on Charges, Refunds and Balance.<br>
@@ -2003,16 +2003,16 @@
 <p class="caption"><b>Where the calls in this section happen.</b> The two solid green arrows into <i>Stripe</i> are the server-side callouts documented below — <code>POST /v1/payment_intents</code> when the gift is staged and <code>GET /v1/payment_intents/&lt;id&gt;</code> when the outcome is read back. The red dashed arrows are Stripe.js traffic from the browser-hosted iframe and are not Apex callouts; they are shown so a reviewer can see that card capture, confirmation and 3-D Secure never pass through Salesforce. The purple arrows are the reconciler's re-fetch of any intent left open. No arrow runs from Stripe into the package: there is no webhook.</p>
 
 <div class="endpoint"><span class="key donor">DONOR KEY</span><span class="path">POST /v1/payment_intents</span></div>
-<p class="note">Creates the payment for a one-off gift. Called from <code>StripeGateway.createPaymentIntent</code>.</p>
+<p class="note">Creates the payment for a gift. Called from <code>StripeGateway.createIntent</code>.</p>
 <pre>POST https://api.stripe.com/v1/payment_intents
 Authorization: Bearer rk_live_&lt;donor restricted key&gt;
 Stripe-Version: 2026-03-25.dahlia
 Content-Type: application/x-www-form-urlencoded
-Idempotency-Key: &lt;staging record id&gt;-intent
+Idempotency-Key: &lt;correlation id&gt;
 
-amount=5000&amp;currency=usd&amp;automatic_payment_methods[enabled]=true
+amount=5000&amp;currency=usd&amp;payment_method_types[]=card&amp;metadata[source]=&hellip;
 &amp;metadata[correlation_id]=&lt;uuid&gt;&amp;metadata[campaign_id]=&lt;15-char Campaign Id&gt;
-&amp;metadata[donor_email]=donor%40example.org
+&amp;metadata[donor_email]=donor%40example.org&amp;receipt_email=donor%40example.org
 
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -2025,6 +2025,7 @@ Content-Type: application/json
   "client_secret": "pi_3QxampleIntentId_secret_&lt;redacted&gt;",
   "metadata": { "correlation_id": "&lt;uuid&gt;", "campaign_id": "701...", "donor_email": "donor@example.org" }
 }</pre>
+<p class="note">The sample is a one-time gift. A recurring signup sends <code>customer</code> and <code>setup_future_usage=off_session</code> instead of <code>receipt_email</code>.</p>
 <p class="note"><b>Note.</b> The <code>client_secret</code> is returned to the donor's browser so Stripe.js can confirm the payment. It is scoped to this one PaymentIntent and cannot be used to read or charge anything else.</p>
 
 <div class="endpoint"><span class="key donor">DONOR KEY</span><span class="path">GET /v1/payment_intents/&lt;id&gt;</span></div>
@@ -2052,10 +2053,10 @@ Content-Type: application/json
 Authorization: Bearer rk_live_&lt;admin restricted key&gt;
 Stripe-Version: 2026-03-25.dahlia
 Content-Type: application/x-www-form-urlencoded
-Idempotency-Key: &lt;recurring donation id&gt;-&lt;period&gt;
+Idempotency-Key: &lt;recurring donation id&gt;-&lt;payment date&gt;-&lt;payment method id&gt;[-&lt;decline n&gt;]
 
 amount=2500&amp;currency=usd&amp;customer=cus_Example&amp;payment_method=pm_Example
-&amp;off_session=true&amp;confirm=true
+&amp;off_session=true&amp;confirm=true&amp;payment_method_types[]=card&amp;metadata[source]=&hellip;&amp;expand[]=latest_charge.balance_transaction
 
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -2071,7 +2072,7 @@ Content-Type: application/json
 Authorization: Bearer rk_live_&lt;donor restricted key&gt;
 Stripe-Version: 2026-03-25.dahlia
 Content-Type: application/x-www-form-urlencoded
-Idempotency-Key: &lt;correlation id&gt;-customer
+Idempotency-Key: &lt;correlation id&gt;:cust
 
 email=donor%40example.org&amp;name=Jane%20Donor
 
@@ -2080,14 +2081,14 @@ Content-Type: application/json
 { "id": "cus_Example", "object": "customer", "email": "donor@example.org", "name": "Jane Donor" }</pre>
 
 <div class="endpoint"><span class="key donor">DONOR KEY</span><span class="path">POST /v1/setup_intents</span></div>
-<p class="note">Authorises a card for future off-session use without charging it.</p>
+<p class="note">Authorises a card for future off-session use without charging it. Called only from the donor portal's update-card action.</p>
 <pre>POST https://api.stripe.com/v1/setup_intents
 Authorization: Bearer rk_live_&lt;donor restricted key&gt;
 Stripe-Version: 2026-03-25.dahlia
 Content-Type: application/x-www-form-urlencoded
-Idempotency-Key: &lt;correlation id&gt;-setup
+Idempotency-Key: &lt;attempt key&gt;
 
-customer=cus_Example&amp;usage=off_session
+customer=cus_Example&amp;usage=off_session&amp;payment_method_types[]=card&amp;metadata[source]=&hellip;
 
 HTTP/1.1 200 OK
 { "id": "seti_Example", "object": "setup_intent", "status": "requires_payment_method",
@@ -2121,7 +2122,7 @@ HTTP/1.1 200 OK
 Authorization: Bearer rk_live_&lt;admin restricted key&gt;
 Stripe-Version: 2026-03-25.dahlia
 Content-Type: application/x-www-form-urlencoded
-Idempotency-Key: &lt;opportunity id&gt;-refund
+Idempotency-Key: &lt;opportunity id&gt;-&lt;new refunded total in minor units&gt;
 
 payment_intent=pi_3QxampleIntentId&amp;amount=5000&amp;reason=requested_by_customer
 

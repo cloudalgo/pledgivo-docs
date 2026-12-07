@@ -2407,7 +2407,7 @@
 <p class="fn-dek">A field-by-field reference for the Settings console: what each setting does, and — the part that actually matters day to day — what happens the moment you save it.</p>
 
 <p>This page is the companion to <a href="../setup-assistant/">Setup assistant</a>, which tours the console's
-four groups and fourteen panels. This page goes one level deeper: every field, in every panel,
+four groups and sixteen panels. This page goes one level deeper: every field, in every panel,
 with two questions answered for each — <strong>what it does</strong>, and <strong>behavior on update</strong> (does the
 change apply immediately, only to new records going forward, only on the next scheduled batch
 run, or not at all).</p>
@@ -2483,9 +2483,14 @@ run, or not at all).</p>
 <td>New records only — pre-fills the "New fundraiser" wizard; editing this later never changes an already-created fundraiser's amounts</td>
 </tr>
 <tr>
-<td>Default fee-on-top percent</td>
-<td><em>(No effect — known gap.)</em> Nothing reads this value; "cover the fee" behavior, where implemented, is controlled per-campaign, not by this org default.</td>
-<td></td>
+<td>Processing fee — percentage</td>
+<td>Your processor's percentage rate, used to work out what to add when a donor ticks <em>cover the processing fee</em> on a campaign that offers it</td>
+<td>Immediate, for the next gift</td>
+</tr>
+<tr>
+<td>Processing fee — fixed amount</td>
+<td>The processor's flat per-transaction charge in the same calculation; blank means $0.30, 0 means none</td>
+<td>Immediate</td>
 </tr>
 <tr>
 <td>Donation page path</td>
@@ -2585,7 +2590,7 @@ run, or not at all).</p>
 <tr>
 <td><strong>Reset to defaults</strong> button</td>
 <td>Resets settings to their packaged defaults</td>
-<td>Immediate, but <strong>narrower than the label suggests</strong> — it resets exactly 13 fields (the four retry/grace/dunning/retry-count values, suggested amounts, auto-receipt toggle, debug logging, the four donor-option toggles, and the two company-match follow-up fields). It does <strong>not</strong> touch org name, Tax ID, email colors/copy, min/max amounts, the three donor-portal sign-in windows, thank-you CTA, or NPSP sync toggles.</td>
+<td>Immediate, but <strong>narrower than the label suggests</strong> — it resets exactly 12 fields (the four retry/grace/dunning/retry-count values, suggested amounts, the auto-receipt toggle, the four donor-option toggles, and the two company-match follow-up fields). It does <strong>not</strong> touch the log level, org name, Tax ID, email colors/copy, min/max amounts, the three donor-portal sign-in windows, thank-you CTA, or NPSP sync toggles.</td>
 </tr>
 </tbody>
 </table>
@@ -2816,7 +2821,7 @@ can be <strong>deactivated but never deleted</strong> (see the callout below).</
 <tr>
 <td>Admin Credential Name</td>
 <td>The credential back-office work authenticates with — a <strong>second restricted</strong> key, scoped to refunds and the reads the reconcilers, orphan sweep, off-session recurring renewals and Test connection need</td>
-<td>Immediate, and again a credential <em>name</em> of your choosing, not a key. <strong>A full secret key is not an accepted value on either credential</strong>: steps 10 and 11 of the checklist each make one live call the scoped key should refuse, and an unrestricted key answers instead — grading the step <strong>Failed</strong> and keeping the account off <em>Ready to take payments</em> until the key is scoped. Never grant this credential to a site guest user; step 9 names the permission sets your guest holds and asks you to confirm this isn't among them. Naming the same credential in both fields is accepted and warns rather than blocks — but one key cannot be scoped two ways, so at least one of the two probes then grades <strong>Failed</strong>.</td>
+<td>Immediate, and again a credential <em>name</em> of your choosing, not a key. <strong>A full secret key is not an accepted value on either credential</strong>: steps 8 and 9 of the checklist each make one live call the scoped key should refuse, and an unrestricted key answers instead — grading the step <strong>Failed</strong> and keeping the account off <em>Ready to take payments</em> until the key is scoped. Never grant this credential to a site guest user; step 6 names the permission sets your guest holds and asks you to confirm this isn't among them. Naming the same credential in both fields is accepted and warns rather than blocks — but one key cannot be scoped two ways, so at least one of the two probes then grades <strong>Failed</strong>.</td>
 </tr>
 <tr>
 <td>Publishable key</td>
@@ -2831,7 +2836,7 @@ can be <strong>deactivated but never deleted</strong> (see the callout below).</
 <tr>
 <td><strong>Test connection</strong> button</td>
 <td>Verifies the account can reach the gateway on its <strong>admin</strong> credential</td>
-<td>Runs a real, live connectivity check against the gateway every time you click it — not cached or simulated. It says nothing about <em>scope</em>: step 10's and step 11's <strong>Run the check</strong> buttons are what settle whether each key is genuinely restricted.</td>
+<td>Runs a real, live connectivity check against the gateway every time you click it — not cached or simulated. It says nothing about <em>scope</em>: step 8's and step 9's <strong>Run the check</strong> buttons are what settle whether each key is genuinely restricted.</td>
 </tr>
 </tbody>
 </table>
@@ -2872,6 +2877,11 @@ deactivate the old one once its recurring schedules have run out or been re-coll
 <td>Enable refunds</td>
 <td>Master switch for the entire refund subsystem</td>
 <td>Immediate for new refund attempts, and for the hourly reconciliation job's next run. <strong>Immediate but browser-cached</strong> on the record-page refund button itself — an already-open donation record may show the old enabled/disabled state until refreshed.</td>
+</tr>
+<tr>
+<td>Let donors request a refund</td>
+<td>Whether the donor portal offers a refund-request button; a request reaches staff, it never refunds by itself</td>
+<td>Immediate</td>
 </tr>
 <tr>
 <td>Refund window (days)</td>
@@ -3065,8 +3075,9 @@ scheme+host.</p>
 <p>Full walkthrough: <a href="../experience-cloud-setup/">Set up your Experience Cloud site</a>.</p>
 <h3 id="public-links-experience-cloud-public-links">Public Links (<code>Experience Cloud → Public Links</code>)<a class="headerlink" href="#public-links-experience-cloud-public-links" title="Permanent link">#</a></h3>
 <p>Entirely read-only — nothing on this panel is a setting you change here. It's a live, always-fresh
-readout of donation/fundraiser/team links built from the <strong>Donation page path</strong> (set in
-Organization &amp; Donations) and the site connected in <strong>Site &amp; Domain</strong>.</p>
+readout of each campaign's donation link, built from the <strong>Donation page path</strong> (set in
+Organization &amp; Donations) and the site connected in <strong>Site &amp; Domain</strong>. The site's fixed pages
+(home, donor portal, receipt, tickets) are listed in <strong>Site &amp; Domain</strong> instead.</p>
 <div class="admonition info">
 <p class="admonition-title">Looking for the donation page path?</p>
 <p>It isn't edited here — it lives on <strong>General → Organization &amp; Donations</strong>, under Gift rules.</p>
@@ -3129,11 +3140,6 @@ genuinely needs its own — a joint appeal, say — overrides them on its own re
 <td>Immediate and live. Switching it off removes the bar from all three surfaces. It has nothing to remove on a campaign with no goal amount (an Ongoing fundraiser), or on an Event campaign (which shows a tier picker instead), so on those it is a no-op by design, not a bug.</td>
 </tr>
 <tr>
-<td>Show donor wall</td>
-<td><em>(No effect — known gap.)</em> Saved and passed through to the guest page's data, but no guest-facing component currently reads this flag to gate anything.</td>
-<td></td>
-</tr>
-<tr>
 <td>Theme tokens (advanced JSON)</td>
 <td>Raw override of the design's theme-token values</td>
 <td>Immediate. Any token name not on the packaged, protected allow-list is silently dropped when the design is read back — it is not rejected at save time, so a typo in a token name won't error, it'll just be ignored.</td>
@@ -3142,7 +3148,7 @@ genuinely needs its own — a joint appeal, say — overrides them on its own re
 </table>
 <div class="admonition tip">
 <p class="admonition-title">The advanced token list grew a lot</p>
-<p>The <strong>Add override</strong> dropdown on a design's Advanced tab now carries 147 tokens, grouped by
+<p>The <strong>Add override</strong> dropdown on a design's Advanced tab now carries 143 tokens, grouped by
 what they affect. Five of those groups — <strong>Story</strong>, <strong>Sections</strong>, <strong>Tabs</strong>, <strong>Donation box</strong>
 and <strong>Footer</strong> — cover the two-column public page: the hero crop and its overlay, the story
 column's line length and paragraph rhythm, the documents/updates/FAQ tab strip, every surface
@@ -3302,7 +3308,7 @@ Record Type than the packaged default.</p>
 <tr>
 <td>Experience Cloud Site</td>
 <td>Confirms a site is connected</td>
-<td><em>(Known UI gap.)</em> Its Fix button shows a success message but does not actually create anything — it only returns the same CLI command shown on the Site &amp; Domain panel. The check will still show as failing after you click Fix; you still need to run that command yourself.</td>
+<td>No Fix button: no supported API creates a site. Create it in Setup (or with the <code>sf community create</code> command the Site &amp; Domain panel prints), then click <strong>Use this site</strong>.</td>
 </tr>
 <tr>
 <td>Package Licence</td>
@@ -3311,12 +3317,6 @@ Record Type than the packaged default.</p>
 </tr>
 </tbody>
 </table>
-<div class="admonition warning">
-<p class="admonition-title">"Fix" on the Experience Cloud Site row doesn't fix it</p>
-<p>Clicking Fix shows a "Fixed" toast, but no site is created — it's informational only, same as
-the "Copy CLI command" action on Site &amp; Domain. Run the CLI command yourself, then reconnect
-from the Site &amp; Domain panel.</p>
-</div>
 <h3 id="scheduled-jobs-system-scheduled-jobs">Scheduled Jobs (<code>System → Scheduled Jobs</code>)<a class="headerlink" href="#scheduled-jobs-system-scheduled-jobs" title="Permanent link">#</a></h3>
 <p>Controls the package's background schedule. The two cadences it can change are stored on
 <code>Settings__c</code> (<strong>Finalizer Interval (Minutes)</strong> and <strong>Heartbeat Interval (Minutes)</strong>); everything
@@ -3382,8 +3382,8 @@ hourly finalizer after three hours. It has to scale that way, or an org finalizi
 report itself broken for half of every hour while working perfectly.</p>
 <p>The Reconciliation Heartbeat is a safety net rather than a donor-facing path, so it can safely run
 less often than the Finalizer.</p>
-<p>Both intervals must be one of 5, 10, 15, 20, 30 or 60. A value typed straight into the Custom
-Setting that is not on that list is ignored and the packaged default is used instead. Saving a new
+<p>Both intervals must be one of 5, 10, 15, 20, 30 or 60. A value written straight onto the settings
+record that is not on that list is ignored and the packaged default is used instead. Saving a new
 interval on this panel aborts the job's booked run and books the next one at the new interval
 straight away. The Health Check's Scheduled Jobs row checks that each family's next run is booked
 within its interval plus five minutes: red when a family has no next run, amber when it is booked

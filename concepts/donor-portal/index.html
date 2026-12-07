@@ -2286,9 +2286,9 @@ left to reuse — but the session record in Salesforce stays live until the idle
 4-hour cap runs out. On a shared computer the two are not the same thing, which is why the
 portal has a <strong>Sign out</strong> button and why it is worth telling donors to use it.</p>
 <p>Staff can end a live session as well, by setting that donor's <strong>Portal Access Token</strong> record to
-<code>Revoked</code> — every subsequent request re-checks it, so the next click is refused. Be aware that
-the package ships no tab, related list, or button for that object: an admin who needs to do this
-has to open the record themselves. Day to day, a session ends because the donor signed out or
+<code>Revoked</code> — every subsequent request re-checks it, so the next click is refused. The package
+ships a Portal Access Tokens tab for this, reachable from the App Launcher by users with
+<code>Fundraising_Admin</code>; it is deliberately kept off the app's navigation bar. Day to day, a session ends because the donor signed out or
 because one of the two clocks ran out.</p>
 <p>Five wrong codes lock the one that was sent; the donor asks for a new one and starts again.</p>
 <div class="fn-shot"><img src="../../assets/images/public-donor-request-link.png" alt="Donor portal sign-in screen"></div>
@@ -2468,7 +2468,7 @@ in the goods column and their full amount as deductible.</p>
 something in exchange for — prints the goods-provided wording. A year of plain gifts prints the
 no-goods wording. The choice is made from the gifts themselves, so a statement can never claim
 nothing was received in a year that included two gala seats. Both texts are editable in
-<strong>Settings → Receipts</strong>, and a receipt for a single gift and the annual statement covering it
+<strong>Settings → General → Email &amp; Receipts</strong>, and a receipt for a single gift and the annual statement covering it
 draw on the same text, so the two documents can never make different claims about one gift.</p>
 </div>
 <div class="admonition note">

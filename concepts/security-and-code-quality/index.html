@@ -2113,8 +2113,8 @@
 <td><strong>None.</strong> Stripe.js tokenizes in the browser; only a payment-method ID reaches Apex</td>
 </tr>
 <tr>
-<td><strong>Public inbound endpoints</strong></td>
-<td><strong>None.</strong> Salesforce asks Stripe for payment status — nothing is pushed into your org</td>
+<td><strong>Inbound webhooks</strong></td>
+<td><strong>None.</strong> Salesforce asks Stripe for payment status. The only public API endpoint is a read-only GET that serves campaign display data to the embed widget</td>
 </tr>
 <tr>
 <td><strong>API secrets in package fields</strong></td>
@@ -2133,18 +2133,28 @@ large categories of them are never written in the first place.</p>
 and the card is tokenized in the donor's browser. What Apex receives is an opaque payment-method
 identifier. There is no field on any object in this package that could hold a card number, and
 nothing to leak if a record is over-shared. See <a href="../donations-payments/">Donations &amp; payments</a>.</p>
-<p><strong>No inbound webhook, so no public endpoint.</strong> Most payment integrations register a URL that the
+<p><strong>No inbound webhook.</strong> Most payment integrations register a URL that the
 processor calls back into. This one inverts that: after a donor pays, a scheduled job in
-Salesforce <strong>asks Stripe</strong> what happened. There is no exposed endpoint to secure, no webhook
-signing secret to store or rotate, and no unauthenticated write path into your data.</p>
+Salesforce <strong>asks Stripe</strong> what happened. There is no webhook endpoint to secure and no webhook
+signing secret to store or rotate; Stripe has no way to write into your data.</p>
 <p><strong>Secrets are never packaged.</strong> The package ships no API key, in a custom field or anywhere else.
 Your admin creates a Named Credential during setup and Salesforce holds the key; the package
 references the credential by name. See <a href="../../getting-started/connecting-stripe/">Connecting Stripe</a>.</p>
-<p><strong>The guest user can only insert.</strong> The public donation and event pages run as the Experience
+<p><strong>The guest user holds no edit rights.</strong> The public donation and event pages run as the Experience
 Cloud guest user, which in this package is granted the narrowest set of permissions the flow
-demonstrably needs. A guest submission is written as a staging row and picked up by a background
-job running in an authenticated context — a guest cannot create a Contact or an Opportunity, and
-cannot read one back.</p>
+demonstrably needs. The Guest licence can never be granted Edit or Delete, so every guest change is
+made by package code in system mode, with the reason written at the call, and limited to what the
+visitor's own token or the public campaign they are on allows. Two requests on the portal sign-in
+form carry neither. Asking for a code takes only a typed email address: it is capped by an org-wide
+hourly ceiling (100 by default; an admin can change it on the settings record, and zero turns it
+off) and a five-minute wait per donor, answers the same whether or not the address is on file, and
+does one thing, mail a new code to the donor on file for that address, revoking that donor's earlier
+unused code. Entering a code takes the address and the code: a wrong code answers with the same
+message as every other failure and only counts against that donor's outstanding code, which locks
+after five wrong tries. A gift itself is still created only
+by a background job: a guest page cannot create a Contact or an Opportunity. The only gifts it can
+read are the one whose unguessable token the visitor holds (the receipt, ticket and thank-you
+pages) and the signed-in portal donor's own.</p>
 <h2 id="the-latest-scan">The latest scan<a class="headerlink" href="#the-latest-scan" title="Permanent link">#</a></h2>
 <p class="fn-chip">Scanned 4 December 2026 · Code Analyzer 0.53.0 (CLI plugin 5.16.0) · rule selectors <code>Recommended</code> + <code>AppExchange</code></p>
 
@@ -2283,7 +2293,7 @@ keyword, which the analyzer counted as two copy-paste findings. Every statement 
 of two framework runners, <code>WithSharingRunner</code> (user mode and system mode with sharing) and
 <code>WithoutSharingRunner</code>, the package's one non-test <code>without sharing</code> class, and a call site that knows
 its mode names it in the call (<code>Dml.systemWithoutSharing()</code>, a query's <code>.systemWithSharing()</code>),
-so it reaches exactly one statement. Every other class is <code>with sharing</code>.</p>
+so it reaches exactly one statement. Every class outside the framework is <code>with sharing</code>. Inside it, every query and DML statement sits in one of the two runners; the other framework classes are <code>with sharing</code> or <code>inherited sharing</code> and run none.</p>
 <p><strong>Every email goes through one class.</strong> Checkmarx reports each <code>Messaging.sendEmail</code> call as
 <em>Apex CRUD Violation</em>, because the call takes no access-level argument. The framework's <code>Emails</code> class
 holds the package's only call, so a scan shows one site, with one written verdict, where the last scans
@@ -2527,7 +2537,7 @@ that a rule added in a new analyzer release surfaces against unchanged code.</p>
 <p>Alongside it, a separate workflow audits the package's shipped JavaScript dependencies weekly and
 on every pull request, and fails on any advisory at any severity.</p>
 <h2 id="test-coverage">Test coverage<a class="headerlink" href="#test-coverage" title="Permanent link">#</a></h2>
-<p>275 Apex test classes and 1,349 test methods ship inside the package. Salesforce recomputes
+<p>276 Apex test classes and 1,371 test methods ship inside the package. Salesforce recomputes
 coverage itself when a package version is built and refuses to release one below 75%; the current
 version measured <strong>95%</strong>.</p>
 <p>Coverage is also verified across account models a development org can't reproduce. Before a

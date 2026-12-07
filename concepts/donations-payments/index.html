@@ -2618,7 +2618,7 @@
 <h2 id="why-no-webhooks">Why no webhooks<a class="headerlink" href="#why-no-webhooks" title="Permanent link">#</a></h2>
 <p>Most payment integrations register a public endpoint with the processor and wait for it to
 call back. Pledgivo does the opposite: after a donor pays, Salesforce <strong>asks Stripe</strong> whether
-the payment succeeded. Nothing is ever pushed into your org from outside — there is no public
+the payment succeeded. Nothing is ever pushed into your org by Stripe — there is no webhook
 endpoint to secure and no webhook signing secret to store or rotate, which removes an entire
 class of AppExchange security-review friction.</p>
 <h3 id="what-that-costs-the-gift-is-an-opportunity-minutes-later-not-seconds-later">What that costs: the gift is an Opportunity minutes later, not seconds later<a class="headerlink" href="#what-that-costs-the-gift-is-an-opportunity-minutes-later-not-seconds-later" title="Permanent link">#</a></h3>
@@ -2727,12 +2727,13 @@ that decides whether you release it now or after the event.</p>
 <p><strong>Retry now</strong> re-runs the same reconciliation the scheduled job performs, for that one row, instead
 of waiting for the next pass. It completes in the background: the click only queues the retry, so
 press <strong>Refresh</strong> a moment later to see the new status. It is safe to press twice.</p>
-<p>:::warning The banner that outranks everything else
-If the page shows <strong>"The finalizer job isn't scheduled"</strong>, stop reading the rows. Nothing in the
+<div class="admonition warning">
+<p class="admonition-title">The banner that outranks everything else</p>
+<p>If the page shows <strong>"The finalizer job isn't scheduled"</strong>, stop reading the rows. Nothing in the
 list can advance until that job runs, so a growing list means nothing more than a stopped clock —
 and expired ticket holds will keep their seats off sale the whole time. Schedule the Finalizer
-family under <strong>Settings → System → Scheduled Jobs</strong>, then come back and refresh.
-:::</p>
+family under <strong>Settings → System → Scheduled Jobs</strong>, then come back and refresh.</p>
+</div>
 <p>The tab is visible to both the admin and the standard fundraising permission set, since working
 this queue is day-to-day operations rather than setup.</p>
 <h2 id="what-the-donor-sees">What the donor sees<a class="headerlink" href="#what-the-donor-sees" title="Permanent link">#</a></h2>
@@ -3336,7 +3337,7 @@ so the donor can see the two documents refer to the same gift.</p>
 off automatic receipts stops the send at finalize time, not a person deliberately asking for a
 copy.</p>
 </div>
-<p>Unlike refunds, resending needs no special permission. Anyone who can see the donation record can
+<p>Unlike refunds, resending needs no custom permission: anyone holding Fundraising Admin or Fundraising User who can see the donation record can
 resend its receipt — the mail can only ever reach the donor already on the record, never an address
 someone types in.</p>
 <h2 id="annual-giving-statements">Annual giving statements<a class="headerlink" href="#annual-giving-statements" title="Permanent link">#</a></h2>
@@ -3368,7 +3369,7 @@ want to run a year-end mailing, staff generate the statements they need.</p>
 <p>Employer matching is money most organizations leave on the table, and the reason is almost always
 the same: the donor ticks the box at checkout, and then nothing happens. Someone has to notice, and
 nobody owns noticing.</p>
-<p>Turn on <strong>Allow employer matching</strong> in Setup → Organization and the donation form asks for the
+<p>Turn on <strong>Allow employer matching</strong> in Settings → General → Organization &amp; Donations and the donation form asks for the
 donor's employer. From there the workflow runs itself:</p>
 <ol>
 <li>The gift is saved with <strong>Company match</strong> ticked, the <strong>Company name</strong> the donor typed, and a
@@ -3464,7 +3465,7 @@ from an organisation they have no relationship with.</p>
 <p>Besides the tick box, a gift with <strong>no donor contact</strong> doesn't send one — an imported row, or a gift
 booked straight to an organisation account. There is nobody to name as the giver, and "a donor has
 made a donation in memory of your mother" from an organisation the recipient has never heard of is
-worse than sending nothing. The skip is recorded in <strong>Application Logs</strong>.</p>
+worse than sending nothing. The skip is recorded in <strong>Diagnostic Logs</strong>.</p>
 <p>The donor's <strong>message is capped at 500 characters and cannot carry a link.</strong> The form stops at 500
 characters and says so; anything starting <code>http</code>, <code>https</code> or <code>www.</code> is removed before the gift is
 saved. The e-card goes to an address the recipient never handed you, so it must not become a way to
@@ -3477,7 +3478,7 @@ honour of a board member's retirement — the board member never opened their wa
 you look at what that relationship has brought in, the $500 belongs in the picture. The same is true
 of a household: one spouse's card pays, and both are the donors as far as the relationship goes.</p>
 <p>That recognition is called a <strong>soft credit</strong>, and Salesforce won't produce it on its own. Turn on
-<strong>Assign soft credit automatically</strong> in Setup → Organization and finalized gifts get theirs worked
+<strong>Assign soft credit automatically</strong> in Settings → General → Organization &amp; Donations and finalized gifts get theirs worked
 out for you.</p>
 <p>Two things fill in, and they can both apply to the same gift:</p>
 <ul>
@@ -3535,7 +3536,7 @@ chargeback/dispute lifecycle tracking. See <a href="../../guides/process-refund/
 <li>
 <p><strong>Brand your receipt emails</strong></p>
 <hr />
-<p>Colors, copy, and compliance fields for the 5 transactional emails.</p>
+<p>Colors, copy, and compliance fields for the donor emails.</p>
 <p><a href="../../guides/email-branding/">Read more →</a></p>
 </li>
 </ul>

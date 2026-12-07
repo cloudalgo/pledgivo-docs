@@ -2155,7 +2155,7 @@ and the story column — the same field, and the same three values, a donation p
 override it on the campaign when one event wants a different split from the appeals sharing its
 theme.</p>
 <h2 id="5-set-org-wide-event-defaults-optional">5. Set org-wide event defaults (optional)<a class="headerlink" href="#5-set-org-wide-event-defaults-optional" title="Permanent link">#</a></h2>
-<p><strong>Settings → General → Events</strong> controls two org-wide behaviors:</p>
+<p><strong>Settings → General → Events &amp; Ticketing</strong> controls two org-wide behaviors:</p>
 <table>
 <thead>
 <tr>
@@ -2165,8 +2165,12 @@ theme.</p>
 </thead>
 <tbody>
 <tr>
-<td>Deductible Amount Mode</td>
+<td>Deductible calculation mode</td>
 <td>Fair Market Value (default) or Percentage — which of the two per-tier deductible fields (above) is used to calculate the tax-deductible portion of every ticket sold, org-wide</td>
+</tr>
+<tr>
+<td>Sync attendees as Campaign Members</td>
+<td>When on, each attendee who resolves to a known donor also gets a CampaignMember record on the event Campaign (Person Account orgs included)</td>
 </tr>
 </tbody>
 </table>
@@ -2179,7 +2183,6 @@ deliberate safe direction: a receipt that understates a deduction can be correct
 overstates it is a problem for the donor. Open each existing tier and set its Deductible % (0 is
 a valid answer) before selling under the new mode.</p>
 </div>
-<p>| Sync Campaign Members | When on, each attendee who resolves to a known donor also gets a CampaignMember record on the event Campaign (Person Account orgs included) |</p>
 <div class="admonition note">
 <p class="admonition-title">No seat-hold setting to configure</p>
 <p>Seat reservation (holding a seat for the ~30 minutes a checkout is in progress, then
@@ -2187,11 +2190,12 @@ releasing it if abandoned) is built-in, fixed behavior — there's nothing to tu
 tune here. See <a href="../../concepts/events-ticketing/">Events &amp; ticketing</a> for how it works.</p>
 </div>
 <h2 id="6-manage-tickets-and-check-in-after-publishing">6. Manage tickets and check-in after publishing<a class="headerlink" href="#6-manage-tickets-and-check-in-after-publishing" title="Permanent link">#</a></h2>
-<p>Open the event from the Fundraisers console list to open it as a tab — two sections there
+<p>Open the event from the Fundraisers console list to open it as a tab — three sections there
 are event-only (they don't appear on non-event campaigns):</p>
 <ul>
-<li><strong>Tickets</strong> — add, edit, or deactivate tiers after launch, same fields as step 3.</li>
-<li><strong>Check-In</strong> — a lane board for flipping each attendee's status at the door on event day.</li>
+<li><strong>Ticket types</strong> — add, edit, or deactivate tiers after launch, same fields as step 3.</li>
+<li><strong>Tickets</strong> — the tickets sold and their attendees.</li>
+<li><strong>Check-in</strong> — a lane board for flipping each attendee's status at the door on event day.</li>
 </ul>
 <h2 id="7-give-attendees-their-tickets">7. Give attendees their tickets<a class="headerlink" href="#7-give-attendees-their-tickets" title="Permanent link">#</a></h2>
 <p>If you send attendees a link to their tickets (for printing or showing a QR code at the door),

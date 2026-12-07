@@ -1804,8 +1804,9 @@ donor's saved <code>Payment_Method__c</code>, inserting a normal <code>Opportuni
 a line on an external subscription object). Every state change or charge attempt — success,
 decline, retry — is appended to a child <code>Recurring_Donation_History__c</code> record, which is what
 powers dunning and renewal reporting without needing to replay Stripe's event log.</p>
-<p>Fund allocation is split by design/reuse: <code>Designation__c</code> sets the default allocation for the
-schedule, while individual installments can override it via <code>Recurring_Designation__c</code>.</p>
+<p>Fund allocation lives on the schedule's <code>Recurring_Designation__c</code> child rows: one row per fund,
+each with the fund and its share (a single-fund gift is one row). Each installment's
+Opportunity copies that split to <code>Donation_Designation__c</code> rows.</p>
 <h2 id="relationships">Relationships<a class="headerlink" href="#relationships" title="Permanent link">#</a></h2>
 <!-- AUTOGEN:RELATIONSHIPS:START -->
 <table>

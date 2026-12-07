@@ -2455,7 +2455,7 @@ scheduled jobs, the step reopens on its own.</p>
 </tr>
 <tr>
 <td>3</td>
-<td>Activate your donation site</td>
+<td>Activate and choose your donation site</td>
 <td>Setup → Experience Builder → Workspaces</td>
 <td><a href="#create-the-site">3</a>, <a href="#the-guest-user">4</a> and <a href="#activate-the-site">10</a></td>
 </tr>
@@ -2507,7 +2507,7 @@ or use the numbered row to jump anywhere. Leave it alone and it advances by itse
 is on screen; hovering pauses it, and touching any control hands it back to you for good.</p>
 </div>
 <div class="fn-steps">
-<figure class="fn-step" data-title="Get Started, near the end"><img src="../../assets/images/gs-01-get-started-console.png" alt="Get Started panel reading 6 of 7 complete with one step left" loading="lazy" decoding="async"><figcaption><b>What it shows.</b> The console at the end of a real setup: <b>6 / 7 Complete</b> — <i>"One step left before this org is ready to take donations. It is walked through on another panel."</i> Steps 1 and 2 are <span class="fn-chip">DONE</span> with their evidence quoted from the org — "2 user(s) hold Fundraising Admin or Fundraising User", and a mapping line reading N of N — and step 3, <b>Activate your donation site</b>, is the one still open. Nothing here was ticked by hand.</figcaption></figure>
+<figure class="fn-step" data-title="Get Started, near the end"><img src="../../assets/images/gs-01-get-started-console.png" alt="Get Started panel reading 6 of 7 complete with one step left" loading="lazy" decoding="async"><figcaption><b>What it shows.</b> The console at the end of a real setup: <b>6 / 7 Complete</b> — <i>"One step left before this org is ready to take donations. It is walked through on another panel."</i> Steps 1 and 2 are <span class="fn-chip">DONE</span> with their evidence quoted from the org — "2 user(s) hold Fundraising Admin or Fundraising User", and a mapping line reading N of N — and step 3, <b>Activate and choose your donation site</b>, is the one still open. Nothing here was ticked by hand.</figcaption></figure>
 <figure class="fn-step" data-title="Steps 3 to 5"><img src="../../assets/images/gs-02-get-started-site-payment.png" alt="Get Started steps 3, 4 and 5 with their live evidence lines" loading="lazy" decoding="async"><figcaption><b>What it shows.</b> The middle of the checklist. Step 3 is <b>Partly done</b> and says exactly why — <i>Site "Fundraising" exists but is not activated yet (status: UnderConstruction)</i>. Step 4 is done, "1 active payment account(s) configured". Step 5 is done and carries a <span class="fn-chip">SETUP ONLY</span> flag with a <b>Do this in Setup</b> block: the app can verify the grant but can never make it for you.</figcaption></figure>
 <figure class="fn-step" data-title="Steps 6, 7 and the optional one"><img src="../../assets/images/gs-03-get-started-grant-jobs.png" alt="Get Started steps 6 and 7 plus the optional third-party content step" loading="lazy" decoding="async"><figcaption><b>What it shows.</b> The tail of the list. <b>Start the background jobs</b> — "24 of 24 background jobs are scheduled" (this screenshot predates the one-job-per-family layout; a current org reads 10 of 10). Shown here after the restart; on a fresh install this row is amber until the jobs are re-owned. <b>Set your organization name and logo</b> — 'Public pages show "Acme Nonprofit"'. Below the seven sits the optional <b>Trust the content hosts you actually use</b>, marked <span class="fn-chip">OPTIONAL</span> and <span class="fn-chip">SETUP ONLY</span>. Optional steps never move the counter. (This screenshot predates the second optional step, <b>Add the two grants the permission sets cannot give</b>, which now sits just above it.)</figcaption></figure>
 </div>
@@ -2533,7 +2533,7 @@ script no way to know who on your team does what.</p>
 <tbody>
 <tr>
 <td><code>Fundraising_Admin</code></td>
-<td>Whoever runs fundraising. Full CRUD on every object, plus the Settings console.</td>
+<td>Whoever runs fundraising. Full access to the package's records (payment accounts, receipt sequences and the settings record cannot be deleted; logs are read-only), plus the Settings console.</td>
 </tr>
 <tr>
 <td><code>Fundraising_User</code></td>
@@ -2888,9 +2888,8 @@ error only appears in <strong>Diagnostic Logs</strong>:</p>
 <blockquote>
 <p>You don't have read permissions on the User External Credential object.</p>
 </blockquote>
-<p>The package ships this grant in its own permission set, and Salesforce strips it during
-packaging: a managed permission set cannot carry standard-object permissions, and the build
-reports success anyway. That is why it has to be yours. All three places in the Settings
+<p>The package cannot ship this grant: a managed permission set cannot carry standard-object
+permissions, and the build removes them without a warning. That is why it has to be yours. All three places in the Settings
 console that grade this step check for it — <strong>Get Started</strong> step 5, the <strong>Payments</strong> panel's
 <em>Let your public site use the credential</em>, and the <strong>Site &amp; domain</strong> panel — and each names the
 object by name when it is missing, so none of them can show green on an org where donations
@@ -3120,8 +3119,8 @@ describe your organization, not a visual style — so changing a campaign's styl
 which privacy policy its donors are pointed at. Leave any of them blank and the footer omits it.</p>
 <p>The same panel holds your gift rules: minimum and maximum amount, suggested amounts,
 processing-fee percentage and fixed portion, the donation page path, the three donor-portal
-sign-in windows (code expiry, idle timeout, session cap), and the default thank-you button. There is no mailing address field — receipts take their address from
-your Salesforce company information.</p>
+sign-in windows (code expiry, idle timeout, session cap), and the default thank-you button.
+Your mailing address is set separately, under <strong>Email &amp; Receipts → Organization mailing address</strong>, and prints in the email footer and on receipts and giving statements.</p>
 <p>The Get Started step reads back what a donor will see: <em>'Public pages show "Acme Nonprofit"'</em>. Set
 the display name before you send anyone a link.</p>
 <h3 id="sending-address">Set the address donor email comes from<a class="headerlink" href="#sending-address" title="Permanent link">#</a></h3>

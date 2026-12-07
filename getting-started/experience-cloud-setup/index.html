@@ -2099,7 +2099,7 @@ ending in the URL prefix you chose, e.g. <code>/fundraising</code>), never the c
 Visualforce site that Salesforce creates alongside it.</p>
 </div>
 <h2 id="3-build-the-donate-page">3. Build the Donate page<a class="headerlink" href="#3-build-the-donate-page" title="Permanent link">#</a></h2>
-<p>Campaigns, fundraiser pages, team pages, and event registration all share <strong>one</strong> page and
+<p>Donation campaigns and event registration share <strong>one</strong> page and
 <strong>one</strong> component — <code>Public Fundraising Experience</code>. It reads the campaign's record type,
 subtype, and URL slug to decide what to render, so you only build this once regardless of how
 many campaign types you run.</p>
@@ -2293,12 +2293,13 @@ This one <strong>is</strong> machine-checked: the Site &amp; Domain panel's <str
 read access to Campaign</strong> step reads the grant back and reports <strong>Done</strong> or <strong>Pending</strong>.</p>
 <p>Finally, grant the <strong>public</strong> Stripe credential to that same Guest User — the same <strong>Builder →
 Settings → General → Guest User Profile → View Users</strong> route as above. Salesforce does not let a
-managed permission set grant access to an external credential principal, so this package can never
+managed permission set grant access to an external credential principal (the credential you build
+yourself in Setup), so this package can never
 ship that grant — you create your own permission set (name it whatever you like) holding that
 credential's principal and
 assign it to the guest user as well as to your fundraising staff. Keep the <strong>admin</strong> credential's
-grant on a <em>separate</em> permission set that the guest user is never assigned: it carries the full
-secret key, so a guest user holding it can issue refunds. Unlike the Public Access toggle above,
+grant on a <em>separate</em> permission set that the guest user is never assigned: its restricted
+key is the one scoped to refunds, so a guest user holding it can issue refunds. Unlike the Public Access toggle above,
 this one <strong>is</strong> machine-checked: the un-numbered guest-credential row at the foot of the Site &amp;
 Domain panel reads the grant back via <code>SetupEntityAccess</code> and reports <strong>Done</strong> once a permission
 set granting the donor credential's principal is assigned to the site's guest user, or <strong>Pending</strong>
@@ -2355,9 +2356,10 @@ activation status, not on whether you have published. A successful publish leave
 rows amber until you activate.</p>
 </div>
 <div class="admonition warning">
-<p class="admonition-title">Publish again after every future change</p>
-<p>A metadata deploy alone does not update the live site — a package upgrade or a Settings
-change to page composition still needs an explicit <strong>Publish</strong> to go live. Hard-reload the
+<p class="admonition-title">Publish again after a package upgrade</p>
+<p>A metadata deploy alone does not update the live site — a package upgrade still needs an
+explicit <strong>Publish</strong> to go live. Settings and page-design changes are data and reach the live
+site on the next page load. Hard-reload the
 page after publishing before you verify anything — a cached bundle can make a successful
 publish look like it didn't take effect. Activation, once done, stays done.</p>
 </div>

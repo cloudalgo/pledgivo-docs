@@ -2070,7 +2070,7 @@ managed package is permanently bound to its namespace, so <strong>there is no up
 of those builds to this one</strong> — Salesforce treats them as unrelated packages. If Setup →
 Installed Packages shows a namespace of <code>pledgivo_test</code>, uninstall it before installing this
 version, and expect to re-enter your configuration. Current builds carry <strong><code>pledgivo</code></strong>, so
-every packaged API name reads <code>pledgivo__Donation__c</code> and the Settings tab is
+every packaged API name reads <code>pledgivo__Recurring_Donation__c</code> and the Settings tab is
 <code>pledgivo__Settings</code> — exactly as this documentation writes them.</p>
 </div>
 <h2 id="upgrading-an-existing-install">Upgrading an existing install<a class="headerlink" href="#upgrading-an-existing-install" title="Permanent link">#</a></h2>
@@ -2129,7 +2129,7 @@ with the two that can only be done in Salesforce Setup spelled out. The in-app
    <a href="../after-you-install/#third-party-content">Third-party content</a> for what each one does and
    for the optional hosts (video, stock photos) you can add later if you want them.</li>
 <li><strong>Assign the <code>Fundraising_Admin</code> permission set</strong> to the user who will complete setup.
-   This grants full CRUD on every Pledgivo object plus access to the Settings console —
+   This grants full access to the package's records (with a few deliberate limits: payment accounts, receipt sequences and the settings record cannot be deleted, and logs are read-only) plus access to the Settings console —
    nothing in setup is reachable without it. <strong>Also assign that user a package licence</strong> under
    <strong>Setup → Installed Packages → Manage Licenses</strong> (next to the package, click <em>Manage
    Licenses</em> and add them). A permission set opens the doors; the licence is the seat — a
@@ -2180,7 +2180,8 @@ with the two that can only be done in Salesforce Setup spelled out. The in-app
    <strong>Site &amp; Domain</strong> panel checks both against your org — steps 4 and 5.</li>
 <li>
 <p><strong>Authorize the Stripe external credential — in a permission set you create.</strong> Salesforce
-   won't let a <em>managed</em> permission set grant access to an external credential principal, so
+   won't let a <em>managed</em> permission set grant access to an external credential principal (the
+   credential you build yourself in Setup), so
    the package cannot ship this and neither packaged set can be edited to add it. Create your
    own permission set in your org, give it External Credential Principal Access to the Stripe
    credential's principal (<code>OrgPrincipal</code> is only the suggested name — yours is whatever you
@@ -2196,7 +2197,7 @@ with the two that can only be done in Salesforce Setup spelled out. The in-app
 </li>
 </ol>
 <div class="fn-shot"><img src="../../assets/images/lex-app-launcher-pledgivo.png" alt="App Launcher search for Pledgivo"></div>
-<p class="fn-figure-caption">**What it shows.** The App Launcher with the Pledgivo app tile, and the app's navigation bar behind it. The bar runs left to right by how often you touch each tab: the two consoles you work in daily (Donation Monitor, Fundraisers), then the records a gift moves through (Campaigns, Opportunities, Recurring Donations, Contacts, Designations), then Guest Requests, and finally the two admin tabs (Diagnostic Logs, Settings).</p>
+<p class="fn-figure-caption">**What it shows.** The App Launcher with the Pledgivo app tile, and the app's navigation bar behind it. The bar runs left to right by how often you touch each tab: the three consoles you work in daily (Donation Monitor, Fundraisers, Donors), then the records a gift moves through (Campaigns, Opportunities, Recurring Donations, Contacts, Designations), then Guest Requests, and finally the two admin tabs (Diagnostic Logs, Settings).</p>
 
 <div class="admonition note">
 <p class="admonition-title">No webhook to register</p>
@@ -2257,7 +2258,7 @@ for how that works.</p>
 </tr>
 <tr>
 <td>Email templates</td>
-<td>Donation receipt, recurring confirmation, failed-payment alert, dunning</td>
+<td>Donation receipt, recurring confirmation, failed payment, re-authorization, dunning, refund, event ticket, employer match, and two tribute notices</td>
 </tr>
 <tr>
 <td>Reports &amp; dashboards</td>

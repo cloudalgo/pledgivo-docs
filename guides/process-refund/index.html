@@ -2105,9 +2105,10 @@ name.</p>
 <li><strong>To approve</strong> — issue the refund here as normal. That closes the request automatically, marks it
   Completed, and records that it was approved for the donor to see on their portal. You do not
   touch the Guest Request record at all.</li>
-<li><strong>To turn it down</strong> — open the named Guest Request record and set its <strong>Status</strong> to <em>Declined</em>.
-  Put the reason in <strong>Message to the donor</strong>; that is the text the portal shows them. The <strong>Admin
-  note</strong> field is the internal counterpart and is never shown.</li>
+<li><strong>To turn it down</strong> — open the Guest Request record (or the donor's <strong>Guest requests</strong> section
+  in the Donors console) and press <strong>Decline</strong>. Write the reason in <strong>Reason the donor will see</strong>
+  (<strong>Message to the donor</strong> in the Donors console); that is the text the portal shows them.
+  <strong>Internal note</strong> is never shown to the donor.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Closing the request never issues a refund, and issuing one never leaves the request open</p>
@@ -2160,8 +2161,8 @@ date, and tells them the refunded portion is no longer tax-deductible — the or
 were sent is otherwise still sitting in their inbox reading like a valid tax document for money
 they no longer have. The email links back to the donor portal, where the receipt now shows the
 refund reflected.</p>
-<p>Edit the template's wording and branding like any other — it's a standard Salesforce email
-template, and it merges the org name, logo, address, and receipt footer from your <strong>Settings</strong>.</p>
+<p>Its wording is packaged and cannot be edited in your org; its branding (colours, logo, address,
+footer) comes from <strong>Settings → General → Email &amp; Receipts</strong>.</p>
 <p>Both refund paths send it: a refund you issue from Salesforce, and one the hourly reconciler picks
 up from Stripe. Three cases deliberately do <strong>not</strong> send it:</p>
 <ul>

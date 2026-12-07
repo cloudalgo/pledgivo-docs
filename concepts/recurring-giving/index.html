@@ -2143,7 +2143,7 @@ of them fall back to a single gift. Monthly also carries a <strong>Most popular<
 are worth several times a one-time donor over their lifetime, so that option gets a visible reason
 rather than sitting as one of three equal-weight tabs.</p>
 <p>Nothing here is configurable per campaign beyond the block's title, help text, and the three option
-labels (Settings → Experience Cloud → Designs). The readout wording and the badge are fixed.</p>
+labels (Settings → Experience Cloud → Page Designs). The readout wording and the badge are fixed.</p>
 <h2 id="saved-payment-methods">Saved payment methods<a class="headerlink" href="#saved-payment-methods" title="Permanent link">#</a></h2>
 <p>When a donor sets up a recurring gift, Stripe tokenizes their card into a reusable payment
 method, which Salesforce stores a reference to on <code>Payment_Method__c</code> — linked to the
@@ -2266,7 +2266,7 @@ later.</p>
 with the donor notified by email at a configurable cadence, until either the charge succeeds
 or the org's configured retry/grace-period limits are exhausted — at which point
 <code>RecurringAutoCancelBatch</code> cancels the recurring gift and (optionally) notifies the donor.</p>
-<p>All of this is configurable from <strong>Settings → Payments → Recurring</strong>:</p>
+<p>All of this is configurable from <strong>Settings → Payments → Recurring &amp; Dunning</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -2395,8 +2395,8 @@ the same set of changes the donor has in the portal, without asking them to go f
 <p>The panel opens on the gift's current state — status, amount, frequency, next payment date, any
 failed charges — and offers only the actions that are actually available on a schedule in that
 state. A paused gift offers <strong>Resume</strong>, not <strong>Pause</strong>. A healthy gift offers no <strong>Retry Now</strong>,
-because there is nothing that failed to retry; on a gift mid-dunning it charges immediately instead
-of waiting for the next scheduled attempt.</p>
+because there is nothing that failed to retry; on a gift mid-dunning it queues the charge for the next nightly run instead
+of waiting for the next scheduled retry date.</p>
 <table>
 <thead>
 <tr>
@@ -2415,7 +2415,7 @@ of waiting for the next scheduled attempt.</p>
 </tr>
 <tr>
 <td><strong>Retry now</strong></td>
-<td>Charges a failed or mid-dunning gift immediately rather than waiting for the next retry</td>
+<td>Queues a failed or mid-dunning gift for the next nightly renewal run instead of waiting for its next retry date; nothing is charged at the click</td>
 </tr>
 <tr>
 <td><strong>Change amount</strong></td>

@@ -2048,14 +2048,16 @@
 <p class="fn-eyebrow">Guides</p>
 
 <h1 id="brand-your-receipt-and-notification-emails">Brand your receipt and notification emails<a class="headerlink" href="#brand-your-receipt-and-notification-emails" title="Permanent link">#</a></h1>
-<p class="fn-dek">Five transactional emails — donation receipt, recurring gift confirmation, failed-payment alert, dunning notice, and the donor-portal sign-in code — share one visual system you can brand from Settings, without touching the packaged templates directly.</p>
+<p class="fn-dek">Eleven branded donor emails (the ten packaged templates: receipt, recurring confirmation, failed payment, re-authorization, dunning, refund, event ticket, employer match, and two tribute notices; plus the donor-portal sign-in code) share one visual system you can brand from Settings, without touching the packaged templates directly.</p>
 
 <div class="admonition note">
 <p class="admonition-title">Why Settings, not the templates</p>
-<p>The four <code>.email</code> templates ship as read-only packaged metadata — a managed package can't
+<p>The ten <code>.email</code> templates ship as read-only packaged metadata — a managed package can't
 let you edit their body, colors, or legal text in place. Every brandable value on them is
 instead a <code>Settings__c</code> field, injected at send time. That's what the <strong>Email &amp; Receipts</strong>
-panel edits.</p>
+panel edits. The one donor email this does not reach is the plain-text acknowledgement a donor
+gets after asking for a refund from the portal: it names your organization but carries no
+branding.</p>
 </div>
 <h2 id="watch-it-first">Watch it first<a class="headerlink" href="#watch-it-first" title="Permanent link">#</a></h2>
 <div class="fn-film">
@@ -2076,7 +2078,7 @@ panel edits.</p>
 <p class="fn-figure-caption">The Email &amp; Receipts panel, filled in from an empty install. Nine fields, one Save, and the run reads all nine back out of the org afterwards — a panel that shows the value you typed and quietly fails to store it looks exactly the same. <strong>From Email</strong> is the one field a correct-looking value is not enough for; see the warning below.</p>
 
 <h2 id="where-it-lives">Where it lives<a class="headerlink" href="#where-it-lives" title="Permanent link">#</a></h2>
-<p><strong>Settings → General → Email.</strong></p>
+<p><strong>Settings → General → Email &amp; Receipts.</strong></p>
 <p>The panel holds sender and reply-to fields, the brand colors, the receipt copy overrides,
 and the compliance fields, with Save and Cancel at the bottom. Everything below is one of
 those fields.</p>
@@ -2131,7 +2133,7 @@ of the two boxes is missing.</p>
 <tbody>
 <tr>
 <td>Brand Primary Color</td>
-<td>Letterhead name, footer bar, and default button/CTA color across all 5 emails</td>
+<td>Letterhead name, footer bar, and default button/CTA color on the emails that use them (receipt, event ticket, recurring confirmation, tribute in honor of, and the portal sign-in code)</td>
 </tr>
 <tr>
 <td>Email Accent Color</td>
@@ -2163,8 +2165,8 @@ breaking the next send.</p>
 <td>Master switch — turn off to stop automatic receipt sends entirely (e.g. if you're sending receipts through another system)</td>
 </tr>
 <tr>
-<td>Receipt Email Template</td>
-<td>Which packaged receipt template variant to use, if more than one is available</td>
+<td>Classic email template</td>
+<td>The API name of a classic Email Template of your own to send instead of the packaged donation receipt. Only the receipt changes; a name that matches no template falls back to the packaged one.</td>
 </tr>
 <tr>
 <td>Receipt Intro Message</td>
@@ -2192,7 +2194,7 @@ breaking the next send.</p>
 </tr>
 <tr>
 <td>Receipt Footer Text</td>
-<td>Footer line shown on all 5 emails</td>
+<td>Footer line shown on the receipt and notification emails, except the two tribute notices</td>
 </tr>
 </tbody>
 </table>
@@ -2210,7 +2212,7 @@ before receipts go out.</p>
 <tbody>
 <tr>
 <td>Org Mailing Address</td>
-<td>Your physical postal address, shown in the footer of all 5 emails. <strong>Required by CAN-SPAM (US) and CASL (Canada)</strong> for commercial/transactional email — don't leave this blank if you're sending to US or Canadian donors</td>
+<td>Your physical postal address, shown in the footer of all eleven branded emails. <strong>Required by CAN-SPAM (US) and CASL (Canada)</strong> for commercial/transactional email — don't leave this blank if you're sending to US or Canadian donors</td>
 </tr>
 <tr>
 <td>Donor Portal Path</td>
@@ -2229,7 +2231,7 @@ match — the emails don't detect the page's real URL, they just use whatever yo
 out of the box, so every email renders a logo even before you upload your own.</p>
 <h2 id="where-it-doesnt-reach">Where it doesn't reach<a class="headerlink" href="#where-it-doesnt-reach" title="Permanent link">#</a></h2>
 <p>Only the values above are configurable. Structural changes — reordering sections, adding a
-new block, changing which of the 5 emails exist — require a template change, which isn't
+new block, changing which donor emails exist — require a template change, which isn't
 something a managed-package subscriber org can do; raise it as a product request instead of
 looking for a setting.</p>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
@@ -2238,7 +2240,7 @@ looking for a setting.</p>
 <li>
 <p><strong>Setup assistant</strong></p>
 <hr />
-<p>The other three panels under Settings → General.</p>
+<p>The other four panels under Settings → General.</p>
 <p><a href="../../getting-started/setup-assistant/">Read more →</a></p>
 </li>
 <li>
@@ -2250,7 +2252,7 @@ looking for a setting.</p>
 <li>
 <p><strong>Donations &amp; payments</strong></p>
 <hr />
-<p>When each of the 5 emails actually sends.</p>
+<p>When each donor email actually sends.</p>
 <p><a href="../../concepts/donations-payments/">Read more →</a></p>
 </li>
 </ul>

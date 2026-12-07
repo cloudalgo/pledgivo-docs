@@ -8820,6 +8820,10 @@
 </div>
 <div class="fn-entry__body">
 <p>Resolves which Designation__c (fund) records a campaign's public donation form should offer, per Campaign.Designation_Mode__c. Mirrors <a href="#apex-campaignfaqservice"><code>CampaignFaqService</code></a> structurally: a JSON-array-in-a-field (Allowed_Designation_Ids__c) instead of a junction object, with the same silent stale-Id fail-safe as <a href="#apex-campaignfaqservice-getselectedfaqs"><code>CampaignFaqService.getSelectedFaqs</code></a>() — a listed Id that no longer resolves to an active Designation__c is dropped, never surfaced as an error. See docs/superpowers/specs/2026-08-04-campaign-designation-scoping-design.md for the full design.</p>
+<div class="fn-docnote">
+<p class="fn-docnote__label">Docs note</p>
+<p>Shared with <a href="#apex-fundraiserform-parsealloweddesignationids"><code>FundraiserForm.parseAllowedDesignationIds</code></a>, the admin edit screen's read of the same stored value, so the two cannot drift apart: each passes its own log source and method name, so its warnings read as they always have.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -8842,6 +8846,16 @@
 <tr>
 <td><a id="apex-campaigndesignationservice-filterallowedsplits"></a><code>filterAllowedSplits(3 args)</code></td>
 <td><code>List&lt;[DesignationSplits](#apex-designationsplits).Split&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a id="apex-campaigndesignationservice-parseidarray"></a><code>parseIdArray(3 args)</code></td>
+<td><code>List&lt;Id&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><em>calls:</em> <a href="#apex-applogger-warnlines">AppLogger.warnLines()</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -10087,7 +10101,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-applogger-warn">AppLogger.warn()</a></td>
+<td><em>calls:</em> <a href="#apex-campaigndesignationservice-parseidarray">CampaignDesignationService.parseIdArray()</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -23700,7 +23714,7 @@
 </tr>
 <tr>
 <td></td>
-<td><em>calls:</em> <a href="#apex-dml-systemwithoutsharing">Dml.systemWithoutSharing()</a>, <a href="#apex-settingsselector-clearcache">SettingsSelector.clearCache()</a>, <a href="#apex-applogger-error">AppLogger.error()</a></td>
+<td><em>calls:</em> <a href="#apex-dml-systemwithoutsharing">Dml.systemWithoutSharing()</a>, <a href="#apex-settingsselector-clearcache">SettingsSelector.clearCache()</a>, <a href="#apex-applogger-errorlines">AppLogger.errorLines()</a></td>
 <td></td>
 </tr>
 <tr>
@@ -27941,6 +27955,7 @@
 <p>Two deliberate gotchas for anyone modifying this class: (1) a direct <a href="#apex-dml"><code>Dml</code></a> write in SYSTEM_WITHOUT_SHARING (not <a href="#apex-application"><code>Application</code></a>.<a href="#apex-unitofwork"><code>UnitOfWork</code></a>) is required because a log call can happen from inside a UoW commit's own catch block — routing through the UoW here would risk a circular/nested commit; (2) the DML-limit guard in write() exists because cacheable @AuraEnabled methods run with a DML limit of 0 — without that guard, logging a caught exception from a cacheable method would itself throw a LimitException and mask the original error the log call was trying to capture.</p>
 <p>What that guard costs: an entry logged inside a cacheable read, or in any request that has already spent its DML statements, is dropped and recorded nowhere, at every Log Level. Until 2026-11-28 an admin could see those entries live by turning on a System.debug echo; the owner retired the echo that day and accepted this loss. To diagnose a cacheable read, reproduce the failure through a non-cacheable path (a save, a job) or read the debug log the platform writes for the user.</p>
 <p>The record-linked form takes one Entry rather than four arguments: <code>AppLogger.error(new AppLogger.Entry(ctx, msg, stack).forRecord(recordId))</code>. The row it writes is the one the four-argument overload wrote, field for field.</p>
+<p>The batched forms exist for a loop that reports a failure per item: add an Entry to a <code>Lines</code> in the loop and write it once after the loop, so the log costs one DML statement however many items failed (a Log__c insert inside a loop spends one statement per failure and, once the request runs out of statements, drops the rest silently through the guard in write). Each line becomes its row when it is added, the row the single-entry method writes, stamped with the same correlation id; <code>write()</code> saves the rows in the order they were added. The threshold is read once, at the write, so a batch under it holds its rows until then and drops them there: a cost of one small Log__c per failed item, accepted to keep the add unconditional. The save is partial: a row a validation rule or trigger on Log__c rejects is lost alone, not with the rest of its batch. Call <code>write()</code> on every path out of the loop (a finally where the loop can throw): lines never written are lost silently.</p>
 </div>
 <table>
 <thead>
@@ -27987,8 +28002,38 @@
 <td></td>
 </tr>
 <tr>
+<td><a id="apex-applogger-infolines"></a><code>infoLines(0 args)</code></td>
+<td><code>Lines</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a id="apex-applogger-warnlines"></a><code>warnLines(0 args)</code></td>
+<td><code>Lines</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a id="apex-applogger-errorlines"></a><code>errorLines(0 args)</code></td>
+<td><code>Lines</code></td>
+<td></td>
+</tr>
+<tr>
 <td><a id="apex-applogger-forrecord"></a><code>forRecord(1 arg)</code></td>
 <td><code>Entry</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a id="apex-applogger-add"></a><code>add(1 arg)</code></td>
+<td><code>Lines</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a id="apex-applogger-write"></a><code>write(0 args)</code></td>
+<td><code>void</code></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><em>calls:</em> <a href="#apex-applogger-write">AppLogger.write()</a></td>
 <td></td>
 </tr>
 </tbody>

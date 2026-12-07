@@ -1932,7 +1932,7 @@ is the <a href="../../assets/security-review/code-analyzer-false-positives.pdf">
 </tr>
 <tr>
 <td><code>Recommended</code> + <code>AppExchange</code> without <code>code-analyzer.yml</code></td>
-<td style="text-align: right;">12,703</td>
+<td style="text-align: right;">12,693</td>
 </tr>
 </tbody>
 </table>
@@ -2080,11 +2080,11 @@ Every line of every finding is a row of the false-positive document's XLSX (its 
 </tbody>
 </table>
 <h3 id="timers-that-wait-for-time-itself-where-no-lifecycle-hook-or-event-applies">Timers that wait for time itself, where no lifecycle hook or event applies<a class="headerlink" href="#timers-that-wait-for-time-itself-where-no-lifecycle-hook-or-event-applies" title="Permanent link">#</a></h3>
-<p class="ca-meta"><strong>Working as designed</strong> &middot; 12 findings &middot; <code>@lwc/lwc/no-async-operation</code></p>
+<p class="ca-meta"><strong>Working as designed</strong> &middot; 2 findings &middot; <code>@lwc/lwc/no-async-operation</code></p>
 
 <p><strong>What the rule flags.</strong> <code>@lwc/lwc/no-async-operation</code> reports every <code>setTimeout</code>, <code>setInterval</code> and <code>requestAnimationFrame</code>, because "asynchronous operations make it difficult to track page performance" and "in most cases, you can use a lifecycle hook instead".</p>
-<p><strong>Why it is not a defect here.</strong> Each remaining timer waits for something no lifecycle hook or DOM event reports: the passage of time (a payment frame that stopped answering, a "still working" note), a status that changes on the server while the guest waits, a search box that should settle before a query, or a measured layout that must hold still for two frames. The guest pages cannot be pushed to: <code>lightning/empApi</code> is for Lightning Experience only, and a site's guest user holds no API session for a raw Streaming API subscription, so the page polls. Every timer is held in a field and cleared when the component is removed or the wait ends, which is the performance hazard the rule exists to catch.</p>
-<p><strong>How to verify.</strong> At each listed line the timer handle is stored on the component (<code>this._pollTimer</code>, <code>this._paymentSlowTimer</code>, <code>this._paymentTimeout</code>, <code>this._searchTimer</code>, <code>this._namesRecheck</code>) and cleared with <code>clearInterval</code>/<code>clearTimeout</code> in <code>disconnectedCallback()</code> and when the wait resolves; the two <code>requestAnimationFrame</code> calls in <code>dfForm</code> are single frames guarded by a sequence number or capped at 30 attempts.</p>
+<p><strong>Why it is not a defect here.</strong> Each remaining timer waits for something no lifecycle hook or DOM event reports: the passage of time (a payment frame that stopped answering, a "still working" note, a frame that never reports a width), a status that changes on the server while the guest waits, or a search box that should settle before a query. The guest pages cannot be pushed to: <code>lightning/empApi</code> is for Lightning Experience only, and a site's guest user holds no API session for a raw Streaming API subscription, so the page polls. The package starts every timer in one module, <code>c/uiTimers</code>, so the rule's findings sit in one file, and every caller holds its handle in a field and stops it when the component is removed or the wait ends, which is the performance hazard the rule exists to catch. No component calls <code>requestAnimationFrame</code>: the error shake plays from <code>renderedCallback</code> and the Stripe frame is sized with a <code>ResizeObserver</code>.</p>
+<p><strong>How to verify.</strong> <code>grep -rnE 'setTimeout|setInterval|requestAnimationFrame' base/main/default/lwc --include=*.js</code> finds only the two calls in <code>uiTimers.js</code>. At each caller the handle is stored on the component (<code>this._pollTimer</code>, <code>this._paymentSlowTimer</code>, <code>this._paymentTimeout</code>, <code>this._stripeSizeFallback</code>, <code>this._searchTimer</code>, <code>this._namesRecheck</code>) and stopped through <code>stopTimeout</code>/<code>stopInterval</code> in <code>disconnectedCallback()</code> and when the wait resolves.</p>
 <table>
 <thead>
 <tr>
@@ -2095,29 +2095,9 @@ Every line of every finding is a row of the false-positive document's XLSX (its 
 </thead>
 <tbody>
 <tr>
-<td><code>base/main/default/lwc/dfForm/dfForm.js</code> (1 file)</td>
-<td style="text-align: right;">5</td>
-<td>No lifecycle hook replaces these: a guest cannot be pushed the payment result, a timeout is by definition the absence of an event, <code>renderedCallback</code> does not fire when the same error message repeats (the case the shake exists for), and a ResizeObserver reports changes but not that a width has stopped changing. The poll and both timeouts are cleared in <code>disconnectedCallback()</code> and when the payment resolves.</td>
-</tr>
-<tr>
-<td><code>base/main/default/lwc/lexDonorsConsole/lexDonorsConsole.js</code> (1 file)</td>
-<td style="text-align: right;">1</td>
-<td>Every keystroke would otherwise run a paged query and five count queries on the server; the timer waits until typing stops, is replaced on each keystroke, and is cleared in <code>disconnectedCallback()</code>. The event alternative, <code>lightning-input</code>'s commit on Enter or blur, would end search-as-you-type, which is a behaviour change rather than an equivalent.</td>
-</tr>
-<tr>
-<td><code>base/main/default/lwc/publicEventRegistration/publicEventRegistration.js</code> (1 file)</td>
-<td style="text-align: right;">4</td>
-<td>As in the donation form, the guest page cannot be pushed the order's status and a timeout has no event; the handles are stored on the component and cleared in <code>disconnectedCallback()</code> and when the wait resolves.</td>
-</tr>
-<tr>
-<td><code>base/main/default/lwc/publicThankYou/publicThankYou.js</code> (1 file)</td>
-<td style="text-align: right;">1</td>
-<td>The gift is finalised on the server after the donor reaches the page, and the receipt fills in once it is; the guest page cannot be pushed that change, so it re-reads on a fixed schedule. The pending timer is cleared before each new one and when the page is removed.</td>
-</tr>
-<tr>
-<td><code>base/main/default/lwc/publicDonorDashboard/publicDonorDashboard.js</code> (1 file)</td>
-<td style="text-align: right;">1</td>
-<td>The names are processed by a queued job, so nothing on the page can say when it has finished; one re-read clears the "names pending" banner without a reload. The pending timer is replaced on each submit and cleared when the page is removed.</td>
+<td><code>base/main/default/lwc/uiTimers/uiTimers.js</code> (1 file)</td>
+<td style="text-align: right;">2</td>
+<td>No lifecycle hook or event replaces these. A guest cannot be pushed the payment result, the order status, the finalised gift or the processed names, so the page polls or re-reads; a timeout is by definition the absence of an event (a payment frame that stopped answering, a "still working" note, a frame that never reports a width); and the staff search must settle before it queries, because every keystroke would otherwise run a paged query and five count queries, while <code>lightning-input</code>'s commit on Enter or blur would end search-as-you-type, a behaviour change rather than an equivalent. Every caller stores the handle the module returns and stops it in <code>disconnectedCallback()</code> and when its wait ends, and the module itself keeps no registry, no state and no retry, so a reviewer reads all of the timers in this one file.</td>
 </tr>
 </tbody>
 </table>

@@ -3106,6 +3106,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#uitimers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timer Utility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#uitoggle" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3164,7 +3175,7 @@
 
 <h1 id="lwc-reference">LWC Reference<a class="headerlink" href="#lwc-reference" title="Permanent link">#</a></h1>
 <p class="fn-dek">Every packaged Lightning web component, grouped by the folder-prefix scheme (public/lex/pf/df/ui/adm/set).</p>
-<p class="fn-platemeta"><span><b>Source</b><code>base/main/default/lwc</code></span><span><b>Generator</b><code>generate_lwc_docs.py</code></span><span><b>Bundles</b><code>117</code></span></p>
+<p class="fn-platemeta"><span><b>Source</b><code>base/main/default/lwc</code></span><span><b>Generator</b><code>generate_lwc_docs.py</code></span><span><b>Bundles</b><code>118</code></span></p>
 
 <div class="admonition note">
 <p class="admonition-title">Generated file</p>
@@ -3213,8 +3224,8 @@
 <li>
 <p><strong><a href="#group-ui">Ui (shared primitives)</a></strong></p>
 <hr />
-<p>32 bundles</p>
-<p><a href="#uiapexerror">Apex Error Formatting Utility</a> · <a href="#uiattempt">Error Fallback Utility</a> · <a href="#uibase">Internal Base Component</a> · <a href="#uicampaignpostform">Campaign Post Form Utility</a> · <a href="#uiconfirmdialog">Confirm Dialog</a> · <a href="#uidialogstyles">Dialog Shared Styles</a> · <a href="#uieventcampaigngate">Event Campaign Gate Utility</a> · <a href="#uieventday">Event Day Utility</a> · <a href="#uifontstacks">Font Stack Allowlist</a> · <a href="#uigiftactions">Gift Actions Utility</a> · <a href="#uiguestrequestresolve">Guest Request Resolve Utility</a> · <a href="#uiherofallback">Hero Image Fallback Utility</a> · <a href="#uilicensenotice">Licence Notice</a> · <a href="#uimarkdown">Markdown Renderer</a> · <a href="#uimarkdowneditor">Markdown Editor</a> · <a href="#uimarkdownparser">Markdown Parser</a> · <a href="#uimodal">Ember Modal</a> · <a href="#uimoney">Money Formatting Utility</a> · <a href="#uipagetheme">Page Theme (shared)</a> · <a href="#uiprintwindow">Print Window Utility</a> · <a href="#uiqrcode">QR Code</a> · <a href="#uireceiptdocument">Receipt Document</a> · <a href="#uireplicacopy">Setup Replica Copy Utility</a> · <a href="#uisectionbleed">Section Bleed Utility</a> · <a href="#uisegmented">Ember Segmented Control</a> · <a href="#uisettingsform">Settings Form Utility</a> · <a href="#uisetupreplica">Setup Screen Replica Styles</a> · <a href="#uistatementprint">Giving Statement Print Utility</a> · <a href="#uitemplatepicker">Template Picker Utility</a> · <a href="#uitoggle">Ember Toggle</a> · <a href="#uitrialbadge">Trial Badge</a> · <a href="#uiworkspacetabs">Workspace Tabs Utility</a></p>
+<p>33 bundles</p>
+<p><a href="#uiapexerror">Apex Error Formatting Utility</a> · <a href="#uiattempt">Error Fallback Utility</a> · <a href="#uibase">Internal Base Component</a> · <a href="#uicampaignpostform">Campaign Post Form Utility</a> · <a href="#uiconfirmdialog">Confirm Dialog</a> · <a href="#uidialogstyles">Dialog Shared Styles</a> · <a href="#uieventcampaigngate">Event Campaign Gate Utility</a> · <a href="#uieventday">Event Day Utility</a> · <a href="#uifontstacks">Font Stack Allowlist</a> · <a href="#uigiftactions">Gift Actions Utility</a> · <a href="#uiguestrequestresolve">Guest Request Resolve Utility</a> · <a href="#uiherofallback">Hero Image Fallback Utility</a> · <a href="#uilicensenotice">Licence Notice</a> · <a href="#uimarkdown">Markdown Renderer</a> · <a href="#uimarkdowneditor">Markdown Editor</a> · <a href="#uimarkdownparser">Markdown Parser</a> · <a href="#uimodal">Ember Modal</a> · <a href="#uimoney">Money Formatting Utility</a> · <a href="#uipagetheme">Page Theme (shared)</a> · <a href="#uiprintwindow">Print Window Utility</a> · <a href="#uiqrcode">QR Code</a> · <a href="#uireceiptdocument">Receipt Document</a> · <a href="#uireplicacopy">Setup Replica Copy Utility</a> · <a href="#uisectionbleed">Section Bleed Utility</a> · <a href="#uisegmented">Ember Segmented Control</a> · <a href="#uisettingsform">Settings Form Utility</a> · <a href="#uisetupreplica">Setup Screen Replica Styles</a> · <a href="#uistatementprint">Giving Statement Print Utility</a> · <a href="#uitemplatepicker">Template Picker Utility</a> · <a href="#uitimers">Timer Utility</a> · <a href="#uitoggle">Ember Toggle</a> · <a href="#uitrialbadge">Trial Badge</a> · <a href="#uiworkspacetabs">Workspace Tabs Utility</a></p>
 </li>
 </ul>
 </div>
@@ -4886,6 +4897,7 @@
 <p>Donor-covered processing fee. <code>_feeCoverage</code> is the server's offer description ({percent, fixed}) or null when this campaign doesn't offer it — the presence of the object IS the gate, so the checkbox cannot be made to appear client-side. <code>coverFees</code> is the donor's yes/no and the ONLY part of this the browser sends; Apex recomputes the amount from its own settings, so the estimate below is display-only and a tampered figure changes nothing about what is charged.</p>
 <p>Compose, Payment and Thank-you are three screens inside ONE component, so moving between them re-renders in place and the browser keeps whatever scroll position the previous screen left behind. A donor who pressed Continue at the bottom of a long compose step therefore landed part-way down the payment screen, with its heading (and any error banner above the card) off the top of the viewport — the page looked like it had not responded. Put the card back at the top of the viewport on every screen change. The gap above it is .donation-form's scroll-margin-top rather than arithmetic here, so it stays in one place and nested scroll containers stay the browser's problem.</p>
 <p>Server-resolved, never derived from EndDate in the browser: whether an ended campaign still takes gifts is a per-campaign admin choice (Campaign.Accept_Donations_After_End_Date__c), and the same rule has to hold on the write path anyway. Defaults to open when the key is absent so an older cached payload cannot close a live campaign.</p>
+<p>Two cases, neither waits on a timer or an animation frame. A NEW message re-renders the template, so the flash is queued in _pendingFlash and renderedCallback() plays it once the banner holds the new text. A REPEAT of the same message changes nothing the template reads, so no render and no renderedCallback follow, and the banner is already on screen: the flash plays at once. A second call before the render replaces the queued one.</p>
 <p>The gift is confirmed; leave the form. A routed thank-you page is what lets analytics count a conversion — an in-form step change produces no pageview and no distinct URL. The ACCESS token goes in the URL because the receipt token does not exist yet (the reconciler writes the donation a beat later); <a href="#publicthankyou"><code>publicThankYou</code></a> polls for it and rewrites the address bar to ?token= the moment it does. Navigating now rather than after the poll is what makes the conversion pageview fire at t=0.</p>
 <p>No beforeunload handler, deliberately. The form used to raise the browser's "Leave site? Changes you made may not be saved" dialog while a charge was in flight, but that window is exactly when the page moves on by design (to the thank-you page, or to Stripe's authentication step), so donors met it right after clicking Give, with a message that did not fit. Removed 2026-09-25; a payment already confirmed is finalized server-side whether or not the page stays open.</p>
 <p>Pointer-based exit intent: the cursor crossing out through the TOP edge of the viewport is the one signal that reliably means "heading for the tab bar / address bar" rather than "reaching for the scrollbar or another window". relatedTarget === null distinguishes leaving the document from merely moving between elements inside it.</p>
@@ -4919,7 +4931,7 @@
 <p>Reassurance copy for the chosen frequency. The old design put a fixed note inside each option ("Once a year"), which could only restate its own label. Reading the donor's selected amount lets this line answer the question that actually decides a recurring gift — what does it come to over a year — so monthly is quoted with its annualised total rather than left to be guessed.</p>
 <p>Unticking "send an e-card" drops the address as well as the flag. The address input is only rendered while ecard is true (showEcardEmail), so keeping a typed value in state would ship an address the donor can no longer see and has explicitly declined to use. TributeNotificationEmails.buildTributeNotification (behind ReceiptService) gates on the flag too — see gap-audit §1.1.</p>
 <p>Stripe's Payment Element measures the width of the document it mounts into ONCE, and it mounts the moment this INIT_STRIPE message lands. If the iframe is still zero-width at that instant the element lays out at zero and never recovers — it renders as a sliver of stacked labels inside a correctly-sized frame, which is what the payment step did the first time it moved into the layout grid (frame 716px, Stripe drawn at ~0).</p>
-<p>The frame's <code>load</code> can beat its own layout, so waiting for a non-zero measured width before posting is the guarantee. Two consecutive non-zero frames, because the first non-zero frame can still be an intermediate track size while the grid resolves. The 30-frame cap (~0.5s) means a genuinely hidden frame still gets its INIT rather than silently never initialising.</p>
+<p>The frame's <code>load</code> can beat its own layout, so waiting for a non-zero measured width before posting is the guarantee. A ResizeObserver on the frame reports its laid-out size on the next rendering step (it also reports a frame that is already sized, so the sized case waits one step, as the old frame loop did) and again whenever the size changes while the grid resolves. The first non-zero report starts Stripe. The observer is disconnected the moment Stripe starts, and in disconnectedCallback(). The 500 ms fallback (the old 30-frame cap) means a genuinely hidden frame still gets its INIT rather than silently never initialising. A browser with no ResizeObserver gets the same rule: Stripe starts at once for a frame that already has a width, and after the fallback for one that does not. Observing the frame is allowed under Lightning Web Security: its distortion of ResizeObserver.prototype.observe only throws for &lt;html&gt;, &lt;head&gt; and &lt;body&gt;.</p>
 <p>The Payment Element lives in a Visualforce iframe, so it inherits none of the page's theme tokens — without this it renders in Stripe's own blue-on-white default in the middle of a themed card. The Appearance API is the only channel across that boundary, and it takes literals: it rejects rgba() and var() in color keys and silently ignores a fontSizeBase under 16px. So the tokens are resolved against the host element here and sent as computed values rather than handed through as custom properties.</p>
 <p>Every fallback is the token's own designed default, not a neutral, so a design record that overrides nothing still gets the Ember palette rather than Stripe's.</p>
 </div>
@@ -5414,6 +5426,21 @@
 <div class="fn-docnote">
 <p class="fn-docnote__label">Docs note</p>
 <p>The library half of the two "reuse a template or write a new one" dialogs, <a href="#admcampaignfaqdialog"><code>admCampaignFaqDialog</code></a> (FAQ templates) and <a href="#admcustomquestiondialog"><code>admCustomQuestionDialog</code></a> (custom-question templates). Both list Content_Template__c rows the admin may reuse, hide the ones already on the campaign, and treat an empty pick ('') as "create a new one". What a new entry holds differs per dialog and stays in the dialog.</p>
+</div>
+</div>
+</div>
+<div class="fn-entry">
+<div class="fn-entry__id">
+<h4 id="uitimers">Timer Utility<a class="headerlink" href="#uitimers" title="Permanent link">#</a></h4>
+<p><code>uiTimers</code></p>
+<p><code>not exposed</code></p>
+</div>
+<div class="fn-entry__body">
+<p>Non-exposed JS-only utility module (no markup) that holds every timeout and interval the components start, so a reviewer reads all of them in one file. Callers keep each handle and stop it.</p>
+<div class="fn-docnote">
+<p class="fn-docnote__label">Docs note</p>
+<p>Why the timers exist at all: the guest pages cannot be pushed a server change (lightning/empApi is documented for Lightning Experience only, and a raw Streaming API subscription needs an API session the site guest user does not hold), so they poll; and a timeout is the absence of an event, so a "still working" note or a give-up has nothing else to wait for. The staff donors console uses one more, a debounce on its search box. The callers are <a href="#dfform"><code>dfForm</code></a>, <a href="#publiceventregistration"><code>publicEventRegistration</code></a>, <a href="#publicthankyou"><code>publicThankYou</code></a>, <a href="#publicdonordashboard"><code>publicDonorDashboard</code></a> and <a href="#lexdonorsconsole"><code>lexDonorsConsole</code></a>.</p>
+<p>The contract every caller keeps: store the handle a start function returns, stop it in disconnectedCallback(), and stop it again as soon as its wait ends (the answer arrived, the give-up fired, a newer timer replaced it). The stop functions accept a null or undefined handle, so a caller can stop unconditionally. The module keeps no registry and no state, adds no retries and changes no timing: a delay is the platform's delay.</p>
 </div>
 </div>
 </div>

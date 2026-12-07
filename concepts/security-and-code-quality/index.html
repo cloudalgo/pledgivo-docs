@@ -2190,7 +2190,7 @@ runs, the scan returns exactly those two findings and nothing else.</p>
 <code>code-analyzer.yml</code>, so the package is also scanned the way they will scan it: from a copy of
 <code>base/</code> with no configuration file. That run reports 2 findings: the same two Stripe.js
 script tags, and nothing else. Without the file, the
-wider <code>Recommended</code> + <code>AppExchange</code> selection reports 12,703, nearly all of them rules the
+wider <code>Recommended</code> + <code>AppExchange</code> selection reports 12,693, nearly all of them rules the
 configuration turns off. It used to report 51 more: High-severity <code>no-unused-vars</code> findings, each
 an unused <code>catch (e)</code> binding in a component. They were removed in December 2026 without changing
 what any of those components catches, shows or falls back to: each now uses the promise's own
